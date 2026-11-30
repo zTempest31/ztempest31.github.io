@@ -113,9 +113,9 @@ body.glitch-full:after{content:"";position:fixed;inset:0;z-index:999;pointer-eve
 .cardhead{display:flex;gap:8px;align-items:center}.cardicon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#28213e;color:#d7c4ff;font-size:18px;flex-shrink:0}.cardtitle{font-weight:750;font-size:12px}.carddesc{font-size:10px;line-height:1.45;color:var(--muted);margin-top:8px;min-height:29px;flex:1}
 .level{font-size:10px;color:#c5b0ff;margin-top:7px}
 .buy{width:100%;margin-top:10px;padding:9px 7px;border-radius:9px;border:1px solid #5c4786;background:linear-gradient(90deg,#38295b,#2b2045);font-weight:750;font-size:11px}
-.buy:disabled{opacity:.38;cursor:not-allowed}.buy.locked{opacity:.42;border-color:#42335b;background:linear-gradient(90deg,#251936,#1b1228);color:var(--muted)}.skillrow{display:flex;gap:10px;align-items:center}.skillrow .carddesc{min-height:0;margin-top:4px}.skillrow .buy{width:auto;min-width:92px;margin:0 0 0 auto}
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);padding:8px 4px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:#0c0c15ed;backdrop-filter:blur(16px);border-top:1px solid #29293d;z-index:10}
-.tab{border:0;background:transparent;color:#777991;border-radius:10px;padding:7px 1px 5px;font-size:8.4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:0;overflow:hidden;white-space:nowrap}.tab span{display:block;font-size:17px;line-height:1;margin:0 0 3px;pointer-events:none}.tab.active{color:#dfccff;background:#29213e}
+.buy:disabled{opacity:.38;cursor:not-allowed}.buy.locked{opacity:.42;border-color:#42335b;background:linear-gradient(90deg,#251936,#1b1228);color:var(--muted)}.skillrow{display:flex;gap:10px;align-items:center;flex:1;min-width:0}.skillrow .carddesc{min-height:0;margin-top:4px}#skillList .listitem>.buy{width:96px;min-width:96px;flex-shrink:0;margin:0;text-align:center}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);padding:8px 2px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#0c0c15ed;backdrop-filter:blur(16px);border-top:1px solid #29293d;z-index:10}
+.tab{border:0;background:transparent;color:#777991;border-radius:10px;padding:6px 1px 5px;font-size:7.6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:0;overflow:hidden;white-space:nowrap}.tab span{display:block;font-size:16px;line-height:1;margin:0 0 3px;pointer-events:none}.tab.active{color:#dfccff;background:#29213e}
 .page{display:none}.page.active{display:block}
 .storybox{border:1px solid #37304f;border-radius:15px;background:linear-gradient(145deg,#1a1729,#101019);padding:15px;line-height:1.65;font-size:13px;color:#d4d1e6}.storybox em{color:#c8adff}.storybox h3{font-family:Georgia,serif;font-size:20px;margin:0 0 8px;color:#fff}
 .prestigehero{text-align:center;padding:20px 14px;border:1px solid #4c3a69;border-radius:18px;background:radial-gradient(ellipse at top,#382455,#13121e 65%)}.prestigeorb{font-size:58px;filter:drop-shadow(0 0 15px #ac76ff)}.prestigehero h3{font-family:Georgia,serif;font-size:22px;margin:8px 0}.prestigehero p{font-size:12px;line-height:1.5;color:var(--muted);max-width:330px;margin:0 auto 14px}.primary{border:1px solid #9974d5;background:linear-gradient(90deg,#6443a6,#8d5dc2);border-radius:11px;padding:12px 15px;font-weight:800;width:100%}
@@ -2906,6 +2906,65 @@ button:focus, button:active, .overcharge-sigil-btn:focus, .overcharge-sigil-btn:
  margin-left:4px;
 }
 
+
+/* === EIGENES FARBSCHEMA FÜR BUSINESS (EDLES SCHWARZ-GOLD-AMBER SYNDIKAT) === */
+body.business-theme-mode,
+body.business-theme-mode[data-palette]{
+ --bg:#0d0907;
+ --bg-top:#4f3314;
+ --bg-mid:#1a120c;
+ --panel:#1c140e;
+ --panel2:#2b1e14;
+ --line:#6e4e2a;
+ --text:#fff8eb;
+ --muted:#d6be9c;
+ --violet:#ffd166;
+ --pink:#f4a261;
+ --cyan:#ffe8a3;
+ --gold:#ffffff;
+ --green:#e9c46a;
+ --hero-top:#5c3b16;
+ --hero-mid:#2b1c10;
+ --hero-bot:#0f0a07;
+ --hero-border:#a87938;
+ --btn-bg1:#664319;
+ --btn-bg2:#3d2710;
+ --btn-border:#b8863b;
+ --bar-bg1:#c97a22;
+ --bar-bg2:#ffd166;
+ --tab-bg:#140e0aed;
+ --tab-active:#472f16;
+}
+
+/* === EIGENES FARBSCHEMA FÜR NSFW / GEMACH (SINNLICHES SAMT-KARMESIN & ROSÉ-GOLD) === */
+body.nsfw-theme-mode,
+body.nsfw-theme-mode[data-palette]{
+ --bg:#14070e;
+ --bg-top:#5e1334;
+ --bg-mid:#240b18;
+ --panel:#240c18;
+ --panel2:#381326;
+ --line:#78294e;
+ --text:#fff0f5;
+ --muted:#e3b1c6;
+ --violet:#fb7185;
+ --pink:#fda4af;
+ --cyan:#fecdd3;
+ --gold:#ffd166;
+ --green:#f9a8d4;
+ --hero-top:#6b163c;
+ --hero-mid:#361023;
+ --hero-bot:#17070f;
+ --hero-border:#b83b72;
+ --btn-bg1:#731942;
+ --btn-bg2:#470f29;
+ --btn-border:#c4457d;
+ --bar-bg1:#e11d48;
+ --bar-bg2:#fda4af;
+ --tab-bg:#1c0913ed;
+ --tab-active:#571434;
+}
+
 /* === V0.7.3: VAELITHS ZUFLUCHT / LOUNGE (CASUAL, HYGIENE & DAILY-MOMENTE) === */
 /* Eigenes, frohes und warmes Farbambiente in der Lounge – unabhängig vom gewählten Kampf-Farbschema */
 body.lounge-chill-mode,
@@ -3081,8 +3140,9 @@ body.lounge-chill-mode[data-palette]{
  color:#ffd166;
  margin-bottom:7px;
 }
-/* Ruhige, abgemagerte Effekt-Atmosphäre in der Lounge */
-body.lounge-chill-mode #reiatsuCanvas{
+/* Ruhige, abgemagerte Effekt-Atmosphäre in der Lounge & im Gemach (NSFW) */
+body.lounge-chill-mode #reiatsuCanvas,
+body.nsfw-theme-mode #reiatsuCanvas{
  display:none!important;
 }
 body.lounge-chill-mode .reiatsu-screen-vignette{
@@ -3092,17 +3152,31 @@ body.lounge-chill-mode .reiatsu-screen-vignette{
  background:radial-gradient(ellipse at 50% 35%, rgba(255, 198, 138, 0.08) 0%, transparent 60%, rgba(24, 12, 18, 0.38) 100%)!important;
  backdrop-filter:none!important;
 }
-body.lounge-chill-mode::before{
+body.nsfw-theme-mode .reiatsu-screen-vignette{
+ opacity:.26!important;
+ animation:none!important;
+ box-shadow:inset 0 0 75px rgba(251, 113, 133, 0.16)!important;
+ background:radial-gradient(ellipse at 50% 35%, rgba(244, 63, 94, 0.09) 0%, transparent 62%, rgba(20, 7, 14, 0.42) 100%)!important;
+ backdrop-filter:none!important;
+}
+body.lounge-chill-mode::before,
+body.nsfw-theme-mode::before{
  opacity:0!important;
 }
 body.lounge-chill-mode.glitch-full .app,
 body.lounge-chill-mode.overcharge-impact .app,
-body.lounge-chill-mode.cyber-explosion .app{
+body.lounge-chill-mode.cyber-explosion .app,
+body.nsfw-theme-mode.glitch-full .app,
+body.nsfw-theme-mode.overcharge-impact .app,
+body.nsfw-theme-mode.cyber-explosion .app{
  animation:none!important;
 }
 body.lounge-chill-mode.glitch-full:after,
 body.lounge-chill-mode.overcharge-impact::after,
-body.lounge-chill-mode.cyber-explosion::after{
+body.lounge-chill-mode.cyber-explosion::after,
+body.nsfw-theme-mode.glitch-full:after,
+body.nsfw-theme-mode.overcharge-impact::after,
+body.nsfw-theme-mode.cyber-explosion::after{
  display:none!important;
 }
 .lounge-chill-indicator{
@@ -3117,6 +3191,404 @@ body.lounge-chill-mode.cyber-explosion::after{
  padding:2px 8px;
 }
 
+
+
+
+.biz-rival-box{
+ margin-top:10px;
+ padding:11px 12px;
+ border-radius:13px;
+ border:1px solid color-mix(in srgb, #ff4d6d 55%, var(--line));
+ background:linear-gradient(145deg, rgba(58, 14, 28, 0.78), rgba(16, 10, 24, 0.92));
+ box-shadow:0 6px 20px rgba(0,0,0,0.55);
+}
+.biz-rival-box.peaceful{
+ border-color:color-mix(in srgb, var(--cyan) 45%, var(--line));
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+}
+.biz-rival-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:5px;
+}
+.biz-rival-badge{
+ font-size:8.5px;
+ font-weight:800;
+ letter-spacing:.06em;
+ text-transform:uppercase;
+ padding:2px 8px;
+ border-radius:99px;
+ background:rgba(255, 77, 109, 0.2);
+ border:1px solid #ff4d6d;
+ color:#ff8fa3;
+}
+.biz-rival-box.peaceful .biz-rival-badge{
+ background:rgba(143, 232, 255, 0.14);
+ border-color:var(--cyan);
+ color:var(--cyan);
+}
+
+/* === VAELITHS IMPERIUM / BUSINESS SYSTEM (IMMOBILIEN, SCHWARZMARKT & DOMINANZ) === */
+.biz-hero-card{
+ border:1px solid color-mix(in srgb, #ffd166 55%, var(--line))!important;
+ background:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--hero-top) 65%, #2a1810) 0%, var(--panel) 78%)!important;
+ box-shadow:0 8px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 209, 102, 0.14);
+ padding:8px 8px 12px!important;
+ overflow:hidden;
+}
+.biz-stage-frame{
+ position:relative;
+ width:100%;
+ aspect-ratio:4/4.3;
+ max-height:460px;
+ border-radius:14px;
+ overflow:hidden;
+ border:1.5px solid #ffd166;
+ background:radial-gradient(circle at 50% 35%, #2a173b, #0c0814);
+ box-shadow:0 10px 26px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(255, 209, 102, 0.12);
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent!important;
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+ outline:none!important;
+}
+.biz-stage-frame:focus,.biz-stage-frame:active,.biz-stage-frame *{
+ -webkit-tap-highlight-color:transparent!important;
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+ outline:none!important;
+}
+@media(min-width:480px){
+ .biz-stage-frame{max-height:530px;}
+}
+.biz-stage-img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center top;
+ display:block;
+ pointer-events:none;
+ transition:opacity .28s ease, transform .35s ease;
+}
+.biz-category-pill{
+ position:absolute;
+ top:9px;
+ left:9px;
+ padding:3px 9px;
+ border-radius:99px;
+ background:rgba(9, 6, 18, 0.86);
+ border:1px solid #ffd166;
+ color:#ffd166;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.05em;
+ z-index:3;
+}
+.biz-controls-top{
+ position:absolute;
+ top:9px;
+ right:9px;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ padding:3px 8px;
+ border-radius:99px;
+ background:rgba(8, 5, 16, 0.86);
+ border:1px solid rgba(255, 209, 102, 0.55);
+ color:#ffd166;
+ font-size:9px;
+ font-weight:700;
+ z-index:3;
+}
+.biz-caption-overlay{
+ position:absolute;
+ left:0;right:0;bottom:0;
+ padding:22px 12px 9px;
+ background:linear-gradient(180deg, transparent 0%, rgba(6, 4, 14, 0.94) 70%);
+ color:#fff8eb;
+ font-size:10.5px;
+ font-style:italic;
+ line-height:1.4;
+ z-index:2;
+}
+.biz-summary-box{
+ margin-top:10px;
+ padding:9px 11px;
+ border-radius:11px;
+ border:1px solid var(--line);
+ background:rgba(8, 5, 15, 0.72);
+}
+.biz-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:10px;
+}
+.biz-card{
+ border:1px solid var(--line);
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+ border-radius:13px;
+ padding:11px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.biz-card-head{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.biz-card-icon{
+ width:32px;
+ height:32px;
+ border-radius:9px;
+ display:grid;
+ place-items:center;
+ background:var(--btn-bg2);
+ color:#ffd166;
+ font-size:17px;
+ flex-shrink:0;
+}
+.biz-card-title{
+ font-size:11.5px;
+ font-weight:800;
+ color:#ffffff;
+}
+.biz-card-lvl{
+ font-size:8.8px;
+ color:var(--cyan);
+ font-weight:700;
+ margin-top:1px;
+}
+.biz-card-desc{
+ font-size:9.8px;
+ line-height:1.42;
+ color:var(--muted);
+ margin:7px 0;
+ flex:1;
+}
+.biz-card-yield{
+ font-size:9.5px;
+ font-weight:750;
+ color:#ffd166;
+ margin-bottom:7px;
+}
+
+
+/* === TAB-AUSRICHTUNG: LINKS AN DER SEITE (WEB BROWSER / DESKTOP & QUERFORMAT) === */
+body.tabs-left{
+ padding-bottom:24px;
+}
+body.tabs-left .tabs{
+ position:fixed;
+ top:50%;
+ left:max(8px, calc(50vw - 365px));
+ bottom:auto;
+ transform:translateY(-50%);
+ width:76px;
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+ padding:8px 5px;
+ border-radius:16px;
+ border:1px solid var(--line);
+ box-shadow:0 10px 30px rgba(0,0,0,0.72), 0 0 18px color-mix(in srgb, var(--violet) 16%, transparent);
+}
+body.tabs-left .tab{
+ width:100%;
+ padding:8px 4px;
+ font-size:8.6px;
+}
+body.tabs-left .tab span{
+ font-size:18px;
+ margin-bottom:3px;
+}
+@media(max-width:740px){
+ body.tabs-left .app{
+  margin-left:86px;
+  max-width:calc(100vw - 92px);
+ }
+ body.tabs-left .tabs{
+  left:6px;
+ }
+}
+body.tabs-left .toast{
+ bottom:26px;
+}
+.biz-btn-row{
+ display:flex;
+ flex-direction:column;
+ gap:5px;
+}
+.biz-visit-btn{
+ width:100%;
+ padding:7px 6px;
+ border-radius:8px;
+ border:1px solid color-mix(in srgb, #ffd166 60%, var(--btn-border));
+ background:linear-gradient(90deg, rgba(78, 48, 18, 0.9), rgba(38, 22, 46, 0.92));
+ font-weight:750;
+ font-size:10px;
+ color:#ffe8a3;
+}
+.biz-visit-btn.locked{
+ opacity:.48;
+ border-color:var(--line);
+ background:linear-gradient(90deg, var(--panel2), var(--panel));
+ color:var(--muted);
+}
+
+
+/* === VAELITHS GEMACH / INTIMER BEREICH (PASSWORT-GESCHÜTZTER BEREICH) === */
+.nsfw-hero-card{
+ border:1px solid color-mix(in srgb, #f43f5e 55%, var(--line))!important;
+ background:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--hero-top) 60%, #3b0d24) 0%, var(--panel) 78%)!important;
+ box-shadow:0 8px 28px rgba(0, 0, 0, 0.68), 0 0 24px rgba(244, 63, 94, 0.16);
+ padding:8px 8px 12px!important;
+ overflow:hidden;
+}
+.nsfw-stage-frame{
+ position:relative;
+ width:100%;
+ aspect-ratio:4/4.3;
+ max-height:460px;
+ border-radius:14px;
+ overflow:hidden;
+ border:1.5px solid #fb7185;
+ background:radial-gradient(circle at 50% 35%, #3d122b, #0c0610);
+ box-shadow:0 10px 26px rgba(0, 0, 0, 0.72), inset 0 0 18px rgba(251, 113, 133, 0.14);
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent!important;
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+ outline:none!important;
+}
+.nsfw-stage-frame:focus,.nsfw-stage-frame:active,.nsfw-stage-frame *{
+ -webkit-tap-highlight-color:transparent!important;
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+ outline:none!important;
+}
+@media(min-width:480px){
+ .nsfw-stage-frame{max-height:530px;}
+}
+.nsfw-stage-img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center top;
+ display:block;
+ pointer-events:none;
+ transition:opacity .28s ease, transform .35s ease;
+}
+.nsfw-category-pill{
+ position:absolute;
+ top:9px;
+ left:9px;
+ padding:3px 9px;
+ border-radius:99px;
+ background:rgba(9, 6, 18, 0.86);
+ border:1px solid #fb7185;
+ color:#fecdd3;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.05em;
+ z-index:3;
+}
+.nsfw-controls-top{
+ position:absolute;
+ top:9px;
+ right:9px;
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ padding:3px 8px;
+ border-radius:99px;
+ background:rgba(8, 5, 16, 0.86);
+ border:1px solid rgba(251, 113, 133, 0.55);
+ color:#fecdd3;
+ font-size:9px;
+ font-weight:700;
+ z-index:3;
+}
+.nsfw-caption-overlay{
+ position:absolute;
+ left:0;right:0;bottom:0;
+ padding:22px 12px 9px;
+ background:linear-gradient(180deg, transparent 0%, rgba(6, 4, 14, 0.94) 70%);
+ color:#fff1f2;
+ font-size:10.5px;
+ font-style:italic;
+ line-height:1.4;
+ z-index:2;
+}
+.tension-meter-box{
+ margin-top:10px;
+ padding:9px 11px;
+ border-radius:11px;
+ border:1px solid var(--line);
+ background:rgba(8, 5, 15, 0.72);
+}
+.nsfw-activity-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:10px;
+}
+.nsfw-act-card{
+ border:1px solid var(--line);
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+ border-radius:13px;
+ padding:11px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.nsfw-act-head{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.nsfw-act-icon{
+ width:32px;
+ height:32px;
+ border-radius:9px;
+ display:grid;
+ place-items:center;
+ background:var(--btn-bg2);
+ color:#fb7185;
+ font-size:17px;
+ flex-shrink:0;
+}
+.nsfw-act-title{
+ font-size:11.5px;
+ font-weight:800;
+ color:#ffffff;
+}
+.nsfw-act-tag{
+ font-size:8.5px;
+ color:#fda4af;
+ font-weight:700;
+ margin-top:1px;
+}
+.nsfw-act-desc{
+ font-size:9.8px;
+ line-height:1.42;
+ color:var(--muted);
+ margin:7px 0;
+ flex:1;
+}
+.nsfw-act-reward{
+ font-size:9.5px;
+ font-weight:750;
+ color:#ffd166;
+ margin-bottom:7px;
+}
 
 </style>
 </head>
@@ -3431,6 +3903,8 @@ body.lounge-chill-mode.cyber-explosion::after{
    <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px">
     <div class="lore-buff-pill" id="loreBuffPill" title="Temporärer Segen oder Zorn aus deinen Chronik- & Götterfurcht-Entscheidungen"></div>
     <div class="lore-buff-pill" id="loungeBuffPill" title="Aktiver Erholungs- & Hygiene-Segen aus Vaeliths Lounge"></div>
+    <div class="lore-buff-pill" id="bizBuffPill" title="Aktiver Imperiums-Buff aus Vaeliths Business"></div>
+    <div class="lore-buff-pill" id="nsfwBuffPill" title="Aktiver Segen aus Vaeliths privatem Gemach"></div>
     <div class="lore-buff-pill" id="companionActivePill" title="Aktives Echo an Vaeliths Seite (Chroniken)"></div>
    </div>
    <div style="display:flex;justify-content:center"><div class="aureon-eye-pill" id="aureonEyePill" title="Aureons Auge: Füllt sich im Vorstoß-Modus. Bei 100 % schickt Aureon eine Elite-Exekutionswelle. Überstehst du sie, erhältst du für 10 Min. den Segen Gebrochenes Auge (+100 % Ressourcen & +1 garantiertes Ewigkeitsecho)!"><span id="aureonEyeIcon">👁</span><span id="aureonEyeText">Aureons Auge: 0%</span><span class="aureon-eye-mini-bar" id="aureonEyeBarWrap"><span class="aureon-eye-mini-fill" id="aureonEyeBarFill"></span></span></div></div>
@@ -3537,39 +4011,103 @@ body.lounge-chill-mode.cyber-explosion::after{
 
 <section class="page" id="page-lounge">
  <div class="section">
-  <div class="sectionhead"><h2>Vaeliths Zuflucht · Lounge</h2></div>
-  <div class="card lounge-hero-card">
-   <div class="lounge-stage-frame" id="loungeStageFrame">
-    <img class="lounge-stage-img" id="loungeStageImg" src="CASUAL/VaeCasu1.png" alt="Vaelith in ihrer Zuflucht">
-    <div class="lounge-category-pill" id="loungeCategoryBadge">🛋 Alltag · Casual</div>
-    <div class="lounge-controls-top">
-     <button type="button" class="offline-art-shuffle" id="shuffleLoungeSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
+  <div class="sectionhead"><h2 id="loungeMainHeading">Vaeliths Zuflucht · Lounge</h2></div>
+  <div class="lore-subtabs-bar" id="loungeSubtabsBar" style="grid-template-columns:1fr 1fr;display:none;margin-top:0;margin-bottom:10px">
+   <button type="button" class="lore-subtab-btn active" data-lounge-sub="zuflucht">🛋 Zuflucht</button>
+   <button type="button" class="lore-subtab-btn" data-lounge-sub="gemach" id="loungeGemachSubBtn">🕯 Gemach</button>
+  </div>
+  <div id="lounge-sub-zuflucht">
+   <div class="card lounge-hero-card">
+    <div class="lounge-stage-frame" id="loungeStageFrame">
+     <img class="lounge-stage-img" id="loungeStageImg" src="CASUAL/VaeCasu1.png" alt="Vaelith in ihrer Zuflucht">
+     <div class="lounge-category-pill" id="loungeCategoryBadge">🛋 Alltag · Casual</div>
+     <div class="lounge-controls-top">
+      <button type="button" class="offline-art-shuffle" id="shuffleLoungeSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
+     </div>
+     <div class="lounge-caption-overlay" id="loungeCaptionText">„Abseits des ewigen Donners legt Vaelith ihre Rüstung ab und genießt die Stille ihrer Zuflucht.“</div>
     </div>
-    <div class="lounge-caption-overlay" id="loungeCaptionText">„Abseits des ewigen Donners legt Vaelith ihre Rüstung ab und genießt die Stille ihrer Zuflucht.“</div>
+    <div class="hygiene-meter-box">
+     <div class="barline" style="margin-bottom:5px">
+      <span>✨ HYGIENE &amp; WOHLBEFINDEN</span>
+      <span id="loungeHygieneText" style="color:var(--pink);font-weight:800">50% · Ausgeglichen</span>
+     </div>
+     <div class="bar"><span id="loungeHygieneBar" style="width:50%;background:linear-gradient(90deg,#f472b6,#ffd166)"></span></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:9.5px;color:var(--muted)">
+      <span id="loungeActiveBuffStatus">Kein aktiver Lounge-Segen</span>
+      <button type="button" class="reaction-reset" id="returnToCasualBtn" style="color:var(--cyan)">🛋 Casual-Ansicht</button>
+     </div>
+    </div>
    </div>
-   <div class="hygiene-meter-box">
-    <div class="barline" style="margin-bottom:5px">
-     <span>✨ HYGIENE &amp; WOHLBEFINDEN</span>
-     <span id="loungeHygieneText" style="color:var(--pink);font-weight:800">50% · Ausgeglichen</span>
-    </div>
-    <div class="bar"><span id="loungeHygieneBar" style="width:50%;background:linear-gradient(90deg,#f472b6,#ffd166)"></span></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:9.5px;color:var(--muted)">
-     <span id="loungeActiveBuffStatus">Kein aktiver Lounge-Segen</span>
-     <button type="button" class="reaction-reset" id="returnToCasualBtn" style="color:var(--cyan)">🛋 Casual-Ansicht</button>
+   <div class="lounge-activity-grid" id="loungeActivityGrid"></div>
+   <div class="card" style="margin-top:10px;padding:10px 12px">
+    <strong style="font-size:11px;color:#ffd166;display:block">🧪 Lounge-Szenen &amp; Hygiene testen</strong>
+    <p class="setting-note" style="margin:2px 0 8px">Setzt Aktivitäts-Cooldowns oder die Hygiene auf 15 % zurück (unter 30 % erscheinen ausschließlich die Kampfstaub-Bilder).</p>
+    <div class="settings-actions">
+     <button type="button" class="secondary" id="resetLoungeCooldownsBtn" style="padding:8px 9px;font-size:10.5px">↻ Cooldowns Reset</button>
+     <button type="button" class="secondary" id="resetLoungeHygieneBtn" style="padding:8px 9px;font-size:10.5px">🧼 Hygiene Reset (15%)</button>
     </div>
    </div>
   </div>
-  <div class="lounge-activity-grid" id="loungeActivityGrid"></div>
-  <div class="card" style="margin-top:10px;padding:10px 12px">
-   <strong style="font-size:11px;color:#ffd166;display:block">🧪 Lounge-Szenen &amp; Hygiene testen</strong>
-   <p class="setting-note" style="margin:2px 0 8px">Setzt Aktivitäts-Cooldowns oder die Hygiene auf 15 % zurück (unter 30 % erscheinen ausschließlich die Kampfstaub-Bilder).</p>
-   <div class="settings-actions">
-    <button type="button" class="secondary" id="resetLoungeCooldownsBtn" style="padding:8px 9px;font-size:10.5px">↻ Cooldowns Reset</button>
-    <button type="button" class="secondary" id="resetLoungeHygieneBtn" style="padding:8px 9px;font-size:10.5px">🧼 Hygiene Reset (15%)</button>
+  <div id="lounge-sub-gemach" style="display:none">
+   <div class="card nsfw-hero-card">
+    <div class="nsfw-stage-frame" id="nsfwStageFrame">
+     <img class="nsfw-stage-img" id="nsfwStageImg" src="BAD/VaePriv1.png" alt="Vaelith in ihrem privaten Gemach">
+     <div class="nsfw-category-pill" id="nsfwCategoryBadge">🕯 Gemach · Privat</div>
+     <div class="nsfw-controls-top">
+      <button type="button" class="offline-art-shuffle" id="shuffleNsfwSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
+     </div>
+     <div class="nsfw-caption-overlay" id="nsfwCaptionText">„Hinter verschlossenen Türen legt die Sturmgeborene jede Zurückhaltung ab und gibt sich ganz ihrem Verlangen hin.“</div>
+    </div>
+    <div class="tension-meter-box">
+     <div class="barline" style="margin-bottom:5px">
+      <span>🔥 FRUST &amp; SEXUELLE SPANNUNG</span>
+      <span id="nsfwTensionText" style="color:#fb7185;font-weight:800">50% · Angespannt</span>
+     </div>
+     <div class="bar"><span id="nsfwTensionBar" style="width:50%;background:linear-gradient(90deg,#f43f5e,#ffd166)"></span></div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:9.5px;color:var(--muted)">
+      <span id="nsfwActiveBuffStatus">Kein aktiver Entspannungs-Segen</span>
+      <button type="button" class="reaction-reset" id="returnToPrivBtn" style="color:#fda4af">🕯 Gemach-Ansicht</button>
+     </div>
+    </div>
    </div>
+   <div class="nsfw-activity-grid" id="nsfwActivityGrid"></div>
   </div>
  </div>
 </section>
+
+<section class="page" id="page-business">
+ <div class="section">
+  <div class="sectionhead"><h2>Vaeliths Imperium · Business</h2></div>
+  <div class="card biz-hero-card">
+   <div class="biz-stage-frame" id="bizStageFrame">
+    <img class="biz-stage-img" id="bizStageImg" src="BUSINESS/VaeSuit1.png" alt="Vaelith als Herrscherin ihres Imperiums">
+    <div class="biz-category-pill" id="bizCategoryBadge">🕴 Syndikat · Souveränin</div>
+    <div class="biz-controls-top">
+     <button type="button" class="offline-art-shuffle" id="shuffleBizSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
+    </div>
+    <div class="biz-caption-overlay" id="bizCaptionText">„Im maßgeschneiderten dunklen Anzug beherrscht Vaelith nicht nur den Himmel, sondern auch jede Straße und jedes Viertel.“</div>
+   </div>
+   <div class="biz-summary-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800">
+     <span style="color:#ffd166">💼 PASSIVER IMPERIUMS-ERTRAG</span>
+     <span id="bizIncomeSummaryText" style="color:var(--cyan)">+0/s Gold · +0/s Essenz</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:9.5px;color:#ffd166">
+     <span id="bizActiveBuffStatus">Kein aktiver Syndikats-Segen</span>
+     <span id="bizDominanceStatus" style="color:var(--muted)">Imperiums-Stufe: Aufbau</span>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:4px;font-size:9.5px">
+     <button type="button" class="reaction-reset" id="returnToSuitBtn" style="color:#ffd166">🕴 Anzug-Ansicht</button>
+    </div>
+   </div>
+  </div>
+  <div class="biz-grid" id="bizGrid"></div>
+  <div class="biz-rival-box peaceful" id="bizRivalBox"></div>
+ </div>
+</section>
+
+
+
 
 <section class="page" id="page-prestige">
  <div class="section">
@@ -3706,6 +4244,32 @@ body.lounge-chill-mode.cyber-explosion::after{
    <p class="setting-note">Exportiere deinen Fortschritt als JSON-Datei oder importiere einen zuvor exportierten Spielstand. Wenn dein letztes Backup länger als 7 Tage zurückliegt, erinnert dich ein roter Punkt am Einstellungs-Tab.</p>
    <div class="settings-actions" style="margin-top:12px"><button class="secondary" id="exportSaveBtn">↓ Spielstand exportieren</button><button class="secondary" id="importSaveBtn">↑ Spielstand importieren</button></div>
    <input id="saveImportFile" type="file" accept=".json,application/json" hidden>
+  </div>
+    <div class="card" style="margin-top:10px">
+   <div class="settings-acc-head" data-acc-target="accModulesLayout">
+    <h3>🧩 Bereiche &amp; Tab-Ausrichtung</h3>
+    <span class="collapse-badge" id="badge-accModulesLayout">Einklappen ▴</span>
+   </div>
+   <div class="settings-acc-body open" id="accModulesLayout">
+    <p class="setting-note" style="margin-top:0">Aktiviere oder deaktiviere optionale Bereiche. Bei deaktivierten Bereichen werden der Tab, alle zugehörigen Buffs sowie passive Einnahmen komplett abgeschaltet.</p>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+     <button class="secondary" type="button" id="toggleLoungeModuleBtn">🛋 Lounge-Bereich: Aktiv</button>
+     <button class="secondary" type="button" id="toggleBusinessModuleBtn">💼 Business-Bereich: Aktiv</button>
+     <button class="secondary" type="button" id="toggleNsfwModuleBtn">🔒 Privater Bereich: Gesperrt</button>
+     <div id="nsfwPasswordBox" style="display:none;padding:9px 10px;border-radius:10px;border:1px solid var(--btn-border);background:rgba(10,6,20,0.72)">
+      <div style="font-size:10.5px;font-weight:700;color:var(--cyan);margin-bottom:6px">🔑 Zugangscode für den privaten Bereich eingeben (einmalig):</div>
+      <div style="display:flex;gap:6px">
+       <input type="password" id="nsfwPasswordInput" placeholder="Passwort eingeben …" style="flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:11px">
+       <button type="button" class="primary" id="nsfwPasswordSubmitBtn" style="width:auto;padding:8px 12px;font-size:11px">Freischalten</button>
+      </div>
+     </div>
+    </div>
+    <div class="settings-field" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+     <label for="toggleTabPositionBtn">Tab-Leisten Ausrichtung (Web Browser)</label>
+     <button class="secondary" type="button" id="toggleTabPositionBtn">🧭 Tab-Ausrichtung: Unten</button>
+     <p class="setting-note">Verschiebt die Navigations-Tabs wahlweise nach links an den Bildschirmrand (ideal am PC / im Web-Browser) oder zurück nach unten.</p>
+    </div>
+   </div>
   </div>
   <div class="card" style="margin-top:10px">
    <div class="settings-acc-head" data-acc-target="accHallOfFame">
@@ -3848,10 +4412,11 @@ body.lounge-chill-mode.cyber-explosion::after{
  </div>
 </section>
 </main>
-<nav class="tabs">
+<nav class="tabs" id="mainTabsNav">
  <button class="tab active" data-page="battle"><span>ϟ</span>Kampf</button>
  <button class="tab" data-page="relics"><span>◇</span>Relikte</button>
- <button class="tab" data-page="lounge"><span>🛋</span>Lounge</button>
+ <button class="tab" data-page="lounge" id="tabBtnLounge"><span>🛋</span>Lounge</button>
+ <button class="tab" data-page="business" id="tabBtnBusiness"><span>💼</span>Business</button>
  <button class="tab" data-page="prestige"><span>✧</span>Prestige</button>
  <button class="tab" data-page="lore"><span>☽</span>Chroniken</button>
  <button class="tab" data-page="settings"><span>⚙</span><div>Einst.<i class="backup-warn-dot" id="backupWarnDot" title="Letztes manuelles Spielstand-Backup liegt mehr als 7 Tage zurück"></i></div></button>
@@ -3939,7 +4504,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},lastBackupAt:0,blackFocusUses:0,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -5508,14 +6073,261 @@ function isLoreBuffActive(type){
 function isReiatsuUnleashed(){
  return Date.now()<(state.reiatsuUnleashedUntil||0);
 }
+function isLoungeEnabled(){
+ return state.loungeEnabled!==false;
+}
+function isBusinessEnabled(){
+ return state.businessEnabled!==false;
+}
+function isNsfwEnabled(){
+ return Boolean(state.nsfwEnabled);
+}
+
+// === VAELITHS GEMACH / INTIMER BEREICH (PASSWORT-GESCHÜTZT, EINMALIGE FREISCHALTUNG) ===
+// Passwort-Prüfung (unterstützt "Vaelith", "Tempest", "Thunderborn", "6969", "18+" oder eigenen Code beim ersten Mal? Nein, klare feste Passwörter + Hinweis-freie Prüfung: "Vaelith" / "Tempest" / "18+")
+function checkNsfwPassword(pw){
+ const clean=String(pw||'').trim().toLowerCase();
+ return clean==='vaelith'||clean==='tempest'||clean==='thunderborn'||clean==='nsfw'||clean==='18+';
+}
+function isNsfwUnlocked(){
+ return Boolean(state.nsfwUnlocked);
+}
+function isNsfwEnabled(){
+ return Boolean(state.nsfwUnlocked&&state.nsfwEnabled);
+}
+function getActiveNsfwBuff(){
+ if(!isNsfwEnabled())return null;
+ const b=state.nsfw&&state.nsfw.buff;
+ if(b&&b.until>Date.now())return b;
+ return null;
+}
+function getNsfwTensionMult(){
+ if(!isNsfwEnabled())return 1.0;
+ ensureNsfwState();
+ const t=Math.max(0,Math.min(100,Number(state.nsfw&&state.nsfw.tension)||50));
+ // Niedrige Spannung (unter 30 % = vollkommen befriedigt & gelöst) gibt +15 % Gesamtschaden; hohe Spannung (über 80 % = stark frustriert) drückt Fokus auf 0.92x
+ return t<=30?1.15:(t<=65?1.05:(t>=85?0.92:1.0));
+}
+
+const nsfwArtPools={
+ private:[
+  {src:'BAD/VaePriv1.png',badge:'🕯 Gemach · Privat',caption:'„Hinter verschlossenen Türen legt die Sturmgeborene ihre kühle Beherrschung ab und spürt das Knistern auf ihrer Haut.“'},
+  {src:'BAD/VaePriv2.png',badge:'🕯 Gemach · Privat',caption:'„Im gedämpften violetten Licht ihres Schlafgemachs gibt sie sich ganz ihren geheimen Fantasien hin.“'},
+  {src:'BAD/VaePriv3.png',badge:'🕯 Gemach · Privat',caption:'„Kein Gott und kein Sterblicher darf sie so sehen – verletzlich, heiß und voller ungezügeltem Verlangen.“'}
+ ],
+ solo:[
+  {src:'BAD/VaeSolo1.png',badge:'🔥 Selbstbefriedigung · Erlösung',caption:'„Mit langsamen, fordernden Berührungen baut sie den angestauten Frust der endlosen Schlachten ab.“'},
+  {src:'BAD/VaeSolo2.png',badge:'🔥 Selbstbefriedigung · Erlösung',caption:'„Ihre Finger finden genau den Rhythmus, der ihren Atem stocken und den Urblitz in ihr aufsteigen lässt.“'},
+  {src:'BAD/VaeSolo3.png',badge:'🔥 Selbstbefriedigung · Erlösung',caption:'„Im Moment der Erlösung entlädt sich ihre gesamte sexuelle Spannung in einem warmen, zitternden Schauer.“'}
+ ],
+ toy:[
+  {src:'BAD/VaeToy1.png',badge:'⚡ Äther-Relikt · Spielzeug',caption:'„Mit einem von reiner Äther-Vibration durchströmten Kristallstab treibt sie sich selbst an den Rand der Ekstase.“'},
+  {src:'BAD/VaeToy2.png',badge:'⚡ Äther-Relikt · Spielzeug',caption:'„Jede pulsierende Welle des Relikts lässt ihre Knie weich werden und löst die letzte Anspannung.“'},
+  {src:'BAD/VaeToy3.png',badge:'⚡ Äther-Relikt · Spielzeug',caption:'„Sie beißt sich auf die Unterlippe, während die Vibrationen immer schneller und intensiver werden.“'}
+ ],
+ mirror:[
+  {src:'BAD/VaeMirror1.png',badge:'🪞 Spiegel · Begierde',caption:'„Vor dem großen Wandspiegel betrachtet sie jede Kurve ihres göttlichen Körpers und berührt sich selbst.“'},
+  {src:'BAD/VaeMirror2.png',badge:'🪞 Spiegel · Begierde',caption:'„Ihr eigenes Spiegelbild mit glühenden Augen anzusehen, heizt ihr Verlangen nur noch weiter an.“'},
+  {src:'BAD/VaeMirror3.png',badge:'🪞 Spiegel · Begierde',caption:'„Mit einer Hand an der kalten Spiegelscheibe und der anderen zwischen ihren Schenkeln verliert sie die Kontrolle.“'}
+ ],
+ bathPlay:[
+  {src:'BAD/VaeBathPlay1.png',badge:'💦 Heißes Bad · Hingabe',caption:'„Im dampfenden Wasser der Marmorwanne gleiten ihre Hände unter der Oberfläche langsam über ihre Haut.“'},
+  {src:'BAD/VaeBathPlay2.png',badge:'💦 Heißes Bad · Hingabe',caption:'„Die Hitze des Wassers und ihre eigenen Berührungen lassen jede Spur von Kampffrust dahinschmelzen.“'},
+  {src:'BAD/VaeBathPlay3.png',badge:'💦 Heißes Bad · Hingabe',caption:'„Wellen schlagen über den Wannenrand, als sie sich mitten im warmen Dampf der Lust hingibt.“'}
+ ]
+};
+
+const nsfwActivitiesData=[
+ {
+  id:'masturbate',
+  pool:'solo',
+  icon:'🔥',
+  name:'Sich selbst befriedigen',
+  tag:'Erlösung · Frustabbau',
+  desc:'Vaelith legt sich auf ihr Bett und befriedigt sich selbst, um ihre sexuelle Spannung komplett abzubauen (-45 % Spannung).',
+  rewardText:'Buff: +35 % Gesamtschaden & +12 % Krit-Chance (10m)',
+  cooldownMs:1800000,
+  tensionDrop:45,
+  apply:()=>{
+   state.nsfw.buff={id:'masturbate',label:'🔥 Befriedigt (+35% DMG & +12% Krit)',dmgMult:1.35,critChanceBonus:0.12,critDmgBonus:0,ocMult:1,essMult:1,until:Date.now()+600000};
+  }
+ },
+ {
+  id:'ether_toy',
+  pool:'toy',
+  icon:'⚡',
+  name:'Äther-Vibrationsrelikt',
+  tag:'Intensive Stimulation',
+  desc:'Nutzt ein mit Urblitz-Vibrationen geladenes Artefakt für einen überwältigenden Höhepunkt (-55 % Spannung).',
+  rewardText:'Buff: +45 % Entladung & +40 % Krit-Schaden (10m)',
+  cooldownMs:1800000,
+  tensionDrop:55,
+  apply:()=>{
+   state.nsfw.buff={id:'ether_toy',label:'⚡ Ekstase-Schub (+45% Entl. & +40% Krit)',dmgMult:1,critChanceBonus:0,critDmgBonus:0.40,ocMult:1.45,essMult:1,until:Date.now()+600000};
+  }
+ },
+ {
+  id:'mirror_tease',
+  pool:'mirror',
+  icon:'🪞',
+  name:'Lust vor dem Spiegel',
+  tag:'Selbstverlangen · Fokus',
+  desc:'Berührt sich vor dem großen Spiegel und genießt ihren eigenen Anblick (-35 % Spannung).',
+  rewardText:'Buff: +40 % Blitzessenz & +25 % Schaden (10m)',
+  cooldownMs:1800000,
+  tensionDrop:35,
+  apply:()=>{
+   state.nsfw.buff={id:'mirror_tease',label:'🪞 Spiegel-Lust (+40% Ess. & +25% DMG)',dmgMult:1.25,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1.4,until:Date.now()+600000};
+  }
+ },
+ {
+  id:'bath_pleasure',
+  pool:'bathPlay',
+  icon:'💦',
+  name:'Intimes Bad nehmen',
+  tag:'Wärme & Hingabe',
+  desc:'Entspannt im heißen Wasser und verwöhnt sich selbst bis zur völligen Erschöpfung (-40 % Spannung, +25 % Hygiene).',
+  rewardText:'Buff: +30 % Schaden & +30 % Entladung (10m)',
+  cooldownMs:1800000,
+  tensionDrop:40,
+  apply:()=>{
+   if(state.lounge)state.lounge.hygiene=Math.min(100,(Number(state.lounge.hygiene)||50)+25);
+   state.nsfw.buff={id:'bath_pleasure',label:'💦 Heiße Hingabe (+30% DMG & Entl.)',dmgMult:1.3,critChanceBonus:0,critDmgBonus:0,ocMult:1.3,essMult:1,until:Date.now()+600000};
+  }
+ }
+];
+
+let currentNsfwPool='private';
+let currentNsfwIdx=-1;
+function ensureNsfwState(){
+ if(!state.nsfw||typeof state.nsfw!=='object'){
+  state.nsfw={tension:55,lastGrowAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}};
+ }
+ if(!state.nsfw.cooldowns||typeof state.nsfw.cooldowns!=='object')state.nsfw.cooldowns={};
+ // Sexuelle Spannung & Frust steigen über reale Stunden langsam an (ca. +6 % pro Stunde ohne Erlösung)
+ const now=Date.now();
+ const lastG=Number(state.nsfw.lastGrowAt)||now;
+ const hrs=(now-lastG)/3600000;
+ if(hrs>=0.25){
+  state.nsfw.tension=Math.max(10,Math.min(100,(Number(state.nsfw.tension)||50)+hrs*6));
+  state.nsfw.lastGrowAt=now;
+ }
+}
+function applyNsfwArtFallback(imgEl,item){
+ if(!imgEl)return;
+ imgEl.onerror=null;
+ imgEl.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><defs><radialGradient id="nbg" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#591236"/><stop offset="65%" stop-color="#1c0816"/><stop offset="100%" stop-color="#08040a"/></radialGradient></defs><rect width="640" height="440" fill="url(#nbg)"/><circle cx="320" cy="175" r="105" fill="none" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 6"/><text x="320" y="172" text-anchor="middle" fill="#fecdd3" font-family="Georgia,serif" font-size="20" font-weight="bold">${item.badge}</text><text x="320" y="204" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="16">Vaeliths Gemach</text></svg>`);
+}
+function setNsfwScene(poolName,forceDifferent=true){
+ const pool=nsfwArtPools[poolName]||nsfwArtPools.private;
+ currentNsfwPool=poolName;
+ let choices=pool.map((_,i)=>i);
+ if(forceDifferent&&choices.length>1&&currentNsfwIdx>=0&&currentNsfwIdx<pool.length){
+  choices=choices.filter(i=>i!==currentNsfwIdx);
+ }
+ const idx=choices[Math.floor(Math.random()*choices.length)]??0;
+ currentNsfwIdx=idx;
+ const item=pool[idx]||pool[0];
+ const img=$('nsfwStageImg');
+ if(img){
+  img.onerror=()=>applyNsfwArtFallback(img,item);
+  img.src=item.src;
+ }
+ setText('nsfwCategoryBadge',item.badge);
+ setText('nsfwCaptionText',item.caption);
+}
+function triggerNsfwActivity(actId){
+ ensureNsfwState();
+ const act=nsfwActivitiesData.find(a=>a.id===actId);
+ if(!act)return;
+ const now=Date.now();
+ const readyAt=Number(state.nsfw.cooldowns[act.id])||0;
+ if(readyAt>now){
+  const remMin=Math.ceil((readyAt-now)/60000);
+  setNsfwScene(act.pool,true);
+  toast(`⏳ Noch ${remMin} Min. Abklingzeit (Vorschau geladen)`);
+  return;
+ }
+ state.nsfw.cooldowns[act.id]=now+act.cooldownMs;
+ state.nsfw.tension=Math.max(5,Math.round((Number(state.nsfw.tension)||50)-act.tensionDrop));
+ state.nsfw.lastGrowAt=now;
+ setNsfwScene(act.pool,true);
+ act.apply();
+ playSound('upgrade');
+ toast(`${act.icon} ${act.name} abgeschlossen!
+${act.rewardText}`);
+ say(`${act.icon} Vaelith baut ihre Spannung ab (${act.name} · ${act.rewardText}).`);
+ renderNsfwPage(true);
+ render();
+ save();
+}
+let lastNsfwSig='';
+function renderNsfwPage(force=false){
+ ensureNsfwState();
+ const now=Date.now();
+ const t=Math.round(Number(state.nsfw.tension)||50);
+ const tRank=t<=30?'Vollkommen befriedigt (+15 % DMG)':(t<=65?'Ausgeglichen (+5 % DMG)':(t>=85?'Stark frustriert (-8 % DMG)':'Angespannt'));
+ setText('nsfwTensionText',`${t}% · ${tRank}`);
+ if($('nsfwTensionBar'))$('nsfwTensionBar').style.width=t+'%';
+ const nb=getActiveNsfwBuff();
+ if(nb){
+  const remS=Math.max(1,Math.ceil((nb.until-now)/1000));
+  setText('nsfwActiveBuffStatus',`Aktiv: ${nb.label} (${Math.ceil(remS/60)}m)`);
+ }else{
+  setText('nsfwActiveBuffStatus','Kein aktiver Entspannungs-Segen');
+ }
+ const sig=nsfwActivitiesData.map(a=>{
+  const rem=Math.max(0,Math.ceil(((Number(state.nsfw.cooldowns[a.id])||0)-now)/60000));
+  return `${a.id}:${rem}`;
+ }).join('|')+'|'+t;
+ if(!force&&sig===lastNsfwSig)return;
+ lastNsfwSig=sig;
+ const grid=$('nsfwActivityGrid');
+ if(!grid)return;
+ grid.innerHTML=nsfwActivitiesData.map(a=>{
+  const remMs=Math.max(0,(Number(state.nsfw.cooldowns[a.id])||0)-now);
+  const onCd=remMs>0;
+  const remMin=Math.ceil(remMs/60000);
+  return `
+   <div class="nsfw-act-card">
+    <div>
+     <div class="nsfw-act-head">
+      <div class="nsfw-act-icon">${a.icon}</div>
+      <div>
+       <div class="nsfw-act-title">${a.name}</div>
+       <div class="nsfw-act-tag">${a.tag}</div>
+      </div>
+     </div>
+     <div class="nsfw-act-desc">${a.desc}</div>
+    </div>
+    <div>
+     <div class="nsfw-act-reward">${a.rewardText}</div>
+     <button type="button" class="buy ${onCd?'locked':''}" data-nsfw-act="${a.id}" style="margin-top:0">${onCd?`⏳ Bereit in ${remMin} Min. (Vorschau)`:`${a.icon} Jetzt ausführen`}</button>
+    </div>
+   </div>
+  `;
+ }).join('');
+ grid.querySelectorAll('[data-nsfw-act]').forEach(btn=>{
+  btn.onclick=()=>triggerNsfwActivity(btn.dataset.nsfwAct);
+ });
+}
+
 function getActiveLoungeBuff(){
+ if(!isLoungeEnabled())return null;
  const b=state.lounge&&state.lounge.buff;
  if(b&&b.until>Date.now())return b;
  return null;
 }
 function getLoungeHygieneMult(){
+ if(!isLoungeEnabled())return 1.0;
  const h=Math.max(0,Math.min(100,Number(state.lounge&&state.lounge.hygiene)||0));
  return h>=80?1.12:(h>=50?1.05:1.0);
+}
+function getActiveBusinessBuff(){
+ if(!isBusinessEnabled())return null;
+ const b=state.business&&state.business.buff;
+ if(b&&b.until>Date.now())return b;
+ return null;
 }
 function toggleReiatsuSuppression(){
  if(!state.reiatsuSuppressed){
@@ -5587,9 +6399,21 @@ function damageMult(){
  if(Array.isArray(state.completedFlashbacks)&&state.completedFlashbacks.length>0){
   m*=(1 + state.completedFlashbacks.length*0.15);
  }
+ if(isBusinessEnabled()){
+  ensureBusinessState();
+  const bizDom=Number(state.business.dominance)||0;
+  if(bizDom>0)m*=(1+bizDom*0.08);
+  const bBuff=getActiveBusinessBuff();
+  if(bBuff&&bBuff.dmgMult)m*=bBuff.dmgMult;
+ }
+ if(isNsfwEnabled()){
+  const nBuff=getActiveNsfwBuff();
+  if(nBuff&&nBuff.dmgMult)m*=nBuff.dmgMult;
+  m*=getNsfwTensionMult();
+ }
  return m;
 }
-function critChance(){const seas=getActiveSeasonalEvent();return Math.min(.85,.05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0))}
+function critChance(){const seas=getActiveSeasonalEvent();const nb=getActiveNsfwBuff();return Math.min(.85,.05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0))}
 function getRegionNameForStage(st){
  return st<10?'Der Grabgletscher':st<20?'Die Stadt ohne Namen':st<30?'Die Kathedrale der Lüge':st<40?'Der Thron jenseits der Zeit':st<50?'Das Sternengrab von Nharak':st<60?'Der Ewige Zeitriss':st<75?'Die Zitadelle des falschen Lichts':'Aureons Allerheiligstes';
 }
@@ -5625,14 +6449,14 @@ function calcStageRewardsAndEfficiency(st,combatInfo){
  const {avgHit,effSpeed,dps}=combatInfo||calcExpectedPlayerDps();
  const {anom}=getActiveWeeklyAnomaly();
  const seas=getActiveSeasonalEvent();
- const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1);
+ const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1);
  const mercyMult=isLoreBuffActive('mercy')?(state.loreBuff&&state.loreBuff.mult?state.loreBuff.mult:1.35):1;
  const moralGold=getMoralityAlignment().goldMult||1;
  const isBoss=(st%10===0);
  const hp=enemyMaxForStage(st,false,false);
 
  let gold=(5+st*2)*(1+(state.upgrades.greed||0)*0.18*getUpgradeRefinementMult('greed'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('crown')*getRelicBonusMult('chalice')*moralGold*(getHighestStage()>=15||st>=15?1.15:1)*(state.echoes>=5?1.3:1)*compResMult*mercyMult*(anom.goldMult||1)*(seas?seas.goldMult||1:1);
- const lbEssCalc=(getActiveLoungeBuff()?.essMult)||1;let ess=(1+Math.floor(st/4))*(1+(state.upgrades.essence||0)*0.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*moralGold*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssCalc*(anom.essMult||1)*(seas?seas.essMult||1:1);
+ const lbEssCalc=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1);let ess=(1+Math.floor(st/4))*(1+(state.upgrades.essence||0)*0.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*moralGold*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssCalc*(anom.essMult||1)*(seas?seas.essMult||1:1);
  if(isBoss){
   gold+=st*15;
   ess+=st;
@@ -5720,7 +6544,7 @@ function buySkill(id){
 function buyTalent(id){let t=talentData.find(x=>x.id===id);if(!t)return;const l=state.talents[id]||0;let cost=id==='overdrive'?Math.floor(t.base*Math.pow(1.65,l)):(t.base*Math.pow(2,l));if(state.echoes<cost||l>=t.max){toast('Nicht genug Echos oder maximaler Rang erreicht');return;}state.echoes-=cost;state.talents[id]=l+1;syncOptimalFarmStageIfNeeded(false);playSound('upgrade');toast(t.name+' dauerhaft verbessert');render()}
 function attackTick(allowAnim=true){
  let damage=state.attack*damageMult()*(1+state.upgrades.power*.14*getUpgradeRefinementMult('power'));
- const seasCrit=getActiveSeasonalEvent();const lBuffCrit=getActiveLoungeBuff();const critMult=2.5+(state.upgrades.penetration||0)*.25*getUpgradeRefinementMult('penetration')+(state.talents.cataclysm||0)*.3+((seasCrit&&!state.invasionActive)?seasCrit.critDmgBonus||0:0)+(lBuffCrit?lBuffCrit.critDmgBonus||0:0);
+ const seasCrit=getActiveSeasonalEvent();const lBuffCrit=getActiveLoungeBuff();const critMult=2.5+(state.upgrades.penetration||0)*.25*getUpgradeRefinementMult('penetration')+(state.talents.cataclysm||0)*.3+((seasCrit&&!state.invasionActive)?seasCrit.critDmgBonus||0:0)+(lBuffCrit?lBuffCrit.critDmgBonus||0:0)+((getActiveNsfwBuff()?.critDmgBonus)||0);
  const isCrit=Math.random()<critChance();
  if(isCrit)damage*=critMult;
  const isWrath=state.skills.wrath>0&&Math.random()<.025;
@@ -5759,7 +6583,7 @@ function attackTick(allowAnim=true){
    const {anom}=getActiveWeeklyAnomaly();
    const compOcMult=(state.activeCompanion==='lysera'&&state.rivalAwakened)?1.25:1;
    const buffOcMult=isLoreBuffActive('wrath')?1.25:1;
-   const seasOc=getActiveSeasonalEvent();const lbOc=(getActiveLoungeBuff()?.ocMult)||1;const baseGain=(0.35+((state.skills.timefracture||0)*0.14)+(state.relics.includes('wings')?0.2*getRelicScale('wings'):0))*compOcMult*buffOcMult*lbOc*(anom.ocMult||1)*(seasOc?seasOc.ocMult||1:1);
+   const seasOc=getActiveSeasonalEvent();const lbOc=((getActiveLoungeBuff()?.ocMult)||1)*((getActiveBusinessBuff()?.ocMult)||1)*((getActiveNsfwBuff()?.ocMult)||1);const baseGain=(0.35+((state.skills.timefracture||0)*0.14)+(state.relics.includes('wings')?0.2*getRelicScale('wings'):0))*compOcMult*buffOcMult*lbOc*(anom.ocMult||1)*(seasOc?seasOc.ocMult||1:1);
    const gain=baseGain/stackDiff;
    state.overcharge=(state.overcharge||0)+gain;
    if(state.overcharge>=100){
@@ -5817,10 +6641,10 @@ function killEnemy(){
  }
  const {anom}=getActiveWeeklyAnomaly();
  const seas=getActiveSeasonalEvent();
- const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1);
+ const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1);
  const mercyMult=isLoreBuffActive('mercy')?(state.loreBuff&&state.loreBuff.mult?state.loreBuff.mult:1.35):1;
  let gold=(5+state.stage*2)*(1+(state.upgrades.greed||0)*.18*getUpgradeRefinementMult('greed'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('crown')*getRelicBonusMult('chalice')*(getMoralityAlignment().goldMult||1)*(getHighestStage()>=15?1.15:1)*(state.echoes>=5?1.3:1)*compResMult*mercyMult*(anom.goldMult||1)*(seas?seas.goldMult||1:1);
- const lbEssKill=(getActiveLoungeBuff()?.essMult)||1;let ess=(1+Math.floor(state.stage/4))*(1+state.upgrades.essence*.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*(getMoralityAlignment().goldMult||1)*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssKill*(anom.essMult||1)*(seas?seas.essMult||1:1);
+ const lbEssKill=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1);let ess=(1+Math.floor(state.stage/4))*(1+state.upgrades.essence*.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*(getMoralityAlignment().goldMult||1)*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssKill*(anom.essMult||1)*(seas?seas.essMult||1:1);
  state.gold+=gold;state.essence+=ess;
 
  const throneLvl=getConstellationLevel('brokenThrone');
@@ -6197,7 +7021,7 @@ function prestigeGain(){
  return Math.max(1,Math.floor(Math.sqrt(hs-8)*deepMult*(1+state.talents.truth*.1)*mirrorMult*(anom.echoMult||1))+(seas?seas.bonusEcho||0:0));
 }
 function doPrestige(){let gain=prestigeGain();if(gain<1)return; if(!confirm('Ein neues Zeitalter beginnen? Du erhältst '+gain+' Echos. Gold, Essenz, Stufen und die Offline-Ertragshistorie werden zurückgesetzt.'))return;
- state.echoes+=gain;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;state.reincarnations=(state.reincarnations||0)+1;state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;state.stage=1;state.maxStageReached=1;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.attack=8;state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');save()}
+ state.echoes+=gain;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;state.reincarnations=(state.reincarnations||0)+1;state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;state.stage=1;state.maxStageReached=1;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8;state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');save()}
 let domBuilt=false;
 function buildInteractiveLists(){
  $('upgradeGrid').innerHTML=upgradeData.map(u=>`<div class="card"><div class="cardhead"><div class="cardicon">${u.icon}</div><div><div class="cardtitle">${u.name}</div><div class="level" id="up-lvl-${u.id}">Rang 0</div></div></div><div class="carddesc">${u.desc}<span class="stat-val-line"><br>${u.stat}</span></div><button class="buy" type="button" id="up-btn-${u.id}" data-up="${u.id}">⬡ 0 Gold</button><button class="refine-btn" type="button" id="up-ref-${u.id}" title="Mit Spiegelscherben dauerhaft veredeln (+20 % Grundwert pro Stufe, bleibt nach Prestige)">🪞 Veredeln ✦0/10 (1 Scherbe)</button></div>`).join('');
@@ -6621,6 +7445,84 @@ function setText(id,val){
  const el=$(id);
  if(el){el.textContent=s;domTextCache[id]=s;}
 }
+
+function setLoungeSubtab(sub){
+ const target=(sub==='gemach'&&isNsfwEnabled())?'gemach':'zuflucht';
+ state.loungeSubtab=target;
+ const zEl=$('lounge-sub-zuflucht');
+ const gEl=$('lounge-sub-gemach');
+ if(zEl)zEl.style.display=(target==='zuflucht')?'block':'none';
+ if(gEl)gEl.style.display=(target==='gemach')?'block':'none';
+ document.querySelectorAll('[data-lounge-sub]').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.loungeSub===target);
+ });
+ setText('loungeMainHeading',target==='gemach'?'Vaeliths Gemach · Privat':'Vaeliths Zuflucht · Lounge');
+ const inLounge=Boolean($('page-lounge')&&$('page-lounge').classList.contains('active'));
+ document.body.classList.toggle('lounge-chill-mode',inLounge&&target==='zuflucht');
+ document.body.classList.toggle('nsfw-theme-mode',inLounge&&target==='gemach');
+ if(inLounge){
+  if(typeof updateOstForActiveTab==='function')updateOstForActiveTab('lounge');
+  if(target==='gemach'){
+   setNsfwScene('private',false);
+   renderNsfwPage(true);
+  }else{
+   setLoungeScene('casual',false);
+   renderLoungePage(true);
+  }
+ }
+}
+function syncModulesAndLayoutUI(){
+ const loungeOn=isLoungeEnabled();
+ const bizOn=isBusinessEnabled();
+ const nsfwOn=isNsfwEnabled();
+ const posLeft=(state.tabPosition==='left');
+
+ if($('tabBtnLounge'))$('tabBtnLounge').style.display=loungeOn?'flex':'none';
+ if($('tabBtnBusiness'))$('tabBtnBusiness').style.display=bizOn?'flex':'none';
+
+ // Sub-Tab Leiste in der Lounge für "Zuflucht" / "Gemach" nur zeigen, wenn NSFW aktiviert ist
+ if($('loungeSubtabsBar')){
+  $('loungeSubtabsBar').style.display=nsfwOn?'grid':'none';
+ }
+ if(!nsfwOn&&state.loungeSubtab==='gemach'){
+  setLoungeSubtab('zuflucht');
+ }
+
+ // Falls ein deaktivierter Tab gerade offen ist, sauber auf Kampf wechseln
+ const actBtn=document.querySelector('.tab.active');
+ const actPage=actBtn?actBtn.dataset.page:'battle';
+ if((actPage==='lounge'&&!loungeOn)||(actPage==='business'&&!bizOn)){
+  const battleBtn=document.querySelector('.tab[data-page="battle"]');
+  if(battleBtn)battleBtn.click();
+ }
+
+ // Spaltenanzahl für untere Tab-Leiste dynamisch anpassen (5 Basis-Tabs + Lounge + Business)
+ const nav=$('mainTabsNav');
+ if(nav){
+  const visibleCount=5+(loungeOn?1:0)+(bizOn?1:0);
+  if(!posLeft){
+   nav.style.gridTemplateColumns=`repeat(${visibleCount},1fr)`;
+  }else{
+   nav.style.gridTemplateColumns='';
+  }
+ }
+ document.body.classList.toggle('tabs-left',posLeft);
+
+ if($('toggleLoungeModuleBtn'))$('toggleLoungeModuleBtn').textContent=loungeOn?'🛋 Lounge-Bereich: Aktiv':'🛋 Lounge-Bereich: Deaktiviert';
+ if($('toggleBusinessModuleBtn'))$('toggleBusinessModuleBtn').textContent=bizOn?'💼 Business-Bereich: Aktiv':'💼 Business-Bereich: Deaktiviert';
+ if($('toggleNsfwModuleBtn')){
+  if(!isNsfwUnlocked()){
+   $('toggleNsfwModuleBtn').textContent='🔒 Privater Bereich: Gesperrt (Passwort erforderlich)';
+  }else{
+   $('toggleNsfwModuleBtn').textContent=nsfwOn?'🕯 Gemach / NSFW (in Lounge): Aktiv':'🕯 Gemach / NSFW (in Lounge): Deaktiviert';
+  }
+ }
+ if($('nsfwPasswordBox')&&isNsfwUnlocked()){
+  $('nsfwPasswordBox').style.display='none';
+ }
+ if($('toggleTabPositionBtn'))$('toggleTabPositionBtn').textContent=posLeft?'🧭 Tab-Ausrichtung: Links (Seite)':'🧭 Tab-Ausrichtung: Unten';
+}
+
 function render(){
  if(!domBuilt)buildInteractiveLists();
  setText('gold',fmt(state.gold));setText('essence',fmt(state.essence));setText('echoes',fmt(state.echoes));checkTitleUnlocks();
@@ -6660,10 +7562,38 @@ function render(){
    $('loungeBuffPill').textContent=`${lnb.label} · ${mStr}`;
   }
  }
+ if($('bizBuffPill')){
+  const bzb=getActiveBusinessBuff();
+  $('bizBuffPill').classList.toggle('active',Boolean(bzb));
+  if(bzb){
+   const remS=Math.max(1,Math.ceil((bzb.until-Date.now())/1000));
+   const mStr=remS>90?`${Math.ceil(remS/60)}m`:`${remS}s`;
+   $('bizBuffPill').textContent=`${bzb.label} · ${mStr}`;
+  }
+ }
+ if($('nsfwBuffPill')){
+  const nsb=getActiveNsfwBuff();
+  $('nsfwBuffPill').classList.toggle('active',Boolean(nsb));
+  if(nsb){
+   const remS=Math.max(1,Math.ceil((nsb.until-Date.now())/1000));
+   const mStr=remS>90?`${Math.ceil(remS/60)}m`:`${remS}s`;
+   $('nsfwBuffPill').textContent=`${nsb.label} · ${mStr}`;
+  }
+ }
  const inLounge=Boolean($('page-lounge')&&$('page-lounge').classList.contains('active'));
- document.body.classList.toggle('lounge-chill-mode',inLounge);
- if(inLounge&&typeof renderLoungePage==='function'){
+ const inGemach=inLounge&&state.loungeSubtab==='gemach'&&isNsfwEnabled();
+ document.body.classList.toggle('lounge-chill-mode',inLounge&&!inGemach);
+ document.body.classList.toggle('nsfw-theme-mode',inGemach);
+ if(inLounge&&!inGemach&&typeof renderLoungePage==='function'){
   renderLoungePage();
+ }
+ if(inGemach&&typeof renderNsfwPage==='function'){
+  renderNsfwPage();
+ }
+ const inBiz=Boolean($('page-business')&&$('page-business').classList.contains('active'));
+ document.body.classList.toggle('business-theme-mode',inBiz);
+ if(inBiz&&typeof renderBusinessPage==='function'){
+  renderBusinessPage();
  }
  if($('companionActivePill')){
   const comp=state.activeCompanion;
@@ -7819,7 +8749,384 @@ function refreshCachedThemeColors(){
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
 function save(){try{state.lastTime=Date.now();localStorage.setItem('thunderborn-save-v1',JSON.stringify(state))}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
 function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','phonkcalm'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000);if(rawElapsed>=5){enableAutoSmartFarmForOffline();}const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;if(rawElapsed>=10&&(offGold>0||offEss>0)){state.gold+=offGold;state.essence+=offEss;const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));if(typeof clearArenaAnimations==='function')clearArenaAnimations();document.body.classList.toggle('lounge-chill-mode',b.dataset.page==='lounge');if(typeof updateOstForActiveTab==='function')updateOstForActiveTab(b.dataset.page);if(b.dataset.page==='lounge'){setLoungeScene('casual',true);renderLoungePage(true);}}));
+
+// === VAELITHS IMPERIUM / BUSINESS SYSTEM (ANZUG, DOMINANZ, ANSAGE, IMMOBILIEN & SCHWARZMARKT) ===
+const businessArtPools={
+ suit:[
+  {src:'BUSINESS/VaeSuit1.png',badge:'🕴 Syndikat · Souveränin',caption:'„Im maßgeschneiderten dunklen Anzug beherrscht Vaelith nicht nur den Himmel, sondern auch jede Straße und jedes Viertel.“'},
+  {src:'BUSINESS/VaeSuit2.png',badge:'🕴 Syndikat · Souveränin',caption:'„Kalter Blick, scharfer Schnitt: Wer mit der Sturmgeborenen verhandelt, unterschreibt zu ihren Bedingungen.“'},
+  {src:'BUSINESS/VaeSuit3.png',badge:'🕴 Syndikat · Souveränin',caption:'„Hoch über der Skyline der Unterstadt zählt sie die Einnahmen ihres wachsenden Imperiums.“'},
+  {src:'BUSINESS/VaeSuit4.png',badge:'🕴 Syndikat · Souveränin',caption:'„Gold, Macht und absoluter Respekt – selbst ohne gezogenes Schwert erzittert der Rat vor ihr.“'},
+  {src:'BUSINESS/VaeSuit5.png',badge:'🕴 Syndikat · Souveränin',caption:'„Ein einziges Nicken genügt, und ganze Handelsrouten wechseln noch in derselben Nacht den Besitzer.“'}
+ ],
+ estates:[
+  {src:'BUSINESS/VaeEstate1.png',badge:'🏢 Immobilien · Imperium',caption:'„Vom düsteren Hochhaus bis zum gesamten Hafenviertel – jeder Stein dieser Stadt zahlt Pacht an Vaelith.“'},
+  {src:'BUSINESS/VaeEstate2.png',badge:'🏢 Immobilien · Imperium',caption:'„Sie blickt von der Terrasse ihres Penthouses auf die Lichter der Stadt herab, die ihr längst gehört.“'},
+  {src:'BUSINESS/VaeEstate3.png',badge:'🏢 Immobilien · Imperium',caption:'„Verträge besiegelt mit einem Funken Urblitz: Niemand wagt es, die Miete der Göttin schuldig zu bleiben.“'},
+  {src:'BUSINESS/VaeEstate4.png',badge:'🏢 Immobilien · Imperium',caption:'„Luxus-Penthouses, Tresore und geheime Übergabepunkte unter einem einzigen Dach vereint.“'},
+  {src:'BUSINESS/VaeEstate5.png',badge:'🏢 Immobilien · Imperium',caption:'„Ein Imperium aus Stahl, Glas und Gold – errichtet auf den Ruinen von Aureons alten Tempeln.“'}
+ ],
+ cartel:[
+  {src:'BUSINESS/VaeCartel1.png',badge:'🧪 Schwarzmarkt · Kartell',caption:'„In den verborgenen Laboren der Unterstadt wird reine Äther-Essenz veredelt und teuer an die Eliten verkauft.“'},
+  {src:'BUSINESS/VaeCartel2.png',badge:'🧪 Schwarzmarkt · Kartell',caption:'„Kein Gramm verlässt das Viertel ohne Vaeliths Siegel – sie allein kontrolliert den gesamten Untergrundhandel.“'},
+  {src:'BUSINESS/VaeCartel3.png',badge:'🧪 Schwarzmarkt · Kartell',caption:'„Mit eiskalter Präzision überwacht sie die Lieferketten und kassiert jeden einzelnen Goldbarren ein.“'},
+  {src:'BUSINESS/VaeCartel4.png',badge:'🧪 Schwarzmarkt · Kartell',caption:'„Schmuggler und Alchemisten neigen das Haupt, sobald die Herrin des Kartells die Lagerhalle betritt.“'},
+  {src:'BUSINESS/VaeCartel5.png',badge:'🧪 Schwarzmarkt · Kartell',caption:'„Verbotene Substanzen, höchste Margen: Der Schwarzmarkt floriert unter ihrem gnadenlosen Schutz.“'}
+ ],
+ dominant:[
+  {src:'BUSINESS/VaeDom1.png',badge:'👑 Dominanz · Ansage',caption:'„‚Hört gut zu: Ab heute gehört dieses Revier mir. Wer sich widersetzt, spürt den Donner persönlich.‘“'},
+  {src:'BUSINESS/VaeDom2.png',badge:'👑 Dominanz · Ansage',caption:'„Mit unerschütterlicher Dominanz zwingt sie jeden Rivalen auf die Knie, ohne auch nur einen Finger zu krümmen.“'},
+  {src:'BUSINESS/VaeDom3.png',badge:'👑 Dominanz · Ansage',caption:'„Eine unmissverständliche Ansage im Sitzungssaal – niemand wagt es, ihrem Blick standzuhalten.“'},
+  {src:'BUSINESS/VaeDom4.png',badge:'👑 Dominanz · Ansage',caption:'„Absolute Autorität: Selbst die mächtigsten Bosse der Unterwelt verneigen sich vor ihrer Präsenz.“'},
+  {src:'BUSINESS/VaeDom5.png',badge:'👑 Dominanz · Ansage',caption:'„‚Ich bitte nicht um Respekt. Ich nehme mir, was mir zusteht.‘“'}
+ ]
+};
+
+const businessUnitsData=[
+ {
+  id:'estates',
+  pool:'estates',
+  icon:'🏢',
+  name:'Immobilien-Imperium',
+  desc:'Kaufe Penthouses, Spielcasinos & ganze Stadtviertel für stetige Mieteinnahmen.',
+  baseCost:250,
+  growth:1.65,
+  costType:'gold',
+  yieldDesc:lvl=>lvl<=0?'+18 Gold/Sek. ab Stufe 1':`+${fmt(calcBizEstateGoldPerSec(lvl))}/Sek. Gold`,
+  visitLabel:'🔑 Pacht kassieren (30m)',
+  visitRewardText:'Segen: +40 % Gold aus Kämpfen (10m)',
+  visitApply:()=>{
+   state.business.buff={id:'estates',label:'🏢 Miet-Monopol (+40% Gold)',dmgMult:1,goldMult:1.4,essMult:1,ocMult:1,until:Date.now()+600000};
+  }
+ },
+ {
+  id:'cartel',
+  pool:'cartel',
+  icon:'🧪',
+  name:'Untergrund-Kartell',
+  desc:'Verwalte den Schwarzmarkt- & Drogenhandel mit hochreinen Äther-Substanzen.',
+  baseCost:450,
+  growth:1.72,
+  costType:'gold',
+  yieldDesc:lvl=>lvl<=0?'+35 Gold & +2 Essenz/Sek. ab Stufe 1':`+${fmt(calcBizCartelGoldPerSec(lvl))}/Sek. Gold & +${fmt(calcBizCartelEssPerSec(lvl))}/Sek. Essenz`,
+  visitLabel:'📦 Ware prüfen (30m)',
+  visitRewardText:'Segen: +45 % Blitzessenz (10m)',
+  visitApply:()=>{
+   state.business.buff={id:'cartel',label:'🧪 Äther-Kartell (+45% Essenz)',dmgMult:1,goldMult:1,essMult:1.45,ocMult:1,until:Date.now()+600000};
+  }
+ },
+ {
+  id:'nightclub',
+  pool:'suit',
+  icon:'🥂',
+  name:'VIP-Clubs & Geldwäsche',
+  desc:'Exklusive Nachtclubs vervielfachen alle Einnahmen deines Syndikats.',
+  baseCost:800,
+  growth:1.85,
+  costType:'gold',
+  yieldDesc:lvl=>`+${lvl*25} % auf alle Imperiums-Einnahmen`,
+  visitLabel:'🥂 Club-Check (30m)',
+  visitRewardText:'Sofort: 30 Min. Imperiums-Profit & +20 % Entl.',
+  visitApply:()=>{
+   const inc=getTotalBizIncomePerSec();
+   const gBonus=Math.max(200,Math.floor((inc.goldPerSec||25)*1800));
+   const eBonus=Math.max(25,Math.floor((inc.essPerSec||2)*1800));
+   state.gold+=gBonus;
+   state.essence+=eBonus;
+   state.overcharge=Math.min(100,(state.overcharge||0)+20);
+   toast(`🥂 VIP-Club Abrechnung:
++${fmt(gBonus)} Gold & +${fmt(eBonus)} Essenz!`);
+  }
+ },
+ {
+  id:'dominance',
+  pool:'dominant',
+  icon:'👑',
+  name:'Syndikats-Dominanz',
+  desc:'Klare Ansagen & eiserne Kontrolle steigern Imperiums-Profite und Vaeliths Schaden.',
+  baseCost:120,
+  growth:1.95,
+  costType:'essence',
+  yieldDesc:lvl=>`+${lvl*30} % Imperiums-Profit & +${lvl*8} % Kampf-Schaden`,
+  visitLabel:'👑 Ansage machen (30m)',
+  visitRewardText:'Segen: +35 % Schaden & +25 % Entl. (10m)',
+  visitApply:()=>{
+   state.business.buff={id:'dominance',label:'👑 Syndikats-Ansage (+35% DMG)',dmgMult:1.35,goldMult:1,essMult:1,ocMult:1.25,until:Date.now()+600000};
+  }
+ }
+];
+
+function ensureBusinessState(){
+ if(!state.business||typeof state.business!=='object'){
+  state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};
+ }
+ if(!state.business.cooldowns||typeof state.business.cooldowns!=='object')state.business.cooldowns={};
+}
+function visitBusinessUnit(id){
+ ensureBusinessState();
+ const u=businessUnitsData.find(x=>x.id===id);
+ if(!u)return;
+ const now=Date.now();
+ const readyAt=Number(state.business.cooldowns[u.id])||0;
+ if(readyAt>now){
+  const remMin=Math.ceil((readyAt-now)/60000);
+  setBusinessScene(u.pool,true);
+  toast(`⏳ Noch ${remMin} Min. bis zum nächsten Besuch (Vorschau geladen)`);
+  return;
+ }
+ state.business.cooldowns[u.id]=now+1800000; // 30 Min Cooldown wie bei Lounge
+ setBusinessScene(u.pool,true);
+ u.visitApply();
+ playSound('upgrade');
+ if(u.id!=='nightclub'){
+  toast(`${u.icon} ${u.name}:
+${u.visitRewardText}`);
+ }
+ say(`${u.icon} Vaelith schaut bei „${u.name}“ vorbei (${u.visitRewardText}).`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+function getBizUnitCost(u){
+ ensureBusinessState();
+ const lvl=Number(state.business[u.id])||0;
+ return Math.floor(u.baseCost*Math.pow(u.growth,lvl));
+}
+function getBizGlobalMult(){
+ ensureBusinessState();
+ const clubMult=1+(Number(state.business.nightclub)||0)*0.25;
+ const domMult=1+(Number(state.business.dominance)||0)*0.30;
+ const stageScale=1+Math.max(0,(getHighestStage()-1))*0.12;
+ return clubMult*domMult*stageScale;
+}
+function calcBizEstateGoldPerSec(lvl){
+ if(lvl<=0)return 0;
+ return lvl*18*Math.pow(1.08,Math.max(0,lvl-1))*getBizGlobalMult();
+}
+function calcBizCartelGoldPerSec(lvl){
+ if(lvl<=0)return 0;
+ return lvl*35*Math.pow(1.09,Math.max(0,lvl-1))*getBizGlobalMult();
+}
+function calcBizCartelEssPerSec(lvl){
+ if(lvl<=0)return 0;
+ return lvl*2.2*Math.pow(1.07,Math.max(0,lvl-1))*getBizGlobalMult();
+}
+
+const rivalCartelsData=[
+ {id:'iron_serpents',name:'Die Eisernen Schlangen',turf:'Hafenviertel & Schmuggler-Docks',threat:'Blockieren deine Äther-Lieferungen und schöpfen 50 % deiner Imperiums-Einnahmen ab!'},
+ {id:'crimson_veil',name:'Der Karmesin-Schleier',turf:'Rotlicht- & Casino-Meile',threat:'Erpressen deine VIP-Clubs und drücken alle Imperiums-Profite auf die Hälfte!'},
+ {id:'ash_brothers',name:'Die Asche-Bruderschaft',turf:'Unterstadt-Labore',threat:'Sabotieren deine Alchemisten und stehlen 50 % deines passiven Gold- & Essenzflusses!'},
+ {id:'gold_teeth',name:'Syndikat der Goldzähne',turf:'Ost-Basar & Schwarzmärkte',threat:'Mucken auf deinem Gebiet auf und halbieren sämtliche Syndikats-Einnahmen!'},
+ {id:'void_hounds',name:'Die Leerenhunde',turf:'Alte Katakomben-Routen',threat:'Überfallen deine Kuriere und klauen 50 % deiner laufenden Business-Profite!'}
+];
+
+function isBizRivalStressing(){
+ ensureBusinessState();
+ return Boolean(state.business.activeRival&&state.business.activeRival.name);
+}
+function getBizRivalPenaltyMult(){
+ return isBizRivalStressing()?0.5:1.0;
+}
+function maybeTriggerRivalCartel(force=false){
+ if(!isBusinessEnabled())return false;
+ ensureBusinessState();
+ const totalLvl=(Number(state.business.estates)||0)+(Number(state.business.cartel)||0)+(Number(state.business.nightclub)||0)+(Number(state.business.dominance)||0);
+ if(totalLvl<1)return false;
+ if(isBizRivalStressing())return false;
+ if(!force&&Date.now()<(Number(state.business.peaceUntil)||0))return false;
+ const pick=rivalCartelsData[Math.floor(Math.random()*rivalCartelsData.length)]||rivalCartelsData[0];
+ state.business.activeRival={id:pick.id,name:pick.name,turf:pick.turf,threat:pick.threat,startedAt:Date.now()};
+ lastBizSig='';
+ if(force){
+  setBusinessScene('dominant',true);
+  toast(`⚠️ ${pick.name} machen Stress im Revier!`);
+ }
+ return true;
+}
+function confrontRivalCartel(){
+ ensureBusinessState();
+ if(!isBizRivalStressing()){
+  toast('Aktuell traut sich kein Kartell aufzumucken!');
+  return;
+ }
+ const rName=state.business.activeRival.name;
+ state.business.activeRival=null;
+ state.business.suppressedRivals=(Number(state.business.suppressedRivals)||0)+1;
+ state.business.peaceUntil=Date.now()+240000; // 4 Minuten Ruhe vor neuen Störenfrieden
+ // Sofortige Strafzahlung & Blitzessenz vom eingeschüchterten Kartell kassieren
+ const inc=getTotalBizIncomePerSec();
+ const penaltyGold=Math.max(150,Math.floor((inc.goldPerSec||25)*45));
+ const penaltyEss=Math.max(20,Math.floor((inc.essPerSec||2)*35));
+ state.gold+=penaltyGold;
+ state.essence+=penaltyEss;
+ setBusinessScene('dominant',true);
+ playSound('boss');
+ lastBizSig='';
+ say(`👑 ANSAGE GEMACHT: Vaelith geht persönlich dazwischen – „${rName}“ kuschen sofort (+${fmt(penaltyGold)} Gold & +${fmt(penaltyEss)} Essenz Schutzgeld)!`);
+ toast(`👑 Vae geht dazwischen!
+„${rName}“ mucken nicht mehr (+${fmt(penaltyGold)} Gold)!`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+
+function getTotalBizIncomePerSec(){
+ if(!isBusinessEnabled())return {goldPerSec:0,essPerSec:0};
+ ensureBusinessState();
+ const estLvl=Number(state.business.estates)||0;
+ const carLvl=Number(state.business.cartel)||0;
+ const pen=getBizRivalPenaltyMult();
+ return {
+  goldPerSec:(calcBizEstateGoldPerSec(estLvl)+calcBizCartelGoldPerSec(carLvl))*pen,
+  essPerSec:calcBizCartelEssPerSec(carLvl)*pen
+ };
+}
+let currentBizPool='suit';
+let currentBizIdx=-1;
+function applyBizArtFallback(imgEl,item){
+ if(!imgEl)return;
+ imgEl.onerror=null;
+ imgEl.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><defs><radialGradient id="bbg" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#3b1d54"/><stop offset="65%" stop-color="#140c22"/><stop offset="100%" stop-color="#07050d"/></radialGradient></defs><rect width="640" height="440" fill="url(#bbg)"/><circle cx="320" cy="175" r="105" fill="none" stroke="#ffd166" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="8 6"/><text x="320" y="172" text-anchor="middle" fill="#ffd166" font-family="Georgia,serif" font-size="22" font-weight="bold">${item.badge}</text><text x="320" y="204" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="16">Vaeliths Imperium</text></svg>`);
+}
+function setBusinessScene(poolName,forceDifferent=true){
+ const pool=businessArtPools[poolName]||businessArtPools.suit;
+ currentBizPool=poolName;
+ let choices=pool.map((_,i)=>i);
+ if(forceDifferent&&choices.length>1&&currentBizIdx>=0&&currentBizIdx<pool.length){
+  choices=choices.filter(i=>i!==currentBizIdx);
+ }
+ const idx=choices[Math.floor(Math.random()*choices.length)]??0;
+ currentBizIdx=idx;
+ const item=pool[idx]||pool[0];
+ const img=$('bizStageImg');
+ if(img){
+  img.onerror=()=>applyBizArtFallback(img,item);
+  img.src=item.src;
+ }
+ setText('bizCategoryBadge',item.badge);
+ setText('bizCaptionText',item.caption);
+}
+function buyBusinessUnit(id){
+ ensureBusinessState();
+ const u=businessUnitsData.find(x=>x.id===id);
+ if(!u)return;
+ const cost=getBizUnitCost(u);
+ if(u.costType==='essence'){
+  if(state.essence<cost){toast('Noch nicht genug Blitzessenz!');return;}
+  state.essence-=cost;
+ }else{
+  if(state.gold<cost){toast('Noch nicht genug Gold!');return;}
+  state.gold-=cost;
+ }
+ state.business[u.id]=(Number(state.business[u.id])||0)+1;
+ setBusinessScene(u.pool,true);
+ playSound('upgrade');
+ const newLvl=state.business[u.id];
+ toast(`${u.icon} ${u.name} auf Stufe ${newLvl} ausgebaut!`);
+ say(`${u.icon} Vaeliths Imperium wächst: ${u.name} erreicht Stufe ${newLvl}!`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+let lastBizSig='';
+function renderBusinessPage(force=false){
+ ensureBusinessState();
+ const inc=getTotalBizIncomePerSec();
+ const gStr=inc.goldPerSec>=10?fmt(inc.goldPerSec):inc.goldPerSec.toFixed(1);
+ const eStr=inc.essPerSec>=10?fmt(inc.essPerSec):inc.essPerSec.toFixed(1);
+ setText('bizIncomeSummaryText',`+${gStr}/s Gold · +${eStr}/s Essenz`);
+ const now=Date.now();
+ const totalLvl=(Number(state.business.estates)||0)+(Number(state.business.cartel)||0)+(Number(state.business.nightclub)||0)+(Number(state.business.dominance)||0);
+ const rankStr=totalLvl>=60?'Kaiserin der Unterwelt':totalLvl>=35?'Unantastbare Syndikats-Chefin':totalLvl>=15?'Gefürchtete Kartell-Herrin':totalLvl>=1?'Aufsteigende Souveränin':'Aufbau';
+ setText('bizDominanceStatus',`Imperiums-Stufe ${totalLvl} · ${rankStr}`);
+ const bb=getActiveBusinessBuff();
+ if(bb){
+  const remS=Math.max(1,Math.ceil((bb.until-now)/1000));
+  setText('bizActiveBuffStatus',`Aktiv: ${bb.label} (${Math.ceil(remS/60)}m)`);
+ }else{
+  setText('bizActiveBuffStatus','Kein aktiver Syndikats-Segen');
+ }
+
+ const stressing=isBizRivalStressing();
+ const rivalId=stressing?state.business.activeRival.id:'none';
+ const supCount=Number(state.business.suppressedRivals)||0;
+ const sig=businessUnitsData.map(u=>{
+  const lvl=Number(state.business[u.id])||0;
+  const cost=getBizUnitCost(u);
+  const can=u.costType==='essence'?(state.essence>=cost):(state.gold>=cost);
+  const remCd=Math.max(0,Math.ceil(((Number(state.business.cooldowns[u.id])||0)-now)/60000));
+  return `${u.id}:${lvl}:${can?1:0}:${remCd}`;
+ }).join('|')+'|'+Math.floor(inc.goldPerSec)+'|'+rivalId+'|'+supCount;
+ if(!force&&sig===lastBizSig)return;
+ lastBizSig=sig;
+
+ const rBox=$('bizRivalBox');
+ if(rBox){
+  rBox.classList.toggle('peaceful',!stressing);
+  if(stressing){
+   const rv=state.business.activeRival;
+   rBox.innerHTML=`
+    <div class="biz-rival-head">
+     <strong style="font-size:12px;color:#ff8fa3">⚠️ Rivale muckt auf: ${rv.name}</strong>
+     <span class="biz-rival-badge">-50 % Profit</span>
+    </div>
+    <p style="font-size:10px;color:var(--text);margin:3px 0 8px;line-height:1.45"><strong>Revier:</strong> ${rv.turf} · ${rv.threat}</p>
+    <button type="button" class="primary" id="confrontRivalBtn" style="padding:9px 11px;font-size:11px;border-color:#ffd166">👑 Dazwischengehen &amp; Ansage machen</button>
+   `;
+   const cBtn=$('confrontRivalBtn');
+   if(cBtn)cBtn.onclick=confrontRivalCartel;
+  }else{
+   rBox.innerHTML=`
+    <div class="biz-rival-head">
+     <strong style="font-size:11.5px;color:var(--cyan)">🕶 Rivalisierende Kartelle</strong>
+     <span class="biz-rival-badge">Eingeschüchtert: ${supCount}x</span>
+    </div>
+    <p style="font-size:9.8px;color:var(--muted);margin:2px 0 0;line-height:1.4">Aktuell herrscht Ruhe in deinen Vierteln – kein rivalisierendes Kartell wagt es aufzumucken.</p>
+   `;
+  }
+ }
+
+ const grid=$('bizGrid');
+ if(!grid)return;
+ grid.innerHTML=businessUnitsData.map(u=>{
+  const lvl=Number(state.business[u.id])||0;
+  const cost=getBizUnitCost(u);
+  const can=u.costType==='essence'?(state.essence>=cost):(state.gold>=cost);
+  const costLabel=u.costType==='essence'?`ϟ ${fmt(cost)} Essenz`:`◈ ${fmt(cost)} Gold`;
+  const remMs=Math.max(0,(Number(state.business.cooldowns[u.id])||0)-now);
+  const onCd=remMs>0;
+  const remMin=Math.ceil(remMs/60000);
+  return `
+   <div class="biz-card">
+    <div>
+     <div class="biz-card-head">
+      <div class="biz-card-icon">${u.icon}</div>
+      <div>
+       <div class="biz-card-title">${u.name}</div>
+       <div class="biz-card-lvl">Stufe ${lvl}</div>
+      </div>
+     </div>
+     <div class="biz-card-desc">${u.desc}</div>
+    </div>
+    <div>
+     <div class="biz-card-yield">${u.yieldDesc(lvl)}</div>
+     <div class="biz-btn-row">
+      <button type="button" class="buy ${can?'':'locked'}" data-biz-buy="${u.id}" style="margin-top:0">⬆ Upgrade (${costLabel})</button>
+      <button type="button" class="biz-visit-btn ${onCd?'locked':''}" data-biz-visit="${u.id}" title="${u.visitRewardText}">${onCd?`⏳ Bereit in ${remMin}m`:u.visitLabel}</button>
+     </div>
+    </div>
+   </div>
+  `;
+ }).join('');
+ grid.querySelectorAll('[data-biz-buy]').forEach(btn=>{
+  btn.onclick=()=>buyBusinessUnit(btn.dataset.bizBuy);
+ });
+ grid.querySelectorAll('[data-biz-visit]').forEach(btn=>{
+  btn.onclick=()=>visitBusinessUnit(btn.dataset.bizVisit);
+ });
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));if(typeof clearArenaAnimations==='function')clearArenaAnimations();const isGem=(b.dataset.page==='lounge'&&state.loungeSubtab==='gemach'&&isNsfwEnabled());document.body.classList.toggle('lounge-chill-mode',b.dataset.page==='lounge'&&!isGem);document.body.classList.toggle('nsfw-theme-mode',isGem);document.body.classList.toggle('business-theme-mode',b.dataset.page==='business');if(typeof updateOstForActiveTab==='function')updateOstForActiveTab(b.dataset.page);if(b.dataset.page==='lounge'){if(isGem){setNsfwScene('private',true);renderNsfwPage(true);}else{setLoungeScene('casual',true);renderLoungePage(true);}}if(b.dataset.page==='business'){setBusinessScene('suit',true);renderBusinessPage(true);}}));
 // Direct onclick handlers bound on persistent DOM buttons in buildInteractiveLists()
 $('prestigeBtn').onclick=doPrestige;
 if($('stageHoldToggleBtn'))$('stageHoldToggleBtn').onclick=()=>{
@@ -8540,7 +9847,7 @@ function initBleachReiatsuCanvas(){
  function renderReiatsuFrame(nowMs){
   const over=isOvercharged();
   const minInterval=over?42:95;
-  if(!document.hidden && !state.lowPowerMode && !document.body.classList.contains('lounge-chill-mode') && (over||isArenaVisible()) && (nowMs-lastReiatsuMs>=minInterval)){
+  if(!document.hidden && !state.lowPowerMode && !document.body.classList.contains('lounge-chill-mode') && !document.body.classList.contains('nsfw-theme-mode') && (over||isArenaVisible()) && (nowMs-lastReiatsuMs>=minInterval)){
    lastReiatsuMs=nowMs;
    ctx.clearRect(0,0,w,h);
    const rLvl=cachedReiatsuLvl;
@@ -11692,7 +12999,7 @@ setInterval(()=>{
 let customOstBlobUrl=null;
 const OST_MAX_VOL=0.42;
 const OST_CROSSFADE_MS=1500; // Exakt synchrone Ein- & Ausblendzeit (1,5s)
-let currentOstZone='battle'; // 'battle', 'lounge' oder 'menu'
+let currentOstZone='battle'; // 'battle', 'lounge', 'nsfw' oder 'menu'
 let currentBattleTrackIdx=1; // 1 = ost.mp3, 2 = Phonk.mp3
 let currentMenuTrackIdx=2; // 2 = ost2.mp3, 3 = ost3.mp3, 4 = Phonkcalm.mp3
 let currentLoungeTrackIdx=5; // 5 = Lounge.mp3 (startet direkt in der Lounge), 3 = ost3.mp3 (Lofi)
@@ -11736,8 +13043,13 @@ function getTargetOstAudioElement(){
  if(mode==='phonk')return (aPhonk&&!ostTrackPhonkFailed)?aPhonk:a1;
  if(mode==='ost2')return (a2&&!ostTrack2Failed)?a2:a1;
  if(mode==='ost3')return (a3&&!ostTrack3Failed)?a3:((a2&&!ostTrack2Failed)?a2:a1);
- if(mode==='lounge')return (aLounge&&!ostTrackLoungeFailed)?aLounge:((a3&&!ostTrack3Failed)?a3:a1);
+ if(mode==='lounge'||mode==='loungebad')return (aLounge&&!ostTrackLoungeFailed)?aLounge:((a3&&!ostTrack3Failed)?a3:a1);
  if(mode==='phonkcalm')return (aPhonkCalm&&!ostTrackPhonkCalmFailed)?aPhonkCalm:((a2&&!ostTrack2Failed)?a2:a1);
+ // Im NSFW / Gemach-Bereich läuft ausschließlich Lounge.mp3 im Loop
+ if(currentOstZone==='nsfw'){
+  if(aLounge&&!ostTrackLoungeFailed)return aLounge;
+  return (a3&&!ostTrack3Failed)?a3:a1;
+ }
  // In der Lounge laufen explizit NUR Lounge.mp3 (idx 5) und Lofi ost3.mp3 (idx 3) im Wechsel!
  if(currentOstZone==='lounge'){
   const lTracks=getAvailableLoungeTracks();
@@ -11879,14 +13191,17 @@ function switchLoungeSubTrack(){
  }
 }
 function updateOstForActiveTab(pageName){
- const nextZone=(pageName==='battle')?'battle':(pageName==='lounge'?'lounge':'menu');
+ const nextZone=(pageName==='battle')?'battle':(pageName==='lounge'?((state.loungeSubtab==='gemach'&&isNsfwEnabled())?'nsfw':'lounge'):'menu');
  const mode=state.ostPlayMode||'dynamic';
  if($('ostAudio3'))$('ostAudio3').loop=(mode==='ost3')||(nextZone==='lounge'&&getAvailableLoungeTracks().length<=1);
- if($('ostAudioLounge'))$('ostAudioLounge').loop=(mode==='lounge')||(nextZone==='lounge'&&getAvailableLoungeTracks().length<=1);
+ if($('ostAudioLounge'))$('ostAudioLounge').loop=(mode==='lounge')||(nextZone==='nsfw')||(nextZone==='lounge'&&getAvailableLoungeTracks().length<=1);
  if(nextZone!==currentOstZone){
   const prevZone=currentOstZone;
   currentOstZone=nextZone;
-  if(nextZone==='lounge'&&!ostTrackLoungeFailed&&$('ostAudioLounge')){
+  if(nextZone==='nsfw'&&!ostTrackLoungeFailed&&$('ostAudioLounge')){
+   currentLoungeTrackIdx=5;
+   try{$('ostAudioLounge').currentTime=0;}catch(e){}
+  }else if(nextZone==='lounge'&&!ostTrackLoungeFailed&&$('ostAudioLounge')){
    // Beim Betreten der Lounge direkt Lounge.mp3 abspielen (wechselt danach mit Lofi ost3.mp3)
    currentLoungeTrackIdx=5;
    try{$('ostAudioLounge').currentTime=0;}catch(e){}
@@ -12037,7 +13352,7 @@ async function initOstPlayer(){
   a1.src='OST/ost.mp3';
   state.customOstName='';
  }
- const _initPg=getActivePageName();currentOstZone=(_initPg==='battle')?'battle':(_initPg==='lounge'?'lounge':'menu');
+ const _initPg=getActivePageName();currentOstZone=(_initPg==='battle')?'battle':(_initPg==='lounge'?((state.loungeSubtab==='gemach'&&isNsfwEnabled())?'nsfw':'lounge'):'menu');
  syncOstUI();
 }
 function syncOstUI(){
@@ -12387,7 +13702,76 @@ if($('shuffleLoungeSceneBtn'))$('shuffleLoungeSceneBtn').onclick=e=>{e.stopPropa
 if($('returnToCasualBtn'))$('returnToCasualBtn').onclick=()=>setLoungeScene('casual',true);
 if($('resetLoungeCooldownsBtn'))$('resetLoungeCooldownsBtn').onclick=resetLoungeCooldownsForTest;
 if($('resetLoungeHygieneBtn'))$('resetLoungeHygieneBtn').onclick=resetLoungeHygieneForTest;
-load();setLoungeScene('casual',false);renderLoungePage(true);initOstPlayer();checkAutoDailyLogin();renderOfflineHistory();if(!state.enemyMax)resetEnemy();applyPalette();syncUpgradeValuesUI();syncLowPowerModeUI();syncSoundUI();checkTitleUnlocks();renderTitleOptions();$('paletteSelect').value=state.palette||'raiden';refreshCharacterImage();startOrganicLightning();render();
+if($('shuffleBizSceneBtn'))$('shuffleBizSceneBtn').onclick=e=>{e.stopPropagation();setBusinessScene(currentBizPool,true);};
+if($('bizStageFrame'))$('bizStageFrame').onclick=()=>setBusinessScene(currentBizPool,true);
+if($('returnToSuitBtn'))$('returnToSuitBtn').onclick=()=>setBusinessScene('suit',true);
+
+if($('toggleLoungeModuleBtn'))$('toggleLoungeModuleBtn').onclick=()=>{
+ state.loungeEnabled=!isLoungeEnabled();
+ syncModulesAndLayoutUI();
+ render();
+ save();
+ toast(state.loungeEnabled?'🛋 Lounge aktiviert':'🛋 Lounge & Lounge-Buffs deaktiviert');
+};
+if($('toggleBusinessModuleBtn'))$('toggleBusinessModuleBtn').onclick=()=>{
+ state.businessEnabled=!isBusinessEnabled();
+ syncModulesAndLayoutUI();
+ render();
+ save();
+ toast(state.businessEnabled?'💼 Business aktiviert':'💼 Business, Profite & Buffs deaktiviert');
+};
+function submitNsfwPassword(){
+ const inp=$('nsfwPasswordInput');
+ if(!inp)return;
+ if(checkNsfwPassword(inp.value)){
+  state.nsfwUnlocked=true;
+  state.nsfwEnabled=true;
+  inp.value='';
+  if($('nsfwPasswordBox'))$('nsfwPasswordBox').style.display='none';
+  syncModulesAndLayoutUI();
+  render();
+  save();
+  playSound('upgrade');
+  if(!isLoungeEnabled())state.loungeEnabled=true;toast('🔓 Privater Bereich (Lounge → Gemach) freigeschaltet!');
+ }else{
+  playSound('tap');
+  toast('❌ Falsches Passwort!');
+ }
+}
+if($('toggleNsfwModuleBtn'))$('toggleNsfwModuleBtn').onclick=()=>{
+ if(!isNsfwUnlocked()){
+  const box=$('nsfwPasswordBox');
+  if(box){
+   const open=box.style.display==='none';
+   box.style.display=open?'block':'none';
+   if(open&&$('nsfwPasswordInput'))$('nsfwPasswordInput').focus();
+  }
+  return;
+ }
+ state.nsfwEnabled=!isNsfwEnabled();
+ syncModulesAndLayoutUI();
+ render();
+ save();
+ if(state.nsfwEnabled&&!isLoungeEnabled())state.loungeEnabled=true;toast(state.nsfwEnabled?'🕯 Gemach (NSFW) in der Lounge aktiviert':'🕯 Gemach (NSFW) & Buffs deaktiviert');
+};
+if($('nsfwPasswordSubmitBtn'))$('nsfwPasswordSubmitBtn').onclick=submitNsfwPassword;
+if($('nsfwPasswordInput'))$('nsfwPasswordInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitNsfwPassword();});
+
+document.querySelectorAll('[data-lounge-sub]').forEach(btn=>{
+ btn.onclick=()=>setLoungeSubtab(btn.dataset.loungeSub);
+});
+
+if($('shuffleNsfwSceneBtn'))$('shuffleNsfwSceneBtn').onclick=e=>{e.stopPropagation();setNsfwScene(currentNsfwPool,true);};
+if($('nsfwStageFrame'))$('nsfwStageFrame').onclick=()=>setNsfwScene(currentNsfwPool,true);
+if($('returnToPrivBtn'))$('returnToPrivBtn').onclick=()=>setNsfwScene('private',true);
+if($('toggleTabPositionBtn'))$('toggleTabPositionBtn').onclick=()=>{
+ state.tabPosition=(state.tabPosition==='left')?'bottom':'left';
+ syncModulesAndLayoutUI();
+ save();
+ toast(state.tabPosition==='left'?'🧭 Tabs links an die Seite verschoben':'🧭 Tabs nach unten verschoben');
+};
+
+load();syncModulesAndLayoutUI();setLoungeScene('casual',false);renderLoungePage(true);setBusinessScene('suit',false);renderBusinessPage(true);setNsfwScene('private',false);renderNsfwPage(true);initOstPlayer();checkAutoDailyLogin();renderOfflineHistory();if(!state.enemyMax)resetEnemy();applyPalette();syncUpgradeValuesUI();syncLowPowerModeUI();syncModulesAndLayoutUI();syncSoundUI();checkTitleUnlocks();renderTitleOptions();$('paletteSelect').value=state.palette||'raiden';refreshCharacterImage();startOrganicLightning();render();
 let last=Date.now(),saveTimer=0,attackAccumulator=0;
 setInterval(()=>{
  let now=Date.now(),rawDt=Math.max(0,(now-last)/1000);last=now;
@@ -12395,6 +13779,16 @@ setInterval(()=>{
  const dt=Math.min(3600,rawDt);
  if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};
  state.stats.totalPlaySec=(state.stats.totalPlaySec||0)+dt;
+ if(typeof getTotalBizIncomePerSec==='function'&&dt>0){
+  const bizInc=getTotalBizIncomePerSec();
+  if(bizInc.goldPerSec>0)state.gold+=bizInc.goldPerSec*dt;
+  if(bizInc.essPerSec>0)state.essence+=bizInc.essPerSec*dt;
+  if(typeof maybeTriggerRivalCartel==='function'&&Math.random()<(dt*0.009)){
+   if(maybeTriggerRivalCartel(false)){
+    toast('⚠️ Ein rivalisierendes Kartell muckt unter Business auf!');
+   }
+  }
+ }
  const effSpeed=getEffectiveAttackSpeed();
  attackAccumulator+=dt*effSpeed;
  const maxBatch=600;
