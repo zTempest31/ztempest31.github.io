@@ -3590,6 +3590,222 @@ body.tabs-left .toast{
  margin-bottom:7px;
 }
 
+
+/* === GEHEIME GEDANKEN, NÄCHTLICHE HEIMSUCHUNG & FREUNDINNEN-BESUCH (LOUNGE & GEMACH) === */
+.gemach-haunting-card{
+ margin-top:10px;
+ padding:12px;
+ border-radius:14px;
+ border:1.5px solid #fb7185;
+ background:radial-gradient(ellipse at 50% 0%, rgba(115, 25, 66, 0.72), rgba(20, 7, 14, 0.94));
+ box-shadow:0 8px 24px rgba(0,0,0,0.65), 0 0 18px rgba(244, 63, 94, 0.25);
+}
+.haunting-badge{
+ display:inline-block;
+ font-size:8.5px;
+ font-weight:800;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+ padding:2px 8px;
+ border-radius:99px;
+ background:linear-gradient(90deg, #f43f5e, #fb7185);
+ color:#ffffff;
+ margin-bottom:5px;
+}
+.diary-notes-card{
+ margin-top:10px;
+ padding:12px;
+ border-radius:14px;
+ border:1px solid color-mix(in srgb, #fb7185 45%, var(--line));
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+}
+.diary-entry-item{
+ border-bottom:1px solid color-mix(in srgb, var(--line) 75%, transparent);
+ padding:9px 0;
+}
+.diary-entry-item:last-child{
+ border-bottom:0;
+ padding-bottom:0;
+}
+.diary-entry-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ cursor:pointer;
+ user-select:none;
+}
+.diary-entry-body{
+ display:none;
+ margin-top:7px;
+ padding:9px 10px;
+ border-left:2px solid #fb7185;
+ background:rgba(12, 4, 10, 0.65);
+ border-radius:0 9px 9px 0;
+ font-size:10.5px;
+ line-height:1.52;
+ color:#ffe4e6;
+ font-style:italic;
+}
+.diary-entry-body.open{
+ display:block;
+}
+.lounge-visitor-card{
+ margin-top:10px;
+ padding:12px;
+ border-radius:14px;
+ border:1px solid color-mix(in srgb, var(--cyan) 50%, var(--line));
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+}
+.visitor-btn-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:8px;
+}
+.visitor-invite-btn{
+ border:1px solid var(--btn-border);
+ background:rgba(12, 8, 22, 0.68);
+ border-radius:11px;
+ padding:9px;
+ text-align:left;
+ transition:border-color .2s, transform .15s;
+}
+.visitor-invite-btn:hover:not(:disabled){
+ border-color:var(--cyan);
+ transform:translateY(-1px);
+}
+.visitor-invite-btn:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+}
+.visitor-scene-box{
+ margin-top:9px;
+ padding:10px 11px;
+ border-radius:11px;
+ border:1px solid color-mix(in srgb, var(--violet) 55%, var(--line));
+ background:rgba(10, 6, 18, 0.78);
+ font-size:11px;
+ line-height:1.55;
+}
+
+
+/* === V0.7.4 VERFEINERUNG & ÜBERSICHTLICHKEIT (DEV-MODE, BUFF-POPOVER, AP-SYSTEM, HARMONIE, AUTO-MODI & CHAT-CHRONIKEN) === */
+.dev-only{
+ display:none!important;
+}
+body.dev-mode-active .dev-only{
+ display:block!important;
+}
+.buff-pills-interactive{
+ cursor:pointer;
+ position:relative;
+}
+.buff-summary-popover{
+ position:fixed;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:min(380px, 92vw);
+ max-height:80vh;
+ overflow-y:auto;
+ padding:15px 16px;
+ border-radius:18px;
+ border:1.5px solid var(--cyan);
+ background:linear-gradient(145deg, rgba(22, 14, 38, 0.98), rgba(9, 6, 18, 0.99));
+ box-shadow:0 18px 48px rgba(0,0,0,0.92), 0 0 32px color-mix(in srgb, var(--violet) 38%, transparent);
+ z-index:125;
+ display:none;
+ text-align:left;
+}
+.buff-summary-popover.open{
+ display:block;
+}
+.buff-summary-backdrop{
+ position:fixed;
+ inset:0;
+ background:rgba(5, 3, 12, 0.72);
+ backdrop-filter:blur(4px);
+ z-index:124;
+ display:none;
+}
+.buff-summary-backdrop.open{
+ display:block;
+}
+.ap-status-bar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:8px 11px;
+ margin-bottom:9px;
+ border-radius:11px;
+ border:1px solid color-mix(in srgb, var(--cyan) 45%, var(--line));
+ background:rgba(10, 6, 20, 0.72);
+ font-size:10px;
+}
+.ap-pips{
+ display:inline-flex;
+ gap:4px;
+ align-items:center;
+}
+.ap-pip{
+ width:11px;
+ height:11px;
+ border-radius:50%;
+ border:1px solid var(--cyan);
+ background:rgba(255,255,255,0.08);
+}
+.ap-pip.full{
+ background:var(--cyan);
+ box-shadow:0 0 8px var(--cyan);
+}
+.harmony-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ padding:3px 9px;
+ border-radius:99px;
+ font-size:9px;
+ font-weight:800;
+ border:1px solid var(--line);
+ background:rgba(12, 8, 22, 0.75);
+ color:var(--muted);
+}
+.harmony-pill.active{
+ border-color:#72efdd;
+ color:#72efdd;
+ background:linear-gradient(90deg, rgba(16, 56, 52, 0.9), rgba(34, 18, 56, 0.9));
+ box-shadow:0 0 12px rgba(114, 239, 221, 0.32);
+}
+.mini-mode-pill{
+ border:1px solid var(--line);
+ background:rgba(14, 10, 26, 0.85);
+ color:var(--muted);
+ border-radius:99px;
+ padding:2px 8px;
+ font-size:8.5px;
+ font-weight:800;
+ cursor:pointer;
+ transition:border-color .15s, color .15s;
+}
+.mini-mode-pill.on{
+ border-color:var(--cyan);
+ color:var(--cyan);
+}
+.chat-reveal-btn{
+ width:100%;
+ margin-top:6px;
+ padding:7px 10px;
+ border-radius:9px;
+ border:1px dashed var(--cyan);
+ background:rgba(16, 12, 32, 0.72);
+ color:var(--cyan);
+ font-size:10px;
+ font-weight:750;
+ text-align:center;
+}
+
 </style>
 </head>
 <body>
@@ -3649,7 +3865,10 @@ body.tabs-left .toast{
   <div class="hero-top">
    <div class="hero-top-bar">
     <div class="stage" id="stageHeaderLabel">AKTUELLES GEBIET</div>
-    <button type="button" class="stage-mode-btn" id="stageHoldToggleBtn" title="Schaltet zwischen Vorstoß-Modus (höchste Stufe pushen) und Smart Farm-Modus (wählt automatisch die optimale Stufe nach DPS, Cleartime, Gold/Sek. & Blitzessenz/Sek.) um">▸ Vorstoß</button>
+    <div style="display:flex;align-items:center;gap:4px">
+     <button type="button" class="mini-mode-pill" id="autoFallbackToggleBtn" title="Auto-Fallback: Wechselt bei Boss-Wand (>8s) automatisch 45s in Smart-Farm und versucht den Boss danach erneut">↻ Auto-Farm</button>
+     <button type="button" class="stage-mode-btn" id="stageHoldToggleBtn" title="Schaltet zwischen Vorstoß-Modus (höchste Stufe pushen) und Smart Farm-Modus (wählt automatisch die optimale Stufe nach DPS, Cleartime, Gold/Sek. & Blitzessenz/Sek.) um">▸ Vorstoß</button>
+    </div>
    </div>
    <div class="stageval" id="stageName">Der Grabgletscher · Stufe 1</div>
    <div class="stage-farm-telemetry" id="stageFarmTelemetry">DPS: 0 · Clear: 0.0s · +0/s Gold · +0/s Essenz</div>
@@ -3900,7 +4119,7 @@ body.tabs-left .toast{
     <button type="button" class="seasonal-pill" id="seasonalEventPill" style="display:none" aria-expanded="false"></button>
     <div class="anomaly-popover" id="anomalyPopoverBox" role=" status"></div>
    </div>
-   <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px">
+   <div id="buffPillsContainer" class="buff-pills-interactive" title="Antippen für Gesamt-Multiplikator & Restzeiten aller aktiven Buffs" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px">
     <div class="lore-buff-pill" id="loreBuffPill" title="Temporärer Segen oder Zorn aus deinen Chronik- & Götterfurcht-Entscheidungen"></div>
     <div class="lore-buff-pill" id="loungeBuffPill" title="Aktiver Erholungs- & Hygiene-Segen aus Vaeliths Lounge"></div>
     <div class="lore-buff-pill" id="bizBuffPill" title="Aktiver Imperiums-Buff aus Vaeliths Business"></div>
@@ -3948,7 +4167,7 @@ body.tabs-left .toast{
    <div class="bars"><div class="barline"><span>LEBEN DES GEGNERS</span><span id="enemyHpText">100 / 100</span></div><div class="bar"><span id="enemyHpBar"></span></div>
    <div class="bossbar" id="bossBarWrap" style="display:none"><div class="barline"><span id="bossLabel">BOSS</span><span id="bossHpText"></span></div><div class="bar"><span id="bossHpBar"></span></div></div>
    <div class="overcharge-wrap" id="overchargeWrap" style="margin-top:10px">
-    <div class="barline"><span><span id="overchargeLabel">ϟ GÖTTLICHE ENTLADUNG</span><span class="oc-info-tooltip-icon" id="blackFocusInfoIcon" style="display:none" title="⚡ Schwarzer Fokus: Halte den Balken oder das Blitz-Symbol gedrückt, um schwarze Blitze zu bündeln (3,5x schnellere Aufladung). Tippe bei ⚡ zum Entladen!">ⓘ</span></span><span id="overchargeText">0%</span></div>
+    <div class="barline"><span><span id="overchargeLabel">ϟ GÖTTLICHE ENTLADUNG</span><span class="oc-info-tooltip-icon" id="blackFocusInfoIcon" style="display:none" title="⚡ Schwarzer Fokus: Halte den Balken oder das Blitz-Symbol gedrückt, um schwarze Blitze zu bündeln (3,5x schnellere Aufladung). Tippe bei ⚡ zum Entladen!">ⓘ</span></span><div style="display:inline-flex;align-items:center;gap:5px"><button type="button" class="mini-mode-pill" id="autoOverchargeModeBtn" title="Schaltet die automatische Auslösung der Göttlichen Entladung um (Aus / Auto 1-Stack / Auto 5-Stacks)">Auto: Aus</button><span id="overchargeText">0%</span></div></div>
     <div class="bar"><span id="overchargeBar" style="background:linear-gradient(90deg,#8fe8ff,#ed8bff)"></span></div>
     <div class="oc-stacks-row" id="ocStacksRow" title="Bis zu 5x stapelbar · Jede Stapelung dauert länger · Bei 5 Stacks: Göttliche Spährenentfaltung">
      <span class="oc-stack-pip" id="ocPip1"></span>
@@ -4038,14 +4257,18 @@ body.tabs-left .toast{
      </div>
     </div>
    </div>
+   <div class="ap-status-bar" id="loungeApBar"></div>
+   <div style="display:flex;justify-content:center;margin-bottom:8px"><span class="harmony-pill" id="loungeHarmonyPill">⚖ Innere Harmonie: Inaktiv</span></div>
    <div class="lounge-activity-grid" id="loungeActivityGrid"></div>
-   <div class="card" style="margin-top:10px;padding:10px 12px">
-    <strong style="font-size:11px;color:#ffd166;display:block">🧪 Lounge-Szenen &amp; Hygiene testen</strong>
+   <div class="lounge-visitor-card" id="loungeVisitorBox"></div>
+   <div class="card dev-only" style="margin-top:10px;padding:10px 12px">
+    <strong style="font-size:11px;color:#ffd166;display:block">🧪 [DEV] Lounge-Szenen, AP &amp; Hygiene testen</strong>
     <p class="setting-note" style="margin:2px 0 8px">Setzt Aktivitäts-Cooldowns oder die Hygiene auf 15 % zurück (unter 30 % erscheinen ausschließlich die Kampfstaub-Bilder).</p>
     <div class="settings-actions">
      <button type="button" class="secondary" id="resetLoungeCooldownsBtn" style="padding:8px 9px;font-size:10.5px">↻ Cooldowns Reset</button>
      <button type="button" class="secondary" id="resetLoungeHygieneBtn" style="padding:8px 9px;font-size:10.5px">🧼 Hygiene Reset (15%)</button>
     </div>
+    <button type="button" class="secondary" id="devRefillApBtn" style="margin-top:6px;padding:7px 9px;font-size:10.5px">⚡ Alle Aktionspunkte (4/4 AP) auffüllen</button>
    </div>
   </div>
   <div id="lounge-sub-gemach" style="display:none">
@@ -4070,7 +4293,12 @@ body.tabs-left .toast{
      </div>
     </div>
    </div>
+   <div class="ap-status-bar" id="gemachApBar"></div>
+   <div style="display:flex;justify-content:center;margin-bottom:8px"><span class="harmony-pill" id="gemachHarmonyPill">⚖ Innere Harmonie: Inaktiv</span></div>
    <div class="nsfw-activity-grid" id="nsfwActivityGrid"></div>
+   <div class="gemach-haunting-card" id="gemachHauntingBox" style="display:none"></div>
+   <div class="lounge-visitor-card" id="gemachVisitorBox" style="border-color:color-mix(in srgb, #fb7185 50%, var(--line))"></div>
+   <div class="diary-notes-card" id="gemachDiaryBox"></div>
   </div>
  </div>
 </section>
@@ -4101,6 +4329,7 @@ body.tabs-left .toast{
     </div>
    </div>
   </div>
+  <div class="ap-status-bar" id="bizApBar"></div>
   <div class="biz-grid" id="bizGrid"></div>
   <div class="biz-rival-box peaceful" id="bizRivalBox"></div>
  </div>
@@ -4197,7 +4426,10 @@ body.tabs-left .toast{
   <!-- #15 Schnell-Filter in den Chroniken -->
   <div class="lore-filter-bar">
    <span style="color:var(--muted);font-weight:700">Kapitel- &amp; Dialog-Ansicht:</span>
-   <button type="button" class="buy-mult-btn" id="toggleLoreUnreadFilterBtn">🔍 Ansicht: Alle anzeigen</button>
+   <div style="display:flex;gap:5px">
+    <button type="button" class="buy-mult-btn active" id="toggleLoreChatModeBtn" title="Schaltet zwischen interaktivem Visual-Novel-Chat (Zeile für Zeile) und Volltext um">💬 Chat-Modus: An</button>
+    <button type="button" class="buy-mult-btn" id="toggleLoreUnreadFilterBtn">🔍 Alle</button>
+   </div>
   </div>
 
   <!-- SUB-TAB 1: GEFÄHRTEN & THRON -->
@@ -4221,7 +4453,15 @@ body.tabs-left .toast{
   <!-- SUB-TAB 3: RÜCKBLENDEN & GÖTTERFURCHT -->
   <div class="lore-subpage" id="lore-sub-flashbacks">
    <div class="storybox" style="margin-bottom:14px"><h3>Die Erste Ära</h3>Vor tausend Jahren kämpfte Vaelith, die Sturmgeborene, gegen <em>Aureon, den Ewigen</em>. Sie zerschlug seine himmlischen Festungen – doch am Ende wurde sie versiegelt und aus der Geschichte getilgt.<br><br><em>„Du hättest niemals zurückkehren dürfen.“</em></div>
-   <div class="sectionhead"><h2>Erinnerungs-Rückblenden (Vor 1.000 Jahren)</h2><span class="small" id="flashbackStatusBadge">3 Schlachten der Ersten Ära</span></div>
+   <div class="sectionhead"><h2>Zeitriss-Prüfungen &amp; Rückblenden</h2><span class="small" id="flashbackStatusBadge">Erste Ära</span></div>
+   <div class="card" style="margin-bottom:10px;border-color:#ffd16666">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+     <strong style="font-size:12px;color:#ffd166">⚔ Tägliche Prüfung gegen Aureons Abbild (60s)</strong>
+     <span class="small" id="pastTrialStatusTag" style="color:var(--cyan)">Bereit</span>
+    </div>
+    <p class="small" style="margin:0 0 8px;line-height:1.45;color:var(--text)">Tritt 60 Sekunden lang gegen ein Abbild von <em>Aureon, dem Ewigen</em> an und erhalte je nach verursachtem Schaden sofort <strong>Ewigkeitsechos</strong>.</p>
+    <button class="secondary" type="button" id="startPastTrialBtn" style="border-color:#ffd166;color:#ffd166;padding:8px">⚔ Prüfung starten (60s)</button>
+   </div>
    <div class="card" id="eraFlashbacksCard" style="margin-bottom:14px"></div>
    <div class="sectionhead"><h2>Götterfurcht-Meilensteine</h2><span class="small">Dialoge &amp; Temporäre Buffs</span></div>
    <div class="card" id="fearMilestoneDialoguesCard" style="margin-bottom:12px"></div>
@@ -4279,15 +4519,15 @@ body.tabs-left .toast{
    <div class="settings-acc-body open" id="accHallOfFame">
     <p class="setting-note" style="margin-top:0">Deine dauerhafte Kampfbilanz über alle Zyklen, aktive Meilenstein-Boni und letzte Offline-Sessions.</p>
     <div class="hall-of-fame-grid" id="hallOfFameGrid"></div>
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
-     <strong style="font-size:11px;color:var(--cyan)">⚡ Dauerhafte Meilenstein-Boni</strong>
-     <div id="milestoneList" style="margin-top:4px"></div>
-    </div>
+    <details style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
+     <summary style="font-size:11px;color:var(--cyan);font-weight:700;cursor:pointer">⚡ Dauerhafte Meilenstein-Boni anzeigen ▾</summary>
+     <div id="milestoneList" style="margin-top:6px"></div>
+    </details>
     <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
      <strong style="font-size:11px;color:var(--pink)">🌾 Letzte 3 Offline-Erträge (aktueller Zyklus)</strong>
      <div id="offlineHistoryList" style="margin-top:4px"></div>
-     <div style="margin-top:9px;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb, var(--violet) 45%, var(--line));background:rgba(10,6,20,0.65)">
-      <strong style="font-size:10.5px;color:#ffd166;display:block;margin-bottom:3px">🧪 Offline-Ertrag testen</strong>
+     <div class="dev-only" style="margin-top:9px;padding:9px 10px;border-radius:10px;border:1px solid color-mix(in srgb, var(--violet) 45%, var(--line));background:rgba(10,6,20,0.65)">
+      <strong style="font-size:10.5px;color:#ffd166;display:block;margin-bottom:3px">🧪 [DEV] Offline-Ertrag testen</strong>
       <p class="setting-note" style="margin:0 0 8px">Erste 8 Std. sammeln mit <strong>100 %</strong> Offline-Rate, danach läuft die Sammlung mit <strong>20 %</strong> weiter.</p>
       <div class="settings-actions">
        <button class="secondary" type="button" id="testOffline4hBtn" style="padding:8px;font-size:11px">⏱ Test: 4 Std. (100 %)</button>
@@ -4464,14 +4704,7 @@ body.tabs-left .toast{
    <div class="daily-status-banner" id="dailyStatusBanner"></div>
    <button class="primary" type="button" id="claimDailyBtn">TÄGLICHEN TRIBUT EINFORDERN</button>
    <div class="daily-status-banner" id="tributMilestonesBanner" style="margin-top:10px;border-color:color-mix(in srgb, var(--violet) 50%, var(--line))"></div>
-   <div class="daily-status-banner" style="margin-top:10px;border-color:#ffd16688;background:linear-gradient(145deg,rgba(52,24,14,0.65),rgba(12,7,20,0.85))">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-     <strong style="color:#ffd166">⚔ Prüfung der Vergangenheit (1x täglich)</strong>
-     <span class="small" id="pastTrialStatusTag" style="color:var(--cyan)">Bereit</span>
-    </div>
-    <p class="small" style="margin:0 0 8px;line-height:1.45;color:var(--text)">Tritt 60 Sekunden lang gegen ein übermächtiges Abbild von <em>Aureon, dem Ewigen</em> an. Je mehr Schaden du in 60 Sekunden anrichtest, desto mehr <strong>Ewigkeitsechos</strong> erhältst du sofort – ohne deinen Zeitalterzyklus zurückzusetzen!</p>
-    <button class="secondary" type="button" id="startPastTrialBtn" style="border-color:#ffd166;color:#ffd166">⚔ PRÜFUNG GEGEN AUREONS ABBILD STARTEN (60s)</button>
-   </div>
+
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:10px;color:var(--muted)">
     <span id="dailyLocalClockDisplay">Lokale Zeit: --:--:--</span>
     <span id="dailyNextResetDisplay">Nächster Tag in: --:--:--</span>
@@ -4492,6 +4725,16 @@ body.tabs-left .toast{
  </div>
 </div>
 
+
+<div class="buff-summary-backdrop" id="buffSummaryBackdrop"></div>
+<div class="buff-summary-popover" id="buffSummaryPopover" role="dialog" aria-modal="true">
+ <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:9px">
+  <strong style="font-family:Georgia,serif;font-size:15px;color:#ffffff">⚡ Aktive Buffs &amp; Gesamt-Multiplikator</strong>
+  <button type="button" class="iconbtn" id="closeBuffSummaryBtn" style="width:28px;height:28px;font-size:12px">✕</button>
+ </div>
+ <div id="buffSummaryBody"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 </div>
 <script>
@@ -4504,7 +4747,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -4551,6 +4794,37 @@ function checkTitleUnlocks(){
  if(state.selectedTitle==='custom'&&!allTitlesUnlocked())state.selectedTitle='stormborn';
  if(changed)renderTitleOptions();
 }
+
+function splitDialogueLines(txt){
+ const clean=String(txt||'').trim();
+ if(!clean)return [''];
+ const parts=clean.split(/(?<=[.!?…»])\s+/).filter(Boolean);
+ if(parts.length<=1)return [clean];
+ // Group into max 2-3 readable chat bubbles
+ const bubbles=[];
+ for(let i=0;i<parts.length;i+=2){
+  bubbles.push(parts.slice(i,i+2).join(' '));
+ }
+ return bubbles;
+}
+function renderChatBubblesHtml(key,speakerTag,fullText,boxClass){
+ if(!state.loreChatMode){
+  return `<div class="${boxClass}"><div class="rival-speaker-tag"><span>${speakerTag}</span></div>${fullText}</div>`;
+ }
+ if(!state.chatSteps||typeof state.chatSteps!=='object')state.chatSteps={};
+ const bubbles=splitDialogueLines(fullText);
+ const step=Math.max(1,Math.min(bubbles.length,Number(state.chatSteps[key])||1));
+ const visibleHtml=bubbles.slice(0,step).map((b,idx)=>`<div style="${idx>0?'margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.12)':''}">${b}</div>`).join('');
+ const hasMore=step<bubbles.length;
+ return `
+  <div class="${boxClass}">
+   <div class="rival-speaker-tag"><span>${speakerTag}</span><span>${step}/${bubbles.length}</span></div>
+   ${visibleHtml}
+   ${hasMore?`<button type="button" class="chat-reveal-btn" data-chat-next="${key}">💬 Weiterlesen (${step}/${bubbles.length}) ▾</button>`:''}
+  </div>
+ `;
+}
+
 function renderTitleOptions(){
  const select=$('titleSelect');if(!select)return;
  const allUnl=allTitlesUnlocked();
@@ -4679,6 +4953,26 @@ function getRelicAwakenCost(id){
  if(star===3)return {type:'echoes',cost:r.baseEchoCost,nextStar:4};
  return {type:'echoes',cost:Math.floor(r.baseEchoCost*2),nextStar:5};
 }
+
+function awakenRelicWithShard(id,e){
+ if(e)e.stopPropagation();
+ if(!state.relics.includes(id))return;
+ const costObj=getRelicAwakenCost(id);
+ if(!costObj||costObj.type!=='echoes')return;
+ const shardCost=(costObj.nextStar===4)?2:3;
+ if((state.mirrorShards||0)<shardCost){toast(`🪞 Nicht genug Spiegelscherben (${shardCost} benötigt)`);return;}
+ state.mirrorShards-=shardCost;
+ if(!state.relicStars||typeof state.relicStars!=='object')state.relicStars={};
+ state.relicStars[id]=costObj.nextStar;
+ const r=relicData.find(x=>x.id===id);
+ playSound('upgrade');
+ lastLoreSig='';
+ toast(`🪞 Relikt mit Spiegelscherben auf ★${costObj.nextStar} erweckt!`);
+ say(`🪞 ${r?r.name:id} wurde durch Spiegelscherben auf Stufe ★${costObj.nextStar}/5 veredelt!`);
+ render();
+ save();
+}
+
 function awakenRelic(id,e){
  if(e)e.stopPropagation();
  if(!state.relics.includes(id))return;
@@ -6199,6 +6493,501 @@ const nsfwActivitiesData=[
 
 let currentNsfwPool='private';
 let currentNsfwIdx=-1;
+
+// === A) GEHEIME GEDANKEN & TAGEBUCH-NOTIZEN (GEMACH) ===
+const gemachDiaryNotesData=[
+ {
+  id:'diary_first_night',
+  title:'Notiz I · Die erste Nacht ohne Ketten',
+  conditionText:'1x beliebige Gemach-Aktion ausführen',
+  check:n=>(Number(n.totalActions)||0)>=1,
+  text:'„Tausend Jahre im ewigen Eis des Grabgletschers – kein Herzschlag, keine Wärme, nur Stille. Als ich heute Nacht zum ersten Mal wieder meine eigene Haut unter meinen Fingern spürte, lief ein Zittern durch meinen ganzen Körper, das nichts mit Kälte zu tun hatte. Ich lebe wieder.“'
+ },
+ {
+  id:'diary_solo_3',
+  title:'Notiz II · Der Rhythmus des Urblitzes',
+  conditionText:'3x „Sich selbst befriedigen“ ausführen',
+  check:n=>(Number(n.actionCounts&&n.actionCounts.masturbate)||0)>=3,
+  text:'„Selbst wenn kein Gegner vor mir steht, knistert der Urblitz unter meiner Haut. Es ist seltsam … je stärker meine Götterfurcht draußen wächst, desto schwerer wird es hier drinnen, meine eigene Hitze zu bändigen. Nur wenn ich mich ganz fallen lasse, wird mein Kopf wieder klar.“'
+ },
+ {
+  id:'diary_toy_3',
+  title:'Notiz III · Resonanz des Äther-Relikts',
+  conditionText:'3x „Äther-Vibrationsrelikt“ nutzen',
+  check:n=>(Number(n.actionCounts&&n.actionCounts.ether_toy)||0)>=3,
+  text:'„Dieses kleine Artefakt sollte ursprünglich nur Äther-Ströme messen … aber auf meine eigene Frequenz abgestimmt bringt es mich jedes Mal um den Verstand. Wenn die Vibrationen meinen Rücken hinaufjagen, vergesse ich für einen Moment Aureon, den Thron und jeden Krieg.“'
+ },
+ {
+  id:'diary_mirror_3',
+  title:'Notiz IV · Blick in den Spiegel',
+  conditionText:'3x „Lust vor dem Spiegel“ ausführen',
+  check:n=>(Number(n.actionCounts&&n.actionCounts.mirror_tease)||0)>=3,
+  text:'„Draußen nennen sie mich die unnahbare Sturmsouveränin. Doch vor dem großen Spiegel sehe ich nur eine Frau mit glühenden Augen und geröteten Wangen, die sich nach Nähe sehnt. Ein Teil von mir fragt sich, was Lysera sagen würde, wenn sie mich so sähe …“'
+ },
+ {
+  id:'diary_bath_3',
+  title:'Notiz V · Dampf und Stille',
+  conditionText:'3x „Intimes Bad nehmen“ ausführen',
+  check:n=>(Number(n.actionCounts&&n.actionCounts.bath_pleasure)||0)>=3,
+  text:'„Im heißen Wasser schmilzt nicht nur der Kampfstaub fort. Wenn ich meine Augen schließe und meine Hände unter der Wasseroberfläche gleiten lasse, fühlt es sich fast so an, als wäre der Himmel der Ersten Ära noch immer heil.“'
+ },
+ {
+  id:'diary_master_15',
+  title:'Notiz VI · Geständnis der Göttin',
+  conditionText:'15x Gemach-Aktionen insgesamt ausführen',
+  check:n=>(Number(n.totalActions)||0)>=15,
+  text:'„Ich habe aufgehört, mir etwas vorzumachen: Meine Begierde ist keine Schwäche – sie ist das Feuer, das meinen Urblitz überhaupt erst am Leben hält. Wer mich beherrschen will, wird an diesem Sturm verbrennen.“'
+ }
+];
+
+function getGemachDiaryBonusMult(){
+ if(!isNsfwEnabled())return 1.0;
+ ensureNsfwState();
+ const unlockedCount=(state.nsfw.unlockedDiaryIds||[]).length;
+ return 1 + unlockedCount*0.02; // +2 % dauerhafter Gesamtschaden pro freigeschalteter Tagebuch-Notiz
+}
+
+function checkGemachDiaryUnlocks(){
+ ensureNsfwState();
+ if(!Array.isArray(state.nsfw.unlockedDiaryIds))state.nsfw.unlockedDiaryIds=[];
+ let newlyUnlocked=0;
+ gemachDiaryNotesData.forEach(note=>{
+  if(!state.nsfw.unlockedDiaryIds.includes(note.id)&&note.check(state.nsfw)){
+   state.nsfw.unlockedDiaryIds.push(note.id);
+   newlyUnlocked++;
+   toast(`📖 Geheimer Gedanke freigeschaltet:
+„${note.title}“ (+2 % DMG)!`);
+  }
+ });
+ return newlyUnlocked;
+}
+
+function toggleGemachDiaryNote(noteId){
+ ensureNsfwState();
+ if(!Array.isArray(state.nsfw.openDiaryIds))state.nsfw.openDiaryIds=[];
+ const idx=state.nsfw.openDiaryIds.indexOf(noteId);
+ if(idx>=0)state.nsfw.openDiaryIds.splice(idx,1);
+ else state.nsfw.openDiaryIds.push(noteId);
+ lastNsfwSig='';
+ renderNsfwPage(true);
+}
+
+// === B) ZUFÄLLIGE „NÄCHTLICHE HEIMSUCHUNG“ (TEXT-EVENTS IM GEMACH) ===
+const gemachHauntingsData=[
+ {
+  id:'haunt_restless_dream',
+  title:'Unruhiger Traum aus der Ersten Ära',
+  desc:'Mitten in der Nacht erwacht Vaelith mit schwerem Atem. In ihrem Traum schlangen sich warme Hände und leuchtende Ätherfäden um ihren Körper, bis ihr Herz bis zum Hals schlug.',
+  choices:[
+   {
+    label:'Dem Verlangen sofort nachgeben (-30 % Spannung)',
+    outcome:'Sie bleibt in den warmen Laken liegen und gibt dem Traum mit ihren eigenen Händen nach, bis ein tiefer Seufzer die Nacht durchbricht.',
+    apply:()=>{
+     state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-30);
+     state.nsfw.buff={id:'haunt_dream',label:'🌙 Traum-Erlösung (+30% DMG & +10% Krit · 10m)',dmgMult:1.3,critChanceBonus:0.10,critDmgBonus:0,ocMult:1,essMult:1,until:Date.now()+600000};
+    }
+   },
+   {
+    label:'Die Hitze in den Urblitz kanalisieren (+50 % Entladung)',
+    outcome:'Vaelith setzt sich auf die Bettkante und presst die angestaute Energie in ihre Handflächen – ihre Göttliche Entladung lädt sich schlagartig auf!',
+    apply:()=>{
+     state.overcharge=Math.min(100,(state.overcharge||0)+50);
+     state.nsfw.tension=Math.max(10,(Number(state.nsfw.tension)||50)-15);
+    }
+   }
+  ]
+ },
+ {
+  id:'haunt_ether_fever',
+  title:'Überlaufendes Äther-Fieber',
+  desc:'Durch die letzten Kämpfe pulsiert zu viel ungezügelter Sturm in Vaeliths Adern. Ihre Haut glüht förmlich und selbst die Seidenlaken fühlen sich elektrisierend an.',
+  choices:[
+   {
+    label:'Sich im kühlen Mondlicht am Fenster abkühlen (-25 % Spannung)',
+    outcome:'Sie öffnet die Balkontür, lässt den kühlen Nachtwind über ihre nackten Schultern streichen und beruhigt ihren rasenden Puls.',
+    apply:()=>{
+     state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-25);
+     state.nsfw.buff={id:'haunt_moon',label:'🌙 Mondlicht-Ruhe (+35% Essenz & +20% DMG · 10m)',dmgMult:1.2,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1.35,until:Date.now()+600000};
+    }
+   },
+   {
+    label:'Dem Fieber freien Lauf lassen (+45 % Krit-Schaden)',
+    outcome:'Statt die Hitze zu dämpfen, gibt sie sich ihr restlos hin – ihre Augen leuchten im Dunkeln wie zwei violette Sterne.',
+    apply:()=>{
+     state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-40);
+     state.nsfw.buff={id:'haunt_fever',label:'🔥 Äther-Fieber (+45% Krit-DMG & +25% DMG · 10m)',dmgMult:1.25,critChanceBonus:0,critDmgBonus:0.45,ocMult:1,essMult:1,until:Date.now()+600000};
+    }
+   }
+  ]
+ },
+ {
+  id:'haunt_phantom_touch',
+  title:'Flüstern im Kerzenschein',
+  desc:'Die Kerzen im Gemach flackern im Takt eines unsichtbaren Gewitters. Vaelith spürt ein intensives Kribbeln über ihre Oberschenkel und ihren Nacken wandern.',
+  choices:[
+   {
+    label:'Den Moment auskosten und Spannung abbauen (-35 % Spannung)',
+    outcome:'Mit einem leisen Lächeln schließt sie die Augen und genießt das prickelnde Gefühl, bis jede Anspannung von ihr abfällt.',
+    apply:()=>{
+     state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-35);
+     state.nsfw.buff={id:'haunt_whisper',label:'🕯 Kerzen-Ekstase (+35% Entl. & +25% DMG · 10m)',dmgMult:1.25,critChanceBonus:0,critDmgBonus:0,ocMult:1.35,essMult:1,until:Date.now()+600000};
+    }
+   },
+   {
+    label:'Mit einem Fingerschnippen Blitzessenz schöpfen',
+    outcome:'Sie fängt die statische Luft in einem Kristallglas ein und gewinnt sofort reichlich Blitzessenz.',
+    apply:()=>{
+     const best=findOptimalFarmStage()||calcStageRewardsAndEfficiency(state.stage||1);
+     const eGain=Math.max(40,Math.floor((best.essPerSec||1)*1500));
+     state.essence+=eGain;
+     state.nsfw.tension=Math.max(10,(Number(state.nsfw.tension)||50)-15);
+     toast(`🕯 +${fmt(eGain)} Blitzessenz gesammelt!`);
+    }
+   }
+  ]
+ },
+ {
+  id:'haunt_silk_restraint',
+  title:'Verheddert in dunkler Seide',
+  desc:'Nach einem langen Tag hat sich Vaelith halb entkleidet in die schweren Vorhänge ihres Himmelbetts gewickelt. Die weiche Seide reibt bei jeder Bewegung verführerisch über ihre Haut.',
+  choices:[
+   {
+    label:'In der Seide verweilen und sich hingeben (-40 % Spannung)',
+    outcome:'Sie bleibt genau so liegen, genießt die sanfte Reibung der Seide und findet tiefste Befriedigung.',
+    apply:()=>{
+     state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-40);
+     state.nsfw.buff={id:'haunt_silk',label:'🎀 Seiden-Hingabe (+30% DMG & +15% Krit · 10m)',dmgMult:1.3,critChanceBonus:0.15,critDmgBonus:0,ocMult:1,essMult:1,until:Date.now()+600000};
+    }
+   },
+   {
+    label:'Sich befreien und den Kreislauf der Gemach-Aktionen auffrischen',
+    outcome:'Mit neuer Energie springt sie auf – die Abklingzeiten aller Gemach-Aktionen verkürzen sich um 10 Minuten!',
+    apply:()=>{
+     if(state.nsfw.cooldowns){
+      Object.keys(state.nsfw.cooldowns).forEach(k=>{
+       state.nsfw.cooldowns[k]=Math.max(0,(Number(state.nsfw.cooldowns[k])||0)-600000);
+      });
+     }
+     toast('⏳ Gemach-Abklingzeiten um 10 Min. verkürzt!');
+    }
+   }
+  ]
+ }
+];
+
+function maybeTriggerGemachHaunting(force=false){
+ ensureNsfwState();
+ if(state.nsfw.activeHaunting)return false;
+ const t=Number(state.nsfw.tension)||50;
+ if(!force&&t<65&&Math.random()>0.35)return false;
+ if(!Array.isArray(state.nsfw.seenHauntingIds))state.nsfw.seenHauntingIds=[];
+ let pool=gemachHauntingsData.filter(h=>!state.nsfw.seenHauntingIds.includes(h.id));
+ if(!pool.length){
+  state.nsfw.seenHauntingIds=[];
+  pool=gemachHauntingsData;
+ }
+ const pick=pool[Math.floor(Math.random()*pool.length)]||gemachHauntingsData[0];
+ state.nsfw.activeHaunting=pick.id;
+ return true;
+}
+
+function resolveGemachHaunting(choiceIdx){
+ ensureNsfwState();
+ const h=gemachHauntingsData.find(x=>x.id===state.nsfw.activeHaunting);
+ if(!h)return;
+ const ch=h.choices[choiceIdx]||h.choices[0];
+ if(!Array.isArray(state.nsfw.seenHauntingIds))state.nsfw.seenHauntingIds=[];
+ if(!state.nsfw.seenHauntingIds.includes(h.id))state.nsfw.seenHauntingIds.push(h.id);
+ state.nsfw.activeHaunting=null;
+ ch.apply();
+ playSound('upgrade');
+ say(`🕯 Nächtliche Heimsuchung: ${ch.outcome}`);
+ toast(`🕯 ${h.title} abgeschlossen!`);
+ lastNsfwSig='';
+ renderNsfwPage(true);
+ render();
+ save();
+}
+
+// === C) BESUCH VON LYSERA & SERAPHINA IN DER LOUNGE (ZUFLUCHT & GEMACH) ===
+const loungeVisitorsData={
+ lysera:{
+  id:'lysera',
+  name:'Lysera',
+  title:'Die Dämmerungsklinge',
+  icon:'⚔',
+  reqText:'Ab 5,00M Götterfurcht (Chroniken)',
+  isUnlocked:()=>Boolean(state.rivalAwakened),
+  zufluchtScenes:[
+   {
+    text:'Lysera lehnt ihre Dämmerungsklinge an den Türrahmen, lässt sich ohne zu fragen neben Vaelith auf das Sofa fallen und schnappt sich eine Tasse Tee. „Sag bloß nichts, Vae. Ich hatte drei Stunden lang Tempelwachen an den Fersen – und dein Tee hier unten ist das Einzige, was in dieser Welt noch schmeckt.“',
+    choices:[
+     {label:'„Du wirst nachlässig, Dämmerungsklinge.“ (Neckisches Duell-Gespräch)',reply:'„Nachlässig?! Komm her, wenn du dich traust – auch ohne Schwert werfe ich dich noch über die Sofalehne!“ (+30 % Schaden & +20 % Entladung · 10m)',buff:{id:'vis_lysera_z1',label:'⚔ Lyseras Kampfgeist (+30% DMG & +20% Entl.)',dmgMult:1.3,goldMult:1,essMult:1,ocMult:1.2,until:600000}},
+     {label:'Ihr schweigend noch eine Schale Gebäck zuschieben',reply:'Lysera grinst zufrieden und lehnt ihre Schulter kurz an deine. „Genau wie nach den Schlachten in der Ersten Ära … Danke, Vae.“ (+35 % Gold & +25 % Schaden · 10m)',buff:{id:'vis_lysera_z2',label:'⚔ Vertraute Ruhe (+35% Gold & +25% DMG)',dmgMult:1.25,goldMult:1.35,essMult:1,ocMult:1,until:600000}}
+    ]
+   },
+   {
+    text:'Mit hochgekrempelten Ärmeln mustert Lysera deine Zuflucht. „Gar nicht übel eingerichtet für jemanden, der tausend Jahre im Eis lag. Wenn wir Aureon vom Thron gestoßen haben, richte ich mir direkt das Zimmer nebenan ein!“',
+    choices:[
+     {label:'„Solange du nicht wieder mitten in der Nacht mit dem Schwert übst.“',reply:'„Versprechen kann ich nichts! Aber dafür halte ich dir ab sofort den Rücken im Kampf frei.“ (+35 % Schaden · 10m)',buff:{id:'vis_lysera_z3',label:'⚔ Schwurfreundin (+35% DMG)',dmgMult:1.35,goldMult:1,essMult:1,ocMult:1,until:600000}},
+     {label:'Gemeinsam alte Kriegsgeschichten auswerten',reply:'Ihr lacht über alte Missgeschicke vor Nharak – eure gemeinsame Aura schwingt harmonisch. (+30 % Entladung & +25 % Essenz · 10m)',buff:{id:'vis_lysera_z4',label:'⚔ Resonanz der Klingen (+30% Entl. & +25% Ess.)',dmgMult:1,goldMult:1,essMult:1.25,ocMult:1.3,until:600000}}
+    ]
+   }
+  ],
+  gemachScenes:[
+   {
+    text:'Als sich die Tür zum privaten Gemach leise öffnet, steht Lysera mit leicht geröteten Wangen im Kerzenschein. „Ich … habe deinen unruhigen Druck bis in den Flur gespürt, Vae. Nach tausend Jahren Einsamkeit musst du das nicht alles allein mit dir ausmachen …“',
+    choices:[
+     {label:'Sie näher heranziehen und die Tür hinter ihr schließen',reply:'Lyseras Atem stockt, als eure Hände sich verschränken – im warmen Kerzenlicht fallen alle Rüstungen und alten Grenzen zwischen euch. (-45 % Spannung · +40 % DMG & +25 % Entl. · 10m)',tensionDrop:45,buff:{id:'vis_lysera_g1',label:'🔥 Zweisamkeit mit Lysera (+40% DMG & +25% Entl.)',dmgMult:1.4,goldMult:1,essMult:1,ocMult:1.25,until:600000}},
+     {label:'Ihre Hand halten und im Bett eng aneinandergekuschelt entspannen',reply:'Ganz ohne Eile liegt ihr eng umschlungen in den dunklen Kissen, spürt die Wärme der anderen und findet tiefe Ruhe. (-35 % Spannung · +35 % Schaden & +30 % Gold · 10m)',tensionDrop:35,buff:{id:'vis_lysera_g2',label:'🕯 Tiefe Nähe (+35% DMG & +30% Gold)',dmgMult:1.35,goldMult:1.3,essMult:1,ocMult:1,until:600000}}
+    ]
+   }
+  ]
+ },
+ seraphina:{
+  id:'seraphina',
+  name:'Seraphina',
+  title:'Die Sternenweberin',
+  icon:'✧',
+  reqText:'Ab 10,00M Götterfurcht (Chroniken)',
+  isUnlocked:()=>Boolean(state.friend2Awakened),
+  zufluchtScenes:[
+   {
+    text:'Durch einen leisen Sternenriss tritt Seraphina in deine Zuflucht, beladen mit alten Schriftrollen und einer Kanne duftendem Sternenblüten-Aufguss. „Ich dachte mir schon, dass du dir wieder keine Pause gönnst, Vae. Setz dich – ich habe ein paar alte Äther-Karten für dich ausgewertet.“',
+    choices:[
+     {label:'Ihre Sternen-Analyse der nächsten Gebiete anhören',reply:'Seraphina zeichnet leuchtende Runen in die Luft und enthüllt verborgene Essenz-Adern. (+45 % Blitzessenz & +30 % Gold · 10m)',buff:{id:'vis_sera_z1',label:'✧ Sternenkarte (+45% Essenz & +30% Gold)',dmgMult:1,goldMult:1.3,essMult:1.45,ocMult:1,until:600000}},
+     {label:'Sie bitten, den Zauberstab wegzulegen und einfach nur Tee zu trinken',reply:'Seraphina lächelt sanft und setzt sich neben dich. „Du hast recht … manchmal reicht es, einfach nur hier zu sein.“ (+25 % Schaden & +35 % Gold · 10m)',buff:{id:'vis_sera_z2',label:'✧ Sternenfrieden (+25% DMG & +35% Gold)',dmgMult:1.25,goldMult:1.35,essMult:1,ocMult:1,until:600000}}
+    ]
+   }
+  ],
+  gemachScenes:[
+   {
+    text:'Im gedämpften violetten Licht des Gemachs streicht Seraphina sanft über Vaeliths Schulter, wo noch immer die leisen Funken der Überladung tanzen. „Du trägst so viel Spannung in dir, Vae … Lass mich meine Sternenfäden nutzen, um jeden einzelnen Knoten in deinem Körper zu lösen.“',
+    choices:[
+     {label:'Sich ihrer sanften Berührung und den warmen Sternenfäden hingeben',reply:'Wie warme Seide gleiten Seraphinas Hände und ihre sanften Ätherfunken über deine Haut, bis ein tiefer, erlösender Schauer dich durchfährt. (-50 % Spannung · +45 % Essenz & +35 % DMG · 10m)',tensionDrop:50,buff:{id:'vis_sera_g1',label:'✨ Sternen-Ekstase (+45% Ess. & +35% DMG)',dmgMult:1.35,goldMult:1,essMult:1.45,ocMult:1,until:600000}},
+     {label:'Sie zu dir auf das Bett ziehen und die Nacht gemeinsam genießen',reply:'Mit leisen Worten und zärtlichen Berührungen verliert ihr jedes Zeitgefühl im Kerzenschein. (-40 % Spannung · +35 % Gold & +35 % Essenz · 10m)',tensionDrop:40,buff:{id:'vis_sera_g2',label:'🕯 Zärtliche Nacht (+35% Gold & Essenz)',dmgMult:1.2,goldMult:1.35,essMult:1.35,ocMult:1,until:600000}}
+    ]
+   }
+  ]
+ }
+};
+
+function getActiveVisitorBuff(){
+ const b=state.lounge&&state.lounge.visitorBuff;
+ if(b&&b.until>Date.now())return b;
+ return null;
+}
+
+function inviteLoungeVisitor(visitorId,mode){
+ ensureLoungeState();
+ const v=loungeVisitorsData[visitorId];
+ if(!v)return;
+ if(!v.isUnlocked()){
+  toast(`🔒 ${v.name} wird erst ${v.reqText} freigeschaltet!`);
+  return;
+ }
+ const now=Date.now();
+ const cdKey=`${visitorId}_${mode}`;
+ const readyAt=Number(state.lounge.visitorCooldowns[cdKey])||0;
+ if(readyAt>now){
+  const remMin=Math.ceil((readyAt-now)/60000);
+  toast(`⏳ ${v.name} ist in ${remMin} Min. wieder für einen Besuch frei!`);
+  return;
+ }
+ const pool=(mode==='gemach')?v.gemachScenes:v.zufluchtScenes;
+ const scene=pool[Math.floor(Math.random()*pool.length)]||pool[0];
+ state.lounge.activeVisitorScene={visitorId,mode,scene,replyText:''};
+ lastLoungeSig='';
+ lastNsfwSig='';
+ if(mode==='gemach')renderNsfwPage(true);
+ else renderLoungePage(true);
+}
+
+function chooseVisitorOption(choiceIdx){
+ ensureLoungeState();
+ const act=state.lounge.activeVisitorScene;
+ if(!act||!act.scene)return;
+ const v=loungeVisitorsData[act.visitorId];
+ const ch=act.scene.choices[choiceIdx]||act.scene.choices[0];
+ const now=Date.now();
+ const cdKey=`${act.visitorId}_${act.mode}`;
+ state.lounge.visitorCooldowns[cdKey]=now+1800000; // 30 Min Cooldown
+ if(ch.tensionDrop&&state.nsfw){
+  state.nsfw.tension=Math.max(5,(Number(state.nsfw.tension)||50)-ch.tensionDrop);
+ }
+ state.lounge.visitorBuff={
+  id:ch.buff.id,
+  label:ch.buff.label,
+  dmgMult:ch.buff.dmgMult||1,
+  goldMult:ch.buff.goldMult||1,
+  essMult:ch.buff.essMult||1,
+  ocMult:ch.buff.ocMult||1,
+  until:now+(ch.buff.until||600000)
+ };
+ act.replyText=ch.reply;
+ playSound('upgrade');
+ say(`${v?v.icon:'💬'} Besuch von ${v?v.name:act.visitorId}: ${ch.buff.label}`);
+ toast(`${v?v.icon:'💬'} ${v?v.name:''} Besuch abgeschlossen!`);
+ lastLoungeSig='';
+ lastNsfwSig='';
+ if(act.mode==='gemach')renderNsfwPage(true);
+ else renderLoungePage(true);
+ render();
+ save();
+}
+
+function renderVisitorSection(mode){
+ ensureLoungeState();
+ const now=Date.now();
+ const act=state.lounge.activeVisitorScene;
+ const showingThisMode=act&&act.mode===mode;
+ const vList=[loungeVisitorsData.lysera,loungeVisitorsData.seraphina];
+
+ let sceneHtml='';
+ if(showingThisMode&&act.scene){
+  const v=loungeVisitorsData[act.visitorId];
+  sceneHtml=`
+   <div class="visitor-scene-box">
+    <div style="font-size:10px;font-weight:800;color:var(--cyan);margin-bottom:4px">${v.icon} ${v.name} · ${v.title}</div>
+    <div style="color:var(--text);margin-bottom:8px">${act.scene.text}</div>
+    ${act.replyText
+     ? `<div style="color:var(--pink);font-style:italic;padding-top:6px;border-top:1px solid var(--line)">${act.replyText}</div>
+        <button type="button" class="reaction-reset" style="margin-top:6px;color:var(--cyan)" data-visitor-close="1">✓ Gespräch schließen</button>`
+     : `<div style="display:flex;flex-direction:column;gap:6px">
+         ${act.scene.choices.map((c,i)=>`<button type="button" class="reaction-btn" data-visitor-choice="${i}">${c.label}</button>`).join('')}
+        </div>`
+    }
+   </div>
+  `;
+ }
+
+ return `
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <strong style="font-size:11.5px;color:${mode==='gemach'?'#fda4af':'var(--cyan)'}">${mode==='gemach'?'🕯 Geheimer Besuch im Gemach':'💬 Besuch in der Zuflucht'}</strong>
+   <span class="small">Alle 30 Min. · 10m Segen</span>
+  </div>
+  <div class="visitor-btn-grid">
+   ${vList.map(v=>{
+    const unl=v.isUnlocked();
+    const cdKey=`${v.id}_${mode}`;
+    const remMs=Math.max(0,(Number(state.lounge.visitorCooldowns[cdKey])||0)-now);
+    const remMin=Math.ceil(remMs/60000);
+    return `
+     <button type="button" class="visitor-invite-btn" data-invite-visitor="${v.id}" data-invite-mode="${mode}" ${unl?'':'disabled'}>
+      <div style="font-size:11px;font-weight:800;color:#ffffff">${v.icon} ${v.name}</div>
+      <div style="font-size:9px;color:${unl?'var(--cyan)':'var(--muted)'};margin-top:2px">${!unl?`🔒 ${v.reqText}`:(remMs>0?`⏳ Bereit in ${remMin}m`:'✨ Jetzt einladen')}</div>
+     </button>
+    `;
+   }).join('')}
+  </div>
+  ${sceneHtml}
+ `;
+}
+
+
+// === V0.7.4: AKTIONS-PUNKTE (AP), INNERE HARMONIE, BUFF-ÜBERSICHT & DEV-MODUS ===
+const AP_MAX=4;
+const AP_REGEN_MS=900000; // 15 Min pro AP
+function ensureActionPoints(){
+ if(!state.actionPoints||typeof state.actionPoints!=='object'){
+  state.actionPoints={val:AP_MAX,max:AP_MAX,lastRegenAt:Date.now()};
+ }
+ const now=Date.now();
+ let val=Math.max(0,Math.min(AP_MAX,Number(state.actionPoints.val)));
+ if(isNaN(val))val=AP_MAX;
+ let lastR=Number(state.actionPoints.lastRegenAt)||now;
+ if(val<AP_MAX){
+  const elapsed=now-lastR;
+  if(elapsed>=AP_REGEN_MS){
+   const gained=Math.floor(elapsed/AP_REGEN_MS);
+   val=Math.min(AP_MAX,val+gained);
+   lastR=(val>=AP_MAX)?now:(lastR+gained*AP_REGEN_MS);
+  }
+ }else{
+  lastR=now;
+ }
+ state.actionPoints.val=val;
+ state.actionPoints.max=AP_MAX;
+ state.actionPoints.lastRegenAt=lastR;
+ return state.actionPoints;
+}
+function spendActionPoint(){
+ const ap=ensureActionPoints();
+ if(ap.val<1)return false;
+ if(ap.val>=AP_MAX)ap.lastRegenAt=Date.now();
+ ap.val--;
+ return true;
+}
+function renderApBarHtml(){
+ const ap=ensureActionPoints();
+ const now=Date.now();
+ let nextStr='Voll (4/4)';
+ if(ap.val<AP_MAX){
+  const remMs=Math.max(1000,AP_REGEN_MS-(now-ap.lastRegenAt));
+  const m=Math.floor(remMs/60000);
+  const s=Math.floor((remMs%60000)/1000);
+  nextStr=`+1 AP in ${m}:${String(s).padStart(2,'0')}`;
+ }
+ const pips=Array.from({length:AP_MAX},(_,i)=>`<span class="ap-pip ${i<ap.val?'full':''}"></span>`).join('');
+ return `
+  <div style="display:flex;align-items:center;gap:7px">
+   <strong style="color:var(--cyan)">⚡ Aktionspunkte: ${ap.val}/${AP_MAX}</strong>
+   <span class="ap-pips">${pips}</span>
+  </div>
+  <span class="small" style="color:var(--muted)">${nextStr}</span>
+ `;
+}
+function isInnerHarmonyActive(){
+ if(!isLoungeEnabled()||!isNsfwEnabled())return false;
+ ensureLoungeState();
+ ensureNsfwState();
+ const h=Number(state.lounge.hygiene)||50;
+ const t=Number(state.nsfw.tension)||50;
+ return h>=65 && t<=35;
+}
+function openBuffSummaryModal(){
+ const pop=$('buffSummaryPopover');
+ const bd=$('buffSummaryBackdrop');
+ const body=$('buffSummaryBody');
+ if(!pop||!bd||!body)return;
+ const now=Date.now();
+ const items=[];
+ if(state.loreBuff&&state.loreBuff.until>now)items.push({name:state.loreBuff.label,rem:state.loreBuff.until-now});
+ const lb=getActiveLoungeBuff();
+ if(lb)items.push({name:lb.label,rem:lb.until-now});
+ const vb=getActiveVisitorBuff();
+ if(vb)items.push({name:vb.label,rem:vb.until-now});
+ const bb=getActiveBusinessBuff();
+ if(bb)items.push({name:bb.label,rem:bb.until-now});
+ const nb=getActiveNsfwBuff();
+ if(nb)items.push({name:nb.label,rem:nb.until-now});
+ if(isBrokenEyeBlessingActive())items.push({name:'👁 Gebrochenes Auge (+100% Ressourcen)',rem:state.brokenEyeBuffUntil-now});
+ if(isInnerHarmonyActive())items.push({name:'⚖ Innere Harmonie (+20% auf alles)',rem:0});
+ if(isReiatsuUnleashed())items.push({name:'⚡ Siegel gebrochen (+120% Schaden)',rem:state.reiatsuUnleashedUntil-now});
+ if(isOvercharged())items.push({name:`⚡ Göttliche Entladung (${state.activeOverchargeStacks||1}x)`,rem:state.overchargeActiveUntil-now});
+
+ const dmgTotal=damageMult();
+ const sample=calcStageRewardsAndEfficiency(state.stage||1);
+ body.innerHTML=`
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center">
+   <div class="hof-stat-box"><div class="hof-stat-label">Gesamt-DMG</div><div class="hof-stat-val">${dmgTotal>=100?fmt(dmgTotal):dmgTotal.toFixed(1)}x</div></div>
+   <div class="hof-stat-box"><div class="hof-stat-label">Gold / Sek.</div><div class="hof-stat-val">+${fmt(sample.goldPerSec)}</div></div>
+   <div class="hof-stat-box"><div class="hof-stat-label">Essenz / Sek.</div><div class="hof-stat-val">+${fmt(sample.essPerSec)}</div></div>
+  </div>
+  <div style="font-size:10.5px;font-weight:700;color:var(--cyan);margin-bottom:6px">Laufende Segen &amp; Zustände (${items.length}):</div>
+  ${items.length?items.map(it=>{
+   const tStr=it.rem>0?`${Math.floor(it.rem/60000)}m ${String(Math.floor((it.rem%60000)/1000)).padStart(2,'0')}s`:'Dauerhaft (Zustand)';
+   return `<div class="listitem" style="padding:7px 0"><strong style="font-size:11px">${it.name}</strong><span class="small" style="color:#ffd166;white-space:nowrap">${tStr}</span></div>`;
+  }).join(''):'<p class="small" style="margin:4px 0">Aktuell keine temporären Segen aktiv. Nutze Zuflucht, Gemach, Business oder Begegnungen!</p>'}
+ `;
+ bd.classList.add('open');
+ pop.classList.add('open');
+}
+function closeBuffSummaryModal(){
+ if($('buffSummaryPopover'))$('buffSummaryPopover').classList.remove('open');
+ if($('buffSummaryBackdrop'))$('buffSummaryBackdrop').classList.remove('open');
+}
+
 function ensureNsfwState(){
  if(!state.nsfw||typeof state.nsfw!=='object'){
   state.nsfw={tension:55,lastGrowAt:Date.now(),cooldowns:{},buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}};
@@ -6240,17 +7029,18 @@ function triggerNsfwActivity(actId){
  ensureNsfwState();
  const act=nsfwActivitiesData.find(a=>a.id===actId);
  if(!act)return;
- const now=Date.now();
- const readyAt=Number(state.nsfw.cooldowns[act.id])||0;
- if(readyAt>now){
-  const remMin=Math.ceil((readyAt-now)/60000);
+ if(!spendActionPoint()){
   setNsfwScene(act.pool,true);
-  toast(`⏳ Noch ${remMin} Min. Abklingzeit (Vorschau geladen)`);
+  toast('⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen');
   return;
  }
- state.nsfw.cooldowns[act.id]=now+act.cooldownMs;
  state.nsfw.tension=Math.max(5,Math.round((Number(state.nsfw.tension)||50)-act.tensionDrop));
  state.nsfw.lastGrowAt=now;
+ if(!state.nsfw.actionCounts||typeof state.nsfw.actionCounts!=='object')state.nsfw.actionCounts={masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0};
+ state.nsfw.actionCounts[act.id]=(Number(state.nsfw.actionCounts[act.id])||0)+1;
+ state.nsfw.totalActions=(Number(state.nsfw.totalActions)||0)+1;
+ checkGemachDiaryUnlocks();
+ maybeTriggerGemachHaunting(false);
  setNsfwScene(act.pool,true);
  act.apply();
  playSound('upgrade');
@@ -6264,6 +7054,9 @@ ${act.rewardText}`);
 let lastNsfwSig='';
 function renderNsfwPage(force=false){
  ensureNsfwState();
+ if($('gemachApBar'))$('gemachApBar').innerHTML=renderApBarHtml();
+ const harmOnG=isInnerHarmonyActive();
+ if($('gemachHarmonyPill')){$('gemachHarmonyPill').classList.toggle('active',harmOnG);$('gemachHarmonyPill').textContent=harmOnG?'⚖ Innere Harmonie: AKTIV (+20% auf alles)':'⚖ Innere Harmonie (Hygiene ≥65% & Spannung ≤35%)';}
  const now=Date.now();
  const t=Math.round(Number(state.nsfw.tension)||50);
  const tRank=t<=30?'Vollkommen befriedigt (+15 % DMG)':(t<=65?'Ausgeglichen (+5 % DMG)':(t>=85?'Stark frustriert (-8 % DMG)':'Angespannt'));
@@ -6276,18 +7069,17 @@ function renderNsfwPage(force=false){
  }else{
   setText('nsfwActiveBuffStatus','Kein aktiver Entspannungs-Segen');
  }
- const sig=nsfwActivitiesData.map(a=>{
+ const gCdL=Math.max(0,Math.ceil(((Number(state.lounge&&state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.lysera_gemach)||0)-now)/60000));const gCdS=Math.max(0,Math.ceil(((Number(state.lounge&&state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.seraphina_gemach)||0)-now)/60000));const sig=nsfwActivitiesData.map(a=>{
   const rem=Math.max(0,Math.ceil(((Number(state.nsfw.cooldowns[a.id])||0)-now)/60000));
   return `${a.id}:${rem}`;
- }).join('|')+'|'+t;
+ }).join('|')+`|${t}|${gCdL}:${gCdS}:${state.nsfw.activeHaunting||''}:${(state.nsfw.unlockedDiaryIds||[]).length}`;
  if(!force&&sig===lastNsfwSig)return;
  lastNsfwSig=sig;
  const grid=$('nsfwActivityGrid');
  if(!grid)return;
  grid.innerHTML=nsfwActivitiesData.map(a=>{
-  const remMs=Math.max(0,(Number(state.nsfw.cooldowns[a.id])||0)-now);
-  const onCd=remMs>0;
-  const remMin=Math.ceil(remMs/60000);
+  const apNowN=ensureActionPoints().val;
+  const onCd=apNowN<1;
   return `
    <div class="nsfw-act-card">
     <div>
@@ -6302,7 +7094,7 @@ function renderNsfwPage(force=false){
     </div>
     <div>
      <div class="nsfw-act-reward">${a.rewardText}</div>
-     <button type="button" class="buy ${onCd?'locked':''}" data-nsfw-act="${a.id}" style="margin-top:0">${onCd?`⏳ Bereit in ${remMin} Min. (Vorschau)`:`${a.icon} Jetzt ausführen`}</button>
+     <button type="button" class="buy ${onCd?'locked':''}" data-nsfw-act="${a.id}" style="margin-top:0">${onCd?'⏳ 0 AP (Vorschau)':`${a.icon} Ausführen (1 AP)`}</button>
     </div>
    </div>
   `;
@@ -6310,6 +7102,80 @@ function renderNsfwPage(force=false){
  grid.querySelectorAll('[data-nsfw-act]').forEach(btn=>{
   btn.onclick=()=>triggerNsfwActivity(btn.dataset.nsfwAct);
  });
+
+ // Nächtliche Heimsuchung prüfen & rendern
+ if(!state.nsfw.activeHaunting&&t>=70&&Math.random()<0.12){
+  maybeTriggerGemachHaunting(true);
+ }
+ const hauntBox=$('gemachHauntingBox');
+ if(hauntBox){
+  const activeH=state.nsfw.activeHaunting?gemachHauntingsData.find(x=>x.id===state.nsfw.activeHaunting):null;
+  if(activeH){
+   hauntBox.style.display='block';
+   hauntBox.innerHTML=`
+    <span class="haunting-badge">🌙 Nächtliche Heimsuchung</span>
+    <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#ffffff;margin-bottom:4px">${activeH.title}</div>
+    <p style="font-size:10.5px;line-height:1.5;color:#ffe4e6;margin:0 0 9px">${activeH.desc}</p>
+    <div style="display:flex;flex-direction:column;gap:6px">
+     ${activeH.choices.map((c,i)=>`<button type="button" class="reaction-btn" data-haunt-choice="${i}">${c.label}</button>`).join('')}
+    </div>
+   `;
+   hauntBox.querySelectorAll('[data-haunt-choice]').forEach(btn=>{
+    btn.onclick=()=>resolveGemachHaunting(Number(btn.dataset.hauntChoice)||0);
+   });
+  }else{
+   hauntBox.style.display='none';
+  }
+ }
+
+ // Geheimer Besuch im Gemach
+ const gVisBox=$('gemachVisitorBox');
+ if(gVisBox){
+  gVisBox.innerHTML=renderVisitorSection('gemach');
+  gVisBox.querySelectorAll('[data-invite-visitor]').forEach(btn=>{
+   btn.onclick=()=>inviteLoungeVisitor(btn.dataset.inviteVisitor,btn.dataset.inviteMode);
+  });
+  gVisBox.querySelectorAll('[data-visitor-choice]').forEach(btn=>{
+   btn.onclick=()=>chooseVisitorOption(Number(btn.dataset.visitorChoice)||0);
+  });
+  const closeBtn=gVisBox.querySelector('[data-visitor-close]');
+  if(closeBtn)closeBtn.onclick=()=>{state.lounge.activeVisitorScene=null;lastNsfwSig='';renderNsfwPage(true);};
+ }
+
+ // Geheime Gedanken & Tagebuch-Notizen
+ checkGemachDiaryUnlocks();
+ const diaryBox=$('gemachDiaryBox');
+ if(diaryBox){
+  const unlList=state.nsfw.unlockedDiaryIds||[];
+  const openList=state.nsfw.openDiaryIds||[];
+  const bonusPct=unlList.length*2;
+  diaryBox.innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <strong style="font-size:12px;color:#fda4af">📖 Vaeliths Geheime Gedanken &amp; Tagebuch</strong>
+    <span class="small" style="color:#ffd166;font-weight:800">${unlList.length}/${gemachDiaryNotesData.length} (+${bonusPct}% DMG)</span>
+   </div>
+   <p class="setting-note" style="margin:0 0 6px">Schaltet sich durch Aktivitäten im Gemach frei. Jede Notiz gewährt dauerhaft +2 % Gesamtschaden (solange Gemach aktiv ist).</p>
+   ${gemachDiaryNotesData.map(note=>{
+    const isUnl=unlList.includes(note.id);
+    const isOpen=isUnl&&openList.includes(note.id);
+    return `
+     <div class="diary-entry-item">
+      <div class="diary-entry-head" ${isUnl?`data-toggle-diary="${note.id}"`:''}>
+       <div>
+        <div style="font-size:11px;font-weight:800;color:${isUnl?'#ffffff':'var(--muted)'}">${isUnl?'🔓':'🔒'} ${note.title}</div>
+        <div style="font-size:9px;color:${isUnl?'#fda4af':'var(--muted)'};margin-top:2px">${isUnl?'Freigeschaltet · Tippen zum Lesen':`Bedingung: ${note.conditionText}`}</div>
+       </div>
+       ${isUnl?`<span class="collapse-badge">${isOpen?'Schließen ▴':'Lesen ▾'}</span>`:''}
+      </div>
+      ${isUnl?`<div class="diary-entry-body ${isOpen?'open':''}">${note.text}</div>`:''}
+     </div>
+    `;
+   }).join('')}
+  `;
+  diaryBox.querySelectorAll('[data-toggle-diary]').forEach(el=>{
+   el.onclick=()=>toggleGemachDiaryNote(el.dataset.toggleDiary);
+  });
+ }
 }
 
 function getActiveLoungeBuff(){
@@ -6339,10 +7205,17 @@ function toggleReiatsuSuppression(){
   state.reiatsuSuppressed=false;
   const comp=Math.min(100,Math.max(0,state.reiatsuCompression||0));
   state.reiatsuCompression=0;
-  if(comp>=15){
-   const durSec=Math.max(4,Math.round(15*(comp/100)));
+  const isPerfectSigil=(typeof isSigilWindowOpen==='function'&&isSigilWindowOpen()&&(state.stage%10===0));
+  if(comp>=15||isPerfectSigil){
+   const durSec=isPerfectSigil?16:Math.max(4,Math.round(15*(comp/100)));
    state.reiatsuUnleashedUntil=Date.now()+durSec*1000;
-   const burstDmg=state.attack*damageMult()*3.0;
+   const burstDmg=state.attack*damageMult()*(isPerfectSigil?7.5:3.0);
+   if(isPerfectSigil&&typeof executeColossusSigilBreak==='function'){
+    executeColossusSigilBreak(arenaState.activeSigils[0]||{x:500,y:92,r:40});
+    const bonusEss=Math.max(25,Math.floor((state.stage||1)*12));
+    state.essence+=bonusEss;
+    toast(`⚡💎 PERFEKTER SIEGELBRUCH! Doppelte Druckwelle & +${fmt(bonusEss)} Blitzessenz!`);
+   }
    state.enemyHp-=burstDmg;
    playSound('boss');
    if(!state.lowPowerMode){
@@ -6410,7 +7283,13 @@ function damageMult(){
   const nBuff=getActiveNsfwBuff();
   if(nBuff&&nBuff.dmgMult)m*=nBuff.dmgMult;
   m*=getNsfwTensionMult();
+  m*=getGemachDiaryBonusMult();
  }
+ if(isLoungeEnabled()){
+  const vBuff=getActiveVisitorBuff();
+  if(vBuff&&vBuff.dmgMult)m*=vBuff.dmgMult;
+ }
+ if(isInnerHarmonyActive())m*=1.20;
  return m;
 }
 function critChance(){const seas=getActiveSeasonalEvent();const nb=getActiveNsfwBuff();return Math.min(.85,.05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0))}
@@ -6449,14 +7328,14 @@ function calcStageRewardsAndEfficiency(st,combatInfo){
  const {avgHit,effSpeed,dps}=combatInfo||calcExpectedPlayerDps();
  const {anom}=getActiveWeeklyAnomaly();
  const seas=getActiveSeasonalEvent();
- const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1);
+ const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1)*((getActiveVisitorBuff()?.goldMult)||1)*(isInnerHarmonyActive()?1.20:1);
  const mercyMult=isLoreBuffActive('mercy')?(state.loreBuff&&state.loreBuff.mult?state.loreBuff.mult:1.35):1;
  const moralGold=getMoralityAlignment().goldMult||1;
  const isBoss=(st%10===0);
  const hp=enemyMaxForStage(st,false,false);
 
  let gold=(5+st*2)*(1+(state.upgrades.greed||0)*0.18*getUpgradeRefinementMult('greed'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('crown')*getRelicBonusMult('chalice')*moralGold*(getHighestStage()>=15||st>=15?1.15:1)*(state.echoes>=5?1.3:1)*compResMult*mercyMult*(anom.goldMult||1)*(seas?seas.goldMult||1:1);
- const lbEssCalc=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1);let ess=(1+Math.floor(st/4))*(1+(state.upgrades.essence||0)*0.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*moralGold*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssCalc*(anom.essMult||1)*(seas?seas.essMult||1:1);
+ const lbEssCalc=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1)*((getActiveVisitorBuff()?.essMult)||1)*(isInnerHarmonyActive()?1.20:1)*(isLoungeEnabled()&&(Number(state.lounge&&state.lounge.hygiene)||0)>=75?1.15:1);let ess=(1+Math.floor(st/4))*(1+(state.upgrades.essence||0)*0.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*0.2)*(1+(state.talents.overdrive||0)*0.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*moralGold*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssCalc*(anom.essMult||1)*(seas?seas.essMult||1:1);
  if(isBoss){
   gold+=st*15;
   ess+=st;
@@ -6544,7 +7423,7 @@ function buySkill(id){
 function buyTalent(id){let t=talentData.find(x=>x.id===id);if(!t)return;const l=state.talents[id]||0;let cost=id==='overdrive'?Math.floor(t.base*Math.pow(1.65,l)):(t.base*Math.pow(2,l));if(state.echoes<cost||l>=t.max){toast('Nicht genug Echos oder maximaler Rang erreicht');return;}state.echoes-=cost;state.talents[id]=l+1;syncOptimalFarmStageIfNeeded(false);playSound('upgrade');toast(t.name+' dauerhaft verbessert');render()}
 function attackTick(allowAnim=true){
  let damage=state.attack*damageMult()*(1+state.upgrades.power*.14*getUpgradeRefinementMult('power'));
- const seasCrit=getActiveSeasonalEvent();const lBuffCrit=getActiveLoungeBuff();const critMult=2.5+(state.upgrades.penetration||0)*.25*getUpgradeRefinementMult('penetration')+(state.talents.cataclysm||0)*.3+((seasCrit&&!state.invasionActive)?seasCrit.critDmgBonus||0:0)+(lBuffCrit?lBuffCrit.critDmgBonus||0:0)+((getActiveNsfwBuff()?.critDmgBonus)||0);
+ const seasCrit=getActiveSeasonalEvent();const lBuffCrit=getActiveLoungeBuff();const critMult=2.5+(state.upgrades.penetration||0)*.25*getUpgradeRefinementMult('penetration')+(state.talents.cataclysm||0)*.3+((seasCrit&&!state.invasionActive)?seasCrit.critDmgBonus||0:0)+(lBuffCrit?lBuffCrit.critDmgBonus||0:0)+((getActiveNsfwBuff()?.critDmgBonus)||0)+(isNsfwEnabled()&&(Number(state.nsfw&&state.nsfw.tension)||0)>=75?0.25:0);
  const isCrit=Math.random()<critChance();
  if(isCrit)damage*=critMult;
  const isWrath=state.skills.wrath>0&&Math.random()<.025;
@@ -6583,7 +7462,7 @@ function attackTick(allowAnim=true){
    const {anom}=getActiveWeeklyAnomaly();
    const compOcMult=(state.activeCompanion==='lysera'&&state.rivalAwakened)?1.25:1;
    const buffOcMult=isLoreBuffActive('wrath')?1.25:1;
-   const seasOc=getActiveSeasonalEvent();const lbOc=((getActiveLoungeBuff()?.ocMult)||1)*((getActiveBusinessBuff()?.ocMult)||1)*((getActiveNsfwBuff()?.ocMult)||1);const baseGain=(0.35+((state.skills.timefracture||0)*0.14)+(state.relics.includes('wings')?0.2*getRelicScale('wings'):0))*compOcMult*buffOcMult*lbOc*(anom.ocMult||1)*(seasOc?seasOc.ocMult||1:1);
+   const seasOc=getActiveSeasonalEvent();const lbOc=((getActiveLoungeBuff()?.ocMult)||1)*((getActiveBusinessBuff()?.ocMult)||1)*((getActiveNsfwBuff()?.ocMult)||1)*((getActiveVisitorBuff()?.ocMult)||1);const baseGain=(0.35+((state.skills.timefracture||0)*0.14)+(state.relics.includes('wings')?0.2*getRelicScale('wings'):0))*compOcMult*buffOcMult*lbOc*(anom.ocMult||1)*(seasOc?seasOc.ocMult||1:1);
    const gain=baseGain/stackDiff;
    state.overcharge=(state.overcharge||0)+gain;
    if(state.overcharge>=100){
@@ -6641,10 +7520,10 @@ function killEnemy(){
  }
  const {anom}=getActiveWeeklyAnomaly();
  const seas=getActiveSeasonalEvent();
- const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1);
+ const compResMult=((state.activeCompanion==='seraphina'&&state.friend2Awakened)?1.25:1)*(isBrokenEyeBlessingActive()?2.0:1)*(state.reiatsuSuppressed?1.45:1)*((getActiveBusinessBuff()?.goldMult)||1)*((getActiveVisitorBuff()?.goldMult)||1)*(isInnerHarmonyActive()?1.20:1);
  const mercyMult=isLoreBuffActive('mercy')?(state.loreBuff&&state.loreBuff.mult?state.loreBuff.mult:1.35):1;
  let gold=(5+state.stage*2)*(1+(state.upgrades.greed||0)*.18*getUpgradeRefinementMult('greed'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('crown')*getRelicBonusMult('chalice')*(getMoralityAlignment().goldMult||1)*(getHighestStage()>=15?1.15:1)*(state.echoes>=5?1.3:1)*compResMult*mercyMult*(anom.goldMult||1)*(seas?seas.goldMult||1:1);
- const lbEssKill=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1);let ess=(1+Math.floor(state.stage/4))*(1+state.upgrades.essence*.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*(getMoralityAlignment().goldMult||1)*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssKill*(anom.essMult||1)*(seas?seas.essMult||1:1);
+ const lbEssKill=((getActiveLoungeBuff()?.essMult)||1)*((getActiveBusinessBuff()?.essMult)||1)*((getActiveNsfwBuff()?.essMult)||1)*((getActiveVisitorBuff()?.essMult)||1)*(isInnerHarmonyActive()?1.20:1)*(isLoungeEnabled()&&(Number(state.lounge&&state.lounge.hygiene)||0)>=75?1.15:1);let ess=(1+Math.floor(state.stage/4))*(1+state.upgrades.essence*.2*getUpgradeRefinementMult('essence'))*(1+(state.talents.divinity||0)*.2)*(1+(state.talents.overdrive||0)*.1)*getRelicBonusMult('heart')*getMemoryReactionBonusMult()*(getMoralityAlignment().goldMult||1)*(state.bossKills>=5?1.2:1)*compResMult*mercyMult*lbEssKill*(anom.essMult||1)*(seas?seas.essMult||1:1);
  state.gold+=gold;state.essence+=ess;
 
  const throneLvl=getConstellationLevel('brokenThrone');
@@ -7554,7 +8433,7 @@ function render(){
   }
  }
  if($('loungeBuffPill')){
-  const lnb=getActiveLoungeBuff();
+  const lnb=getActiveLoungeBuff()||getActiveVisitorBuff();
   $('loungeBuffPill').classList.toggle('active',Boolean(lnb));
   if(lnb){
    const remS=Math.max(1,Math.ceil((lnb.until-Date.now())/1000));
@@ -7989,9 +8868,11 @@ function render(){
    const iconClass=star>=4?'relic-diamond-star-violet':(star>=2?'relic-diamond-star-gold':(owned&&allRelicsOwned?'relic-diamond-perm':''));
    const awkCost=owned?getRelicAwakenCost(r.id):null;
    const canAwk=awkCost?(awkCost.type==='essence'?state.essence>=awkCost.cost:state.echoes>=awkCost.cost):false;
+   const shardAltCost=(awkCost&&awkCost.type==='echoes')?(awkCost.nextStar===4?2:3):0;
+   const canShardAwk=shardAltCost>0&&(state.mirrorShards||0)>=shardAltCost;
    const awkBtnHtml=owned
     ? (awkCost
-      ? `<button type="button" class="relic-awaken-btn" data-relic-awaken="${r.id}" ${canAwk?'':'disabled'}>✦ Erwecken auf ★${awkCost.nextStar} (${fmt(awkCost.cost)} ${awkCost.type==='essence'?'Essenz':'Echos'})</button>`
+      ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><button type="button" class="relic-awaken-btn" style="margin-top:0" data-relic-awaken="${r.id}" ${canAwk?'':'disabled'}>✦ ★${awkCost.nextStar} (${fmt(awkCost.cost)} ${awkCost.type==='essence'?'Essenz':'Echos'})</button>${shardAltCost>0?`<button type="button" class="relic-awaken-btn" style="margin-top:0;border-color:#ff4d6d;color:#ffd1dc" data-relic-shard-awaken="${r.id}" ${canShardAwk?'':'disabled'}>🪞 ${shardAltCost} Scherben</button>`:''}</div>`
       : `<span class="small" style="color:var(--cyan);font-weight:800;margin-top:6px;display:inline-block">✦ MAX ERWECKT (★5)</span>`)
     : '';
    return `<div class="relic-item-wrap">
@@ -8189,10 +9070,7 @@ function render(){
      const hasNext=(nextChapIdx<rivalDialoguesData.length);
      dialogueBodyHtml=`
       <div class="vaelith-reply-box"><strong>⚡ Vaelith:</strong><br>${chosenChoice.vaelithText}</div>
-      <div class="lysera-followup-box">
-       <div class="rival-speaker-tag"><span>⚔ Lysera · Antwort</span></div>
-       ${chosenChoice.lyseraReply}
-      </div>
+      ${renderChatBubblesHtml("lys_r_"+curChap.id,"⚔ Lysera · Antwort",chosenChoice.lyseraReply,"lysera-followup-box")}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
        <button type="button" class="reaction-reset" id="resetRivalChoiceBtn">Antwort in diesem Kapitel ändern</button>
        ${hasNext?`<button type="button" class="secondary" id="nextRivalChapBtn" style="width:auto;padding:6px 12px;font-size:10.5px">Nächstes Gespräch (${rivalDialoguesData[nextChapIdx].title.split('·')[0].trim()}) ▸</button>`:`<span class="small" style="color:var(--cyan)">✧ Alle 6 Kapitel abgeschlossen</span>`}
@@ -8296,10 +9174,7 @@ function render(){
      const hasNext2=(nextChapIdx2<friend2DialoguesData.length);
      dialogueBodyHtml2=`
       <div class="vaelith-reply-box"><strong>⚡ Vaelith:</strong><br>${chosenChoice2.vaelithText}</div>
-      <div class="lysera-followup-box">
-       <div class="rival-speaker-tag"><span>✧ Seraphina · Antwort</span></div>
-       ${chosenChoice2.seraphinaReply}
-      </div>
+      ${renderChatBubblesHtml("ser_r_"+curChap2.id,"✧ Seraphina · Antwort",chosenChoice2.seraphinaReply,"lysera-followup-box")}
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
        <button type="button" class="reaction-reset" id="resetFriend2ChoiceBtn">Antwort in diesem Kapitel ändern</button>
        ${hasNext2?`<button type="button" class="secondary" id="nextFriend2ChapBtn" style="width:auto;padding:6px 12px;font-size:10.5px">Nächstes Gespräch (${friend2DialoguesData[nextChapIdx2].title.split('·')[0].trim()}) ▸</button>`:`<span class="small" style="color:var(--cyan)">✧ Alle 6 Kapitel abgeschlossen</span>`}
@@ -8503,6 +9378,9 @@ function render(){
      <div class="reaction-choices" style="flex-direction:column">
       ${activeEnc.choices.map((c,cIdx)=>`<button type="button" class="reaction-btn" data-enc-id="${activeEnc.id}" data-choice-idx="${cIdx}">▸ ${c.label}</button>`).join('')}
      </div>
+     <div style="margin-top:8px;display:flex;justify-content:flex-end">
+      <button type="button" class="reaction-reset" id="rerollEncounterBtn" ${(state.mirrorShards||0)>=1?'':'disabled'} style="color:#ffd1dc">🪞 Begegnung neu würfeln (1 Spiegelscherbe · Vorrat: ${state.mirrorShards||0})</button>
+     </div>
     </div>`;
    }else{
     htmlEnc=`<div class="encounter-box">
@@ -8513,7 +9391,7 @@ function render(){
    }
 
    encCard.innerHTML=htmlEnc;
-   encCard.querySelectorAll('[data-enc-id]').forEach(btn=>{
+   if($('rerollEncounterBtn'))$('rerollEncounterBtn').onclick=()=>{if((state.mirrorShards||0)<1)return;state.mirrorShards--;state.activeEncounter=pickNextMortalEncounter();lastLoreSig='';playSound('tap');toast('🪞 Neue Begegnung im Sturm gefunden!');render();save();};encCard.querySelectorAll('[data-enc-id]').forEach(btn=>{
     btn.onclick=()=>resolveMortalEncounter(btn.dataset.encId,Number(btn.dataset.choiceIdx));
    });
    if($('seekEncounterBtn'))$('seekEncounterBtn').onclick=triggerManualEncounterSearch;
@@ -8545,7 +9423,7 @@ function render(){
     btn.onclick=()=>chooseFearMilestoneDialogue(btn.dataset.fmReset,null);
    });
   }
-  if($('milestoneList'))$('milestoneList').innerHTML=milestonesData.map(m=>{let ok=m.check();return `<div class="listitem"><div><strong>${ok?'⚡':'◇'} ${m.name}</strong><p>${m.desc}</p></div><span style="color:${ok?'#9ff0c2':'#66677e'};font-size:12px;font-weight:700">${ok?'AKTIV':'OFFEN'}</span></div>`}).join('');
+  document.querySelectorAll('[data-chat-next]').forEach(btn=>{btn.onclick=()=>{if(!state.chatSteps)state.chatSteps={};const k=btn.dataset.chatNext;state.chatSteps[k]=(Number(state.chatSteps[k])||1)+1;lastLoreSig='';playSound('tap');render();};});if($('milestoneList'))$('milestoneList').innerHTML=milestonesData.map(m=>{let ok=m.check();return `<div class="listitem"><div><strong>${ok?'⚡':'◇'} ${m.name}</strong><p>${m.desc}</p></div><span style="color:${ok?'#9ff0c2':'#66677e'};font-size:12px;font-weight:700">${ok?'AKTIV':'OFFEN'}</span></div>`}).join('');
  }
 }
 let audioCtx=null,reverbBus=null;
@@ -8866,15 +9744,11 @@ function visitBusinessUnit(id){
  ensureBusinessState();
  const u=businessUnitsData.find(x=>x.id===id);
  if(!u)return;
- const now=Date.now();
- const readyAt=Number(state.business.cooldowns[u.id])||0;
- if(readyAt>now){
-  const remMin=Math.ceil((readyAt-now)/60000);
+ if(!spendActionPoint()){
   setBusinessScene(u.pool,true);
-  toast(`⏳ Noch ${remMin} Min. bis zum nächsten Besuch (Vorschau geladen)`);
+  toast('⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen');
   return;
  }
- state.business.cooldowns[u.id]=now+1800000; // 30 Min Cooldown wie bei Lounge
  setBusinessScene(u.pool,true);
  u.visitApply();
  playSound('upgrade');
@@ -8943,6 +9817,36 @@ function maybeTriggerRivalCartel(force=false){
  }
  return true;
 }
+
+function launchBizHostileTakeover(cost,chancePct){
+ ensureBusinessState();
+ if(state.gold<cost){toast('Nicht genug Gold für diese Übernahme');return;}
+ state.gold-=cost;
+ const roll=Math.random()*100;
+ setBusinessScene('dominant',true);
+ if(roll<=chancePct){
+  state.business.suppressedRivals=(Number(state.business.suppressedRivals)||0)+1;
+  const inc=getTotalBizIncomePerSec();
+  const lootGold=Math.floor(cost*1.85 + (inc.goldPerSec||20)*40);
+  const lootEss=Math.max(15,Math.floor((inc.essPerSec||2)*35));
+  state.gold+=lootGold;
+  state.essence+=lootEss;
+  state.business.buff={id:'takeover_win',label:'👑 Revier-Übernahme (+45% Gold & +25% DMG)',dmgMult:1.25,goldMult:1.45,essMult:1,ocMult:1,until:Date.now()+600000};
+  playSound('boss');
+  say(`👑 RISIKO-ÜBERNAHME GEGLÜCKT (${chancePct}%): Vaelith zerschlägt ein rivalisierendes Syndikat (+${fmt(lootGold)} Gold, +${fmt(lootEss)} Essenz)!`);
+  toast(`👑 Übernahme geglückt!
++${fmt(lootGold)} Gold & +${fmt(lootEss)} Essenz!`);
+ }else{
+  playSound('tap');
+  say('⚠️ Risiko-Übernahme gescheitert: Die Gegenseite zog sich rechtzeitig zurück, doch Vaeliths Furcht wächst.');
+  toast('⚠️ Übernahme knapp gescheitert – Einsatz verloren');
+ }
+ lastBizSig='';
+ renderBusinessPage(true);
+ render();
+ save();
+}
+
 function confrontRivalCartel(){
  ensureBusinessState();
  if(!isBizRivalStressing()){
@@ -9031,6 +9935,7 @@ function buyBusinessUnit(id){
 let lastBizSig='';
 function renderBusinessPage(force=false){
  ensureBusinessState();
+ if($('bizApBar'))$('bizApBar').innerHTML=renderApBarHtml();
  const inc=getTotalBizIncomePerSec();
  const gStr=inc.goldPerSec>=10?fmt(inc.goldPerSec):inc.goldPerSec.toFixed(1);
  const eStr=inc.essPerSec>=10?fmt(inc.essPerSec):inc.essPerSec.toFixed(1);
@@ -9076,13 +9981,19 @@ function renderBusinessPage(force=false){
    const cBtn=$('confrontRivalBtn');
    if(cBtn)cBtn.onclick=confrontRivalCartel;
   }else{
+   const takeoverCost=Math.max(600,Math.floor((inc.goldPerSec||25)*55));
+   const winChance=Math.min(92,Math.max(35,Math.round(45 + totalLvl*0.9 + Math.log10(Math.max(10,calcFearValue()))*4)));
+   const canTakeover=state.gold>=takeoverCost;
    rBox.innerHTML=`
     <div class="biz-rival-head">
-     <strong style="font-size:11.5px;color:var(--cyan)">🕶 Rivalisierende Kartelle</strong>
-     <span class="biz-rival-badge">Eingeschüchtert: ${supCount}x</span>
+     <strong style="font-size:11.5px;color:var(--cyan)">🕶 Syndikats-Expansion &amp; Risiko-Übernahme</strong>
+     <span class="biz-rival-badge">Übernommen: ${supCount}x</span>
     </div>
-    <p style="font-size:9.8px;color:var(--muted);margin:2px 0 0;line-height:1.4">Aktuell herrscht Ruhe in deinen Vierteln – kein rivalisierendes Kartell wagt es aufzumucken.</p>
+    <p style="font-size:9.8px;color:var(--muted);margin:2px 0 8px;line-height:1.4">Investiere Gold in eine feindliche Übernahme benachbarter Reviere (Erfolgschance: <strong style="color:var(--cyan)">${winChance}%</strong> · skaliert mit Imperiums-Stufe &amp; Götterfurcht).</p>
+    <button type="button" class="secondary" id="bizTakeoverBtn" ${canTakeover?'':'disabled'} style="padding:8px 10px;font-size:10.5px;border-color:#ffd166;color:#ffd166">⚔ Risiko-Übernahme starten (◈ ${fmt(takeoverCost)} Gold)</button>
    `;
+   const tkBtn=$('bizTakeoverBtn');
+   if(tkBtn)tkBtn.onclick=()=>launchBizHostileTakeover(takeoverCost,winChance);
   }
  }
 
@@ -9093,9 +10004,7 @@ function renderBusinessPage(force=false){
   const cost=getBizUnitCost(u);
   const can=u.costType==='essence'?(state.essence>=cost):(state.gold>=cost);
   const costLabel=u.costType==='essence'?`ϟ ${fmt(cost)} Essenz`:`◈ ${fmt(cost)} Gold`;
-  const remMs=Math.max(0,(Number(state.business.cooldowns[u.id])||0)-now);
-  const onCd=remMs>0;
-  const remMin=Math.ceil(remMs/60000);
+  const onCd=(ensureActionPoints().val<1);
   return `
    <div class="biz-card">
     <div>
@@ -13602,15 +14511,11 @@ function triggerLoungeActivity(actId){
  ensureLoungeState();
  const act=loungeActivitiesData.find(a=>a.id===actId);
  if(!act)return;
- const now=Date.now();
- const readyAt=Number(state.lounge.cooldowns[act.id])||0;
- if(readyAt>now){
-  const remMin=Math.ceil((readyAt-now)/60000);
+ if(!spendActionPoint()){
   setLoungeScene(act.pool,true);
-  toast(`⏳ Noch ${remMin} Min. Abklingzeit (Vorschau geladen)`);
+  toast('⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen');
   return;
  }
- state.lounge.cooldowns[act.id]=now+act.cooldownMs;
  state.lounge.hygiene=Math.min(100,Math.round((Number(state.lounge.hygiene)||50)+act.hygieneGain));
  state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;
  setLoungeScene(act.pool,true);
@@ -13647,6 +14552,9 @@ function resetLoungeHygieneForTest(){
 let lastLoungeSig='';
 function renderLoungePage(force=false){
  ensureLoungeState();
+ if($('loungeApBar'))$('loungeApBar').innerHTML=renderApBarHtml();
+ const harmOnL=isInnerHarmonyActive();
+ if($('loungeHarmonyPill')){$('loungeHarmonyPill').classList.toggle('active',harmOnL);$('loungeHarmonyPill').textContent=harmOnL?'⚖ Innere Harmonie: AKTIV (+20% auf alles)':'⚖ Innere Harmonie (Hygiene ≥65% & Spannung ≤35%)';}
  const now=Date.now();
  const h=Math.round(Number(state.lounge.hygiene)||50);
  const hRank=h>=80?'Strahlend (+12 % DMG)':(h>=50?'Erfrischt (+5 % DMG)':'Erschöpft');
@@ -13659,18 +14567,17 @@ function renderLoungePage(force=false){
  }else{
   setText('loungeActiveBuffStatus','Kein aktiver Lounge-Segen');
  }
-  const sig=loungeActivitiesData.map(a=>{
+  const vCdL=Math.max(0,Math.ceil(((Number(state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.lysera_zuflucht)||0)-now)/60000));const vCdS=Math.max(0,Math.ceil(((Number(state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.seraphina_zuflucht)||0)-now)/60000));const sig=loungeActivitiesData.map(a=>{
   const rem=Math.max(0,Math.ceil(((Number(state.lounge.cooldowns[a.id])||0)-now)/60000));
   return `${a.id}:${rem}`;
- }).join('|');
+ }).join('|')+`|${vCdL}:${vCdS}:${state.rivalAwakened?1:0}:${state.friend2Awakened?1:0}:${state.lounge.activeVisitorScene?1:0}`;
  if(!force&&sig===lastLoungeSig)return;
  lastLoungeSig=sig;
  const grid=$('loungeActivityGrid');
  if(!grid)return;
  grid.innerHTML=loungeActivitiesData.map(a=>{
-  const remMs=Math.max(0,(Number(state.lounge.cooldowns[a.id])||0)-now);
-  const onCd=remMs>0;
-  const remMin=Math.ceil(remMs/60000);
+  const apNow=ensureActionPoints().val;
+  const onCd=apNow<1;
   return `
    <div class="lounge-act-card">
     <div>
@@ -13685,7 +14592,7 @@ function renderLoungePage(force=false){
     </div>
     <div>
      <div class="lounge-act-reward">${a.rewardText}</div>
-     <button type="button" class="buy ${onCd?'locked':''}" data-lounge-act="${a.id}" style="margin-top:0">${onCd?`⏳ Bereit in ${remMin} Min. (Vorschau)`:`${a.icon} Jetzt ausführen`}</button>
+     <button type="button" class="buy ${onCd?'locked':''}" data-lounge-act="${a.id}" style="margin-top:0">${onCd?'⏳ 0 AP (Vorschau)':`${a.icon} Ausführen (1 AP)`}</button>
     </div>
    </div>
   `;
@@ -13693,6 +14600,18 @@ function renderLoungePage(force=false){
  grid.querySelectorAll('[data-lounge-act]').forEach(btn=>{
   btn.onclick=()=>triggerLoungeActivity(btn.dataset.loungeAct);
  });
+ const lVisBox=$('loungeVisitorBox');
+ if(lVisBox){
+  lVisBox.innerHTML=renderVisitorSection('zuflucht');
+  lVisBox.querySelectorAll('[data-invite-visitor]').forEach(btn=>{
+   btn.onclick=()=>inviteLoungeVisitor(btn.dataset.inviteVisitor,btn.dataset.inviteMode);
+  });
+  lVisBox.querySelectorAll('[data-visitor-choice]').forEach(btn=>{
+   btn.onclick=()=>chooseVisitorOption(Number(btn.dataset.visitorChoice)||0);
+  });
+  const closeBtn=lVisBox.querySelector('[data-visitor-close]');
+  if(closeBtn)closeBtn.onclick=()=>{state.lounge.activeVisitorScene=null;lastLoungeSig='';renderLoungePage(true);};
+ }
 }
 
 if($('reiatsuSuppressBtn'))$('reiatsuSuppressBtn').onclick=toggleReiatsuSuppression;
@@ -13771,7 +14690,85 @@ if($('toggleTabPositionBtn'))$('toggleTabPositionBtn').onclick=()=>{
  toast(state.tabPosition==='left'?'🧭 Tabs links an die Seite verschoben':'🧭 Tabs nach unten verschoben');
 };
 
-load();syncModulesAndLayoutUI();setLoungeScene('casual',false);renderLoungePage(true);setBusinessScene('suit',false);renderBusinessPage(true);setNsfwScene('private',false);renderNsfwPage(true);initOstPlayer();checkAutoDailyLogin();renderOfflineHistory();if(!state.enemyMax)resetEnemy();applyPalette();syncUpgradeValuesUI();syncLowPowerModeUI();syncModulesAndLayoutUI();syncSoundUI();checkTitleUnlocks();renderTitleOptions();$('paletteSelect').value=state.palette||'raiden';refreshCharacterImage();startOrganicLightning();render();
+load();document.body.classList.toggle('dev-mode-active',Boolean(state.devMode));syncAutoControlPills();syncModulesAndLayoutUI();setLoungeScene('casual',false);renderLoungePage(true);setBusinessScene('suit',false);renderBusinessPage(true);setNsfwScene('private',false);renderNsfwPage(true);initOstPlayer();checkAutoDailyLogin();renderOfflineHistory();if(!state.enemyMax)resetEnemy();applyPalette();syncUpgradeValuesUI();syncLowPowerModeUI();syncModulesAndLayoutUI();syncSoundUI();checkTitleUnlocks();renderTitleOptions();$('paletteSelect').value=state.palette||'raiden';refreshCharacterImage();startOrganicLightning();render();
+
+// === V0.7.4 UI BINDINGS ===
+document.body.classList.toggle('dev-mode-active',Boolean(state.devMode));
+['pointerdown','keydown'].forEach(ev=>{
+ window.addEventListener(ev,()=>{window._lastUserInteractionAt=Date.now();},{passive:true});
+});
+let logoTapCount=0,logoTapResetTimer=null;
+const logoEl=document.querySelector('.logo');
+if(logoEl){
+ logoEl.style.cursor='pointer';
+ logoEl.addEventListener('click',()=>{
+  logoTapCount++;
+  clearTimeout(logoTapResetTimer);
+  logoTapResetTimer=setTimeout(()=>{logoTapCount=0;},1800);
+  if(logoTapCount>=5){
+   logoTapCount=0;
+   state.devMode=!state.devMode;
+   document.body.classList.toggle('dev-mode-active',state.devMode);
+   save();
+   toast(state.devMode?'🛠 Dev-Modus aktiviert (Test-Buttons sichtbar)':'🛠 Dev-Modus deaktiviert');
+  }
+ });
+}
+if($('devRefillApBtn'))$('devRefillApBtn').onclick=()=>{
+ state.actionPoints={val:AP_MAX,max:AP_MAX,lastRegenAt:Date.now()};
+ playSound('tap');
+ toast('⚡ Alle Aktionspunkte (4/4 AP) aufgefüllt!');
+ renderLoungePage(true);
+ renderNsfwPage(true);
+ renderBusinessPage(true);
+ save();
+};
+if($('buffPillsContainer'))$('buffPillsContainer').onclick=openBuffSummaryModal;
+if($('closeBuffSummaryBtn'))$('closeBuffSummaryBtn').onclick=closeBuffSummaryModal;
+if($('buffSummaryBackdrop'))$('buffSummaryBackdrop').onclick=closeBuffSummaryModal;
+
+function syncAutoControlPills(){
+ if($('autoFallbackToggleBtn')){
+  $('autoFallbackToggleBtn').classList.toggle('on',Boolean(state.autoFallbackEnabled));
+  $('autoFallbackToggleBtn').textContent=state.autoFallbackEnabled?'↻ Auto-Farm: An':'↻ Auto-Farm: Aus';
+ }
+ if($('autoOverchargeModeBtn')){
+  const m=state.autoOverchargeMode||'off';
+  $('autoOverchargeModeBtn').classList.toggle('on',m!=='off');
+  $('autoOverchargeModeBtn').textContent=m==='5'?'Auto: 5x':(m==='1'?'Auto: 1x':'Auto: Aus');
+ }
+ if($('toggleLoreChatModeBtn')){
+  const cm=state.loreChatMode!==false;
+  $('toggleLoreChatModeBtn').classList.toggle('active',cm);
+  $('toggleLoreChatModeBtn').textContent=cm?'💬 Chat-Modus: An':'📄 Volltext: An';
+ }
+}
+if($('autoFallbackToggleBtn'))$('autoFallbackToggleBtn').onclick=()=>{
+ state.autoFallbackEnabled=!state.autoFallbackEnabled;
+ window._bossFightStartAt=0;
+ window._autoFallbackRetryAt=0;
+ syncAutoControlPills();
+ save();
+ toast(state.autoFallbackEnabled?'↻ Auto-Fallback aktiv (wechselt bei Boss-Wand automatisch auf Smart-Farm)':'↻ Auto-Fallback deaktiviert');
+};
+if($('autoOverchargeModeBtn'))$('autoOverchargeModeBtn').onclick=()=>{
+ const order=['off','1','5'];
+ const cur=state.autoOverchargeMode||'off';
+ state.autoOverchargeMode=order[(order.indexOf(cur)+1)%order.length];
+ syncAutoControlPills();
+ save();
+ const lbl=state.autoOverchargeMode==='5'?'Auto-Entladung bei 5/5 Stacks':(state.autoOverchargeMode==='1'?'Auto-Entladung sofort bei 1 Stack':'Manuelle Entladung');
+ toast('⚡ '+lbl);
+};
+if($('toggleLoreChatModeBtn'))$('toggleLoreChatModeBtn').onclick=()=>{
+ state.loreChatMode=!(state.loreChatMode!==false);
+ lastLoreSig='';
+ syncAutoControlPills();
+ render();
+ save();
+};
+syncAutoControlPills();
+
 let last=Date.now(),saveTimer=0,attackAccumulator=0;
 setInterval(()=>{
  let now=Date.now(),rawDt=Math.max(0,(now-last)/1000);last=now;
@@ -13826,6 +14823,46 @@ setInterval(()=>{
     lastLoreSig='';
    }else if($('expeditionTimerText')){
     $('expeditionTimerText').textContent=`${Math.floor(expRem/60)}m ${String(expRem%60).padStart(2,'0')}s`;
+   }
+  }
+  // Auto-Kanalisierung: Nach 5s ohne Interaktion im Kampf-Tab lädt Göttliche Entladung 1.8x schneller auf
+  const idleSec=(Date.now()-(window._lastUserInteractionAt||Date.now()))/1000;
+  if(idleSec>=5 && !isOvercharged() && !isBlackFocusHolding && (state.overchargeStacks||0)<5){
+   state.overcharge=Math.min(100,(state.overcharge||0)+dt*1.4);
+   if(state.overcharge>=100){
+    state.overchargeStacks=Math.min(5,(state.overchargeStacks||0)+1);
+    state.overcharge=(state.overchargeStacks>=5)?100:0;
+   }
+  }
+  // Auto-Entladung (Aus / Auto 1-Stack / Auto 5-Stacks)
+  if(!isOvercharged()){
+   const ao=state.autoOverchargeMode||'off';
+   const curSt=state.overchargeStacks||0;
+   if((ao==='1'&&curSt>=1)||(ao==='5'&&curSt>=5)){
+    activateDivineDischarge();
+   }
+  }
+  // Smart-Farm Auto-Fallback bei Boss-Wand (>8s) + Auto-Retry nach 45s
+  if(state.autoFallbackEnabled && !state.invasionActive && !state.activeInquisitorBoss && !(typeof isPastTrialActive==='function'&&isPastTrialActive())){
+   if(!state.holdStage && (state.stage%10===0)){
+    if(!window._bossFightStartAt)window._bossFightStartAt=Date.now();
+    if(Date.now()-window._bossFightStartAt>8500){
+     window._bossFightStartAt=0;
+     window._autoFallbackRetryAt=Date.now()+45000;
+     state.holdStage=true;
+     syncOptimalFarmStageIfNeeded(false);
+     toast('↻ Auto-Farm: Boss zu stark · Farme 45s optimale Stufe!');
+    }
+   }else{
+    window._bossFightStartAt=0;
+    if(state.holdStage && window._autoFallbackRetryAt && Date.now()>=window._autoFallbackRetryAt){
+     window._autoFallbackRetryAt=0;
+     state.holdStage=false;
+     state.stage=getHighestStage();
+     state.enemyMax=enemyMax();
+     state.enemyHp=state.enemyMax;
+     toast('▸ Auto-Retry: Greife Boss auf Stufe '+state.stage+' erneut an!');
+    }
    }
   }
   // Feature 16: Schwarzer Fokus lädt beim Gedrückthalten die Göttliche Entladung aktiv auf und zieht schwarze Blitze in der Kampfbühne zusammen
