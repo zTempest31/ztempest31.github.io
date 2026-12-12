@@ -4358,10 +4358,163 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
  border-color:rgba(143, 232, 255, 0.4)!important;
 }
 
+
+/* === V0.8.0 MEGA PATCH (#745, #758, #767 Ghoul-Augen, #779, #787, #794, #795 Spezial-Event & TG1-3 + Tab-OSTs) === */
+/* #767: Vaeliths Urblitz-Avatar mit Tokyo-Ghoul-roten Augen (schwarze Sklera & leuchtend rote Iris) */
+@keyframes ghoulAvatarPulse{
+ 0%,100%{
+  box-shadow:0 0 26px #ff1e42, 0 0 48px rgba(158, 0, 49, 0.75), inset 0 0 22px #000000!important;
+  border-color:#ff2a55!important;
+ }
+ 50%{
+  box-shadow:0 0 36px #ff2a55, 0 0 68px rgba(255, 30, 66, 0.85), inset 0 0 28px #1a0008!important;
+  border-color:#ffd166!important;
+ }
+}
+body.urblitz-avatar-active .portrait-hitbox{
+ animation:ghoulAvatarPulse 1.4s ease-in-out infinite!important;
+}
+body.urblitz-avatar-active .portrait-rim{
+ border-color:#ff2a55!important;
+ box-shadow:0 0 28px #ff1e42, 0 0 52px #9e0031, inset 0 0 20px #ff2a55!important;
+}
+body.urblitz-avatar-active .character.default-png-active .vaelith-eye-sword-fx{
+ opacity:1!important;
+ filter:drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #dc2626)!important;
+}
+body.urblitz-avatar-active .vaelith-eye-group{
+ display:none!important;
+}
+.ghoul-eye-group{
+ display:none;
+}
+body.urblitz-avatar-active .ghoul-eye-group{
+ display:inline!important;
+}
+.urblitz-avatar-bar{
+ margin-top:8px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:7px 10px;
+ border-radius:11px;
+ border:1px solid color-mix(in srgb, #ff2a55 55%, var(--line));
+ background:linear-gradient(90deg, rgba(64, 10, 24, 0.85), rgba(14, 8, 24, 0.92));
+ font-size:10px;
+}
+.urblitz-avatar-btn{
+ border:1px solid #ff4d6d;
+ background:linear-gradient(90deg, #9e0031, #4a0e2e);
+ color:#ffffff;
+ border-radius:8px;
+ padding:5px 10px;
+ font-size:10px;
+ font-weight:800;
+ white-space:nowrap;
+ cursor:pointer;
+ box-shadow:0 0 12px rgba(255, 30, 66, 0.4);
+}
+.urblitz-avatar-btn.active{
+ border-color:#ffd166;
+ background:linear-gradient(90deg, #dc2626, #b45309);
+ animation:sigilHeartbeat .9s ease-in-out infinite;
+}
+.urblitz-avatar-btn:disabled{
+ opacity:.45;
+ cursor:not-allowed;
+ animation:none;
+}
+
+/* #795: Spezial-Event "Sternen-Ascension: Astrale Schatten-Welten" */
+body.astral-shadow-event .hero{
+ border-color:#a855f7!important;
+ box-shadow:0 0 32px rgba(168, 85, 247, 0.35), inset 0 0 34px rgba(15, 5, 35, 0.92)!important;
+}
+
+/* #745: Imperiums-Expansion Handelsrouten */
+.trade-route-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ padding:7px 9px;
+ border-radius:9px;
+ border:1px solid var(--line);
+ background:rgba(10, 6, 18, 0.65);
+ margin-top:6px;
+ font-size:10.5px;
+}
+.trade-route-row.active-route{
+ border-color:#ffd166;
+ background:linear-gradient(90deg, rgba(68, 44, 16, 0.62), rgba(20, 12, 32, 0.85));
+}
+
+/* #787: Vaeliths Privat-Audienz */
+.audience-topic-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:6px;
+ margin-top:8px;
+}
+.audience-topic-btn{
+ border:1px solid var(--btn-border);
+ background:rgba(14, 9, 26, 0.72);
+ color:var(--text);
+ border-radius:9px;
+ padding:7px 8px;
+ font-size:10px;
+ font-weight:750;
+ text-align:left;
+}
+.audience-topic-btn.active{
+ border-color:var(--cyan);
+ background:linear-gradient(90deg, var(--btn-bg1), var(--bar-bg1));
+ color:#ffffff;
+}
+
+/* #758: Erweiterte Statistiken & Graphen-Chronik */
+.stats-chart-wrap{
+ margin-top:10px;
+ padding:10px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:rgba(8, 5, 16, 0.78);
+}
+.stats-chart-canvas{
+ display:block;
+ width:100%;
+ height:128px;
+ margin-top:6px;
+}
+
+/* Tab-OST Grid in Einstellungen */
+.tab-ost-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:6px;
+ margin-top:6px;
+}
+.tab-ost-item{
+ padding:6px 8px;
+ border-radius:9px;
+ border:1px solid var(--line);
+ background:rgba(10, 7, 18, 0.68);
+}
+.tab-ost-item label{
+ font-size:9.5px!important;
+ color:var(--cyan);
+ margin-bottom:4px!important;
+}
+.tab-ost-item select{
+ padding:6px 7px!important;
+ font-size:10.5px!important;
+}
+
 </style>
 </head>
 <body>
-<audio id="ostAudio" src="OST/ost.mp3" preload="auto"></audio><audio id="ostAudioPhonk" src="OST/Phonk.mp3" preload="auto"></audio><audio id="ostAudio2" src="OST/ost2.mp3" preload="auto"></audio><audio id="ostAudio3" src="OST/ost3.mp3" preload="auto"></audio><audio id="ostAudioPhonkCalm" src="OST/Phonkcalm.mp3" preload="auto"></audio><audio id="ostAudioLounge" src="OST/Lounge.mp3" preload="auto"></audio>
+<audio id="ostAudio" src="OST/ost.mp3" preload="auto"></audio><audio id="ostAudioPhonk" src="OST/Phonk.mp3" preload="auto"></audio><audio id="ostAudio2" src="OST/ost2.mp3" preload="auto"></audio><audio id="ostAudio3" src="OST/ost3.mp3" preload="auto"></audio><audio id="ostAudioPhonkCalm" src="OST/Phonkcalm.mp3" preload="auto"></audio><audio id="ostAudioLounge" src="OST/Lounge.mp3" preload="auto"></audio><audio id="ostAudioTG1" src="OST/TG1.mp3" preload="auto"></audio><audio id="ostAudioTG2" src="OST/TG2.mp3" preload="auto"></audio><audio id="ostAudioTG3" src="OST/TG3.mp3" preload="auto"></audio>
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
 <button type="button" class="masterpiece-cycle-btn" id="cycleMasterpiecePortraitBtn">🖼 Porträt wechseln ↻</button>
@@ -4500,6 +4653,19 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
        <ellipse cx="99.8" cy="66.8" rx="0.8" ry="1.3" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
 
+      <!-- Ghoul-Augen Overlay (#767 Urblitz-Avatar) -->
+      <g class="ghoul-eye-group" transform="rotate(-4 60.5 77.2)">
+       <ellipse cx="60.5" cy="77.2" rx="6.6" ry="3.5" fill="#090205" stroke="#ff1e42" stroke-width="0.6"/>
+       <circle cx="60.5" cy="77.1" r="2.3" fill="#dc2626"/>
+       <circle cx="60.5" cy="77.1" r="1.0" fill="#ff8fa3"/>
+       <path d="M55 77.2 L57.5 76.6 M66 77.0 L63.5 77.8" stroke="#ff1e42" stroke-width="0.45" opacity="0.85"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(-17 99.8 67.1)">
+       <ellipse cx="99.8" cy="67.1" rx="6.9" ry="3.7" fill="#090205" stroke="#ff1e42" stroke-width="0.6"/>
+       <circle cx="99.8" cy="67.0" r="2.4" fill="#dc2626"/>
+       <circle cx="99.8" cy="67.0" r="1.05" fill="#ff8fa3"/>
+       <path d="M94 67.1 L96.8 66.5 M105.5 67.0 L102.8 67.7" stroke="#ff1e42" stroke-width="0.45" opacity="0.85"/>
+      </g>
       <!-- 3. DIAGONALES SCHWERT LINKS UNTEN (verläuft exakt entlang der violetten Klingenkante von (7, 56) nach (67, 157)) -->
       <polygon points="5,55 15,59 73,157 59,157" fill="url(#vSwordBevelGlow)"/>
       <path d="M7.5 57.5 L24.5 88 L39.2 112 L54.2 136 L66.8 157" fill="none" stroke="url(#vSwordEdgeGrad)" stroke-width="4.2" stroke-linecap="round" opacity="0.62"/>
@@ -4519,6 +4685,14 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
        <ellipse cx="107.2" cy="60.8" rx="3.5" ry="1.85" fill="url(#vEyeGlowGrad)"/>
        <ellipse cx="107.2" cy="60.7" rx="1.55" ry="0.85" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="107.2" cy="60.7" rx="0.58" ry="1.1" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(9 69.8 57.3)">
+       <ellipse cx="69.8" cy="57.3" rx="4.2" ry="2.1" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="69.8" cy="57.2" r="1.5" fill="#dc2626"/><circle cx="69.8" cy="57.2" r="0.65" fill="#ff8fa3"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(-6 107.2 60.8)">
+       <ellipse cx="107.2" cy="60.8" rx="3.6" ry="1.9" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="107.2" cy="60.7" r="1.35" fill="#dc2626"/><circle cx="107.2" cy="60.7" r="0.6" fill="#ff8fa3"/>
       </g>
       <!-- Diagonales Schwert links (exakt entlang der Klinge von VaelithAlt4) -->
       <polygon points="0,20 14,0 24,0 66,160 42,160" fill="url(#vSwordBevelGlow)" opacity="0.85"/>
@@ -4541,6 +4715,14 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
        <ellipse cx="76.5" cy="50.9" rx="1.9" ry="1.15" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="76.5" cy="50.9" rx="0.68" ry="1.45" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
+      <g class="ghoul-eye-group" transform="rotate(6 31.8 64.5)">
+       <ellipse cx="31.8" cy="64.5" rx="3.9" ry="2.2" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="31.8" cy="64.4" r="1.5" fill="#dc2626"/><circle cx="31.8" cy="64.4" r="0.65" fill="#ff8fa3"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(-14 76.5 51.0)">
+       <ellipse cx="76.5" cy="51.0" rx="4.5" ry="2.6" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="76.5" cy="50.9" r="1.75" fill="#dc2626"/><circle cx="76.5" cy="50.9" r="0.75" fill="#ff8fa3"/>
+      </g>
       <!-- Diagonales Schwert von oben-rechts (146,0 .. 160,12) nach unten-links (31,148 .. 45,156) -->
       <polygon points="146,0 160,0 160,12 45,156 31,148" fill="url(#vSwordBevelGlowRight)" opacity="0.84"/>
       <path d="M156 2 L128 37 L98 74 L68 112 L42 146" fill="none" stroke="url(#vSwordEdgeGradRight)" stroke-width="4.4" stroke-linecap="round" opacity="0.72"/>
@@ -4561,6 +4743,14 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
        <ellipse cx="84.3" cy="63.5" rx="3.2" ry="2.2" fill="url(#vEyeGlowGrad)"/>
        <ellipse cx="84.3" cy="63.4" rx="1.45" ry="1.0" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="84.3" cy="63.4" rx="0.58" ry="1.25" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(4 47.2 72.3)">
+       <ellipse cx="47.2" cy="72.3" rx="4.0" ry="2.1" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="47.2" cy="72.2" r="1.5" fill="#dc2626"/><circle cx="47.2" cy="72.2" r="0.65" fill="#ff8fa3"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(-18 84.3 63.5)">
+       <ellipse cx="84.3" cy="63.5" rx="3.3" ry="2.2" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
+       <circle cx="84.3" cy="63.4" r="1.35" fill="#dc2626"/><circle cx="84.3" cy="63.4" r="0.6" fill="#ff8fa3"/>
       </g>
       <!-- Breites Runenschwert exakt innerhalb der beiden äußeren Klingenkanten: Oberkante (150,28)->(64,127), Unterkante (159,64)->(88,148) -->
       <polygon points="150,28 160,64 88,148 85,147 80,114 65,131 64,127" fill="url(#vSwordBevelGlowRight)" opacity="0.72"/>
@@ -4586,6 +4776,14 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
        <ellipse cx="102.5" cy="58.1" rx="3.3" ry="1.65" fill="url(#vEyeGlowGrad)"/>
        <ellipse cx="102.5" cy="58.0" rx="1.45" ry="0.78" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="102.5" cy="58.0" rx="0.54" ry="1.05" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(8 67.3 61.0)">
+       <ellipse cx="67.3" cy="61.0" rx="3.3" ry="1.6" fill="#090205" stroke="#ff1e42" stroke-width="0.45"/>
+       <circle cx="67.3" cy="60.9" r="1.2" fill="#dc2626"/><circle cx="67.3" cy="60.9" r="0.55" fill="#ff8fa3"/>
+      </g>
+      <g class="ghoul-eye-group" transform="rotate(-11 102.5 58.1)">
+       <ellipse cx="102.5" cy="58.1" rx="3.4" ry="1.7" fill="#090205" stroke="#ff1e42" stroke-width="0.45"/>
+       <circle cx="102.5" cy="58.0" r="1.25" fill="#dc2626"/><circle cx="102.5" cy="58.0" r="0.55" fill="#ff8fa3"/>
       </g>
       <!-- Diagonales Schwert rechts unten von (160,54 .. 160,104) zum Heft bei (102,120 .. 120,144) -->
       <polygon points="160,54 160,104 120,144 102,120" fill="url(#vSwordBevelGlowRight)" opacity="0.85"/>
@@ -4747,6 +4945,10 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
     </button>
     <div class="black-focus-hint" id="blackFocusHint" title="Halte den Balken oder das Blitz-Symbol gedrückt, um schwarze Blitze zu bündeln und deine Göttliche Entladung 3,5x schneller aufzuladen!">⚡ Gedrückthalten: Schwarzer Fokus (Schnell-Aufladung) · Antippen bei ⚡: Entladen</div>
    </div>
+   <div class="urblitz-avatar-bar" id="urblitzAvatarBar">
+    <div><strong style="color:#ff708d">👁 Urblitz-Avatar (Ghoul-Erwachen)</strong><div class="small" id="urblitzAvatarDesc">15s Göttergestalt (+85 % Schaden &amp; rote Augen)</div></div>
+    <button type="button" class="urblitz-avatar-btn" id="activateUrblitzAvatarBtn">👁 Entfesseln</button>
+   </div>
    </div>
   </div>
  </div>
@@ -4835,6 +5037,7 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
    <div class="ap-status-bar" id="loungeApBar"></div>
    <div style="display:flex;justify-content:center;margin-bottom:8px"><span class="harmony-pill" id="loungeHarmonyPill">⚖ Innere Harmonie: Inaktiv</span></div>
    <div class="lounge-activity-grid" id="loungeActivityGrid"></div>
+   <div class="lounge-visitor-card" id="loungeAudienceBox"></div>
    <div class="lounge-visitor-card" id="loungeVisitorBox"></div>
    <div class="lounge-visitor-card" id="loungeCompanionGamesBox" style="border-color:color-mix(in srgb, var(--gold) 45%, var(--line))"></div>
    <div class="card dev-only" style="margin-top:10px;padding:10px 12px">
@@ -5120,6 +5323,7 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
    <div class="settings-acc-body open" id="accHallOfFame">
     <p class="setting-note" style="margin-top:0">Deine dauerhafte Kampfbilanz über alle Zyklen, aktive Meilenstein-Boni und letzte Offline-Sessions.</p>
     <div class="hall-of-fame-grid" id="hallOfFameGrid"></div>
+    <div class="stats-chart-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:11px;color:var(--cyan)">📈 Macht- &amp; Stufen-Verlauf (Chronik-Graph)</strong><span class="small" id="statsChartLabel">Live-Aufzeichnung</span></div><canvas class="stats-chart-canvas" id="statsHistoryCanvas" width="440" height="128"></canvas></div>
     <details style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
      <summary style="font-size:11px;color:var(--cyan);font-weight:700;cursor:pointer">⚡ Dauerhafte Meilenstein-Boni anzeigen ▾</summary>
      <div id="milestoneList" style="margin-top:6px"></div>
@@ -5236,16 +5440,49 @@ body.masterpiece-hud-hidden .masterpiece-cycle-btn{
     </div>
     <button class="secondary" id="toggleOstMusicBtn" type="button" style="margin-bottom:8px">🎵 Musik: An</button>
     <div class="settings-field" style="margin:6px 0 9px">
-     <label for="ostModeSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">Soundtrack-Wiedergabe</label>
+     <label for="ostModeSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">Globaler Soundtrack-Modus (über alle Tabs)</label>
      <select id="ostModeSelect" aria-label="Soundtrack-Wiedergabemodus auswählen">
-      <option value="dynamic">Dynamisch nach Tab</option>
+      <option value="dynamic">Dynamisch / Pro Tab (Standard)</option>
       <option value="ost1">Kampf dauerhaft abspielen</option>
       <option value="phonk">Phonk dauerhaft abspielen</option>
       <option value="ost2">Ambiente dauerhaft abspielen</option>
       <option value="ost3">Lofi dauerhaft abspielen</option>
       <option value="lounge">Lounge dauerhaft abspielen</option>
       <option value="phonkcalm">Phonk Calm dauerhaft abspielen</option>
+      <option value="tg1">TG1 dauerhaft abspielen</option>
+      <option value="tg2">TG2 dauerhaft abspielen</option>
+      <option value="tg3">TG3 dauerhaft abspielen</option>
      </select>
+    </div>
+    <div class="settings-field" style="margin:8px 0 9px;padding-top:8px;border-top:1px dashed var(--line)">
+     <label style="font-size:11px;color:var(--pink);margin-bottom:4px">🎛 Eigener OST pro Tab (wenn Global auf „Dynamisch / Pro Tab“ steht)</label>
+     <div class="tab-ost-grid" id="tabOstOverridesGrid">
+      ${[
+       ['battle','⚡ Kampf-Tab'],
+       ['relics','◇ Relikte-Tab'],
+       ['lounge','🛋 Lounge / Gemach'],
+       ['business','💼 Business-Tab'],
+       ['prestige','✧ Prestige-Tab'],
+       ['lore','☽ Chroniken-Tab'],
+       ['settings','⚙ Einstellungen']
+      ].map(([tabKey,tabLabel])=>`
+       <div class="tab-ost-item">
+        <label for="tabOstSel_${tabKey}">${tabLabel}</label>
+        <select data-tab-ost="${tabKey}" id="tabOstSel_${tabKey}">
+         <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+        </select>
+       </div>
+      `).join('')}
+     </div>
     </div>
     <div class="settings-actions">
      <button class="secondary" id="uploadCustomMp3Btn" type="button">↑ Eigene Musik wählen</button>
@@ -5406,7 +5643,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -6821,6 +7058,16 @@ const seasonalEventsData=[
   buffs:['+40 % Gesamtschaden','+10 % höhere Kritische Trefferchance','Doppelte Chance (2 %) auf „Aureons Rache“-Invasionen'],
   visualChange:'Flammende goldene Sonneneklipse mit Lichtschächten über der Kampfbühne & glühende Sonnenfunken bei jedem Treffer.',
   dmgMult:1.4,goldMult:1,essMult:1,ocMult:1,critDmgBonus:0,critChanceBonus:0.10,speedMult:1,bonusEcho:0,sigilBreakMult:1,invasionChance:0.02
+ },
+ {
+  id:'astral_ascension',
+  name:'🌌 Spezial-Event · Sternen-Ascension: Astrale Schatten-Welten',
+  shortName:'🌌 Sternen-Ascension',
+  kwLabel:'Spezial-Event (Jederzeit aktivierbar)',
+  weeks:[],
+  buffs:['+55 % Gesamtschaden (Astrale Schatten-Resonanz)','+40 % Blitzessenz & +25 % Gold-Tribut','+20 % schnellere Göttliche Entladung & doppelte Invasions-Chance'],
+  visualChange:'Hüllt die Welt in die kosmische Astral-Schatten-Dimension mit violetten Sternen-Rissen und verstärktem Götterdruck.',
+  dmgMult:1.55,goldMult:1.25,essMult:1.40,ocMult:1.20,critDmgBonus:0.25,critChanceBonus:0.05,speedMult:1,bonusEcho:1,sigilBreakMult:1.2,invasionChance:0.02
  }
 ];
 
@@ -7012,6 +7259,28 @@ function getSkillBulkInfo(s){
 }
 
 function costUpgrade(u){return Math.floor(u.base*Math.pow(u.growth,state.upgrades[u.id]))}
+
+function isUrblitzAvatarActive(){
+ return Date.now()<(Number(state.urblitzAvatarUntil)||0);
+}
+function activateUrblitzAvatar(){
+ const now=Date.now();
+ if(isUrblitzAvatarActive())return;
+ if(now<(Number(state.urblitzAvatarCooldownUntil)||0)){
+  const rem=Math.ceil(((state.urblitzAvatarCooldownUntil)-now)/1000);
+  toast(`⏳ Urblitz-Avatar lädt noch (${rem}s)`);
+  return;
+ }
+ state.urblitzAvatarUntil=now+15000;
+ state.urblitzAvatarCooldownUntil=now+180000;
+ document.body.classList.add('urblitz-avatar-active');
+ playSound('boss');
+ say('👁 URBLITZ-AVATAR ENTFESSELT! Vaeliths Augen färben sich tiefrot – +85 % Gesamtschaden & +25 % Krit-Chance für 15 Sek.!');
+ toast('👁 Urblitz-Avatar aktiv! (15s Göttergestalt)');
+ render();
+ save();
+}
+
 function isOvercharged(){return Date.now()<(state.overchargeActiveUntil||0)}
 function isSpaehrenReady(){
  return !isOvercharged()&&(state.overchargeStacks||0)>=5;
@@ -8085,11 +8354,18 @@ function damageMult(){
   if(vBuff&&vBuff.dmgMult)m*=vBuff.dmgMult;
  }
  if(isInnerHarmonyActive())m*=1.20;
+ if(isUrblitzAvatarActive())m*=1.85;
  m*=getVaelithTrustInfo().mult;
  m*=(getActiveArenaWeather().dmgMult||1)*(getDistrictMultipliers().dmg||1);
  return m;
 }
-function critChance(){const seas=getActiveSeasonalEvent();const nb=getActiveNsfwBuff();return Math.min(1.0,.05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0))}
+function getRawCritChance(){
+ const seas=getActiveSeasonalEvent();
+ const nb=getActiveNsfwBuff();
+ const avBonus=isUrblitzAvatarActive()?0.25:0;
+ return .05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0)+avBonus;
+}
+function critChance(){return Math.min(1.0,getRawCritChance());}
 function getRegionNameForStage(st){
  return st<10?'Der Grabgletscher':st<20?'Die Stadt ohne Namen':st<30?'Die Kathedrale der Lüge':st<40?'Der Thron jenseits der Zeit':st<50?'Das Sternengrab von Nharak':st<60?'Der Ewige Zeitriss':st<75?'Die Zitadelle des falschen Lichts':'Aureons Allerheiligstes';
 }
@@ -8231,8 +8507,21 @@ function buyTalent(id){let t=talentData.find(x=>x.id===id);if(!t)return;const l=
 function attackTick(allowAnim=true){
  let damage=state.attack*damageMult()*(1+state.upgrades.power*.14*getUpgradeRefinementMult('power'));
  const seasCrit=getActiveSeasonalEvent();const lBuffCrit=getActiveLoungeBuff();const critMult=2.5+(state.upgrades.penetration||0)*.25*getUpgradeRefinementMult('penetration')+(state.talents.cataclysm||0)*.3+((seasCrit&&!state.invasionActive)?seasCrit.critDmgBonus||0:0)+(lBuffCrit?lBuffCrit.critDmgBonus||0:0)+((getActiveNsfwBuff()?.critDmgBonus)||0)+(isNsfwEnabled()&&(Number(state.nsfw&&state.nsfw.tension)||0)>=75?0.25:0);
- const isCrit=Math.random()<critChance();
- if(isCrit)damage*=critMult;
+ const rawCrit=getRawCritChance();
+ const isCrit=Math.random()<Math.min(1.0,rawCrit);
+ let critTier=0;
+ if(isCrit){
+  critTier=1;
+  damage*=critMult;
+  if(rawCrit>1.0 && Math.random()<Math.min(1.0,rawCrit-1.0)){
+   critTier=2;
+   damage*=2.2;
+   if(rawCrit>2.0 && Math.random()<Math.min(1.0,rawCrit-2.0)){
+    critTier=3;
+    damage*=3.0;
+   }
+  }
+ }
  const isWrath=state.skills.wrath>0&&Math.random()<.025;
  if(isWrath)damage*=8*(1+state.skills.wrath*.5);
  if(state.skills.storm>0)damage*=1+.08*state.skills.storm;
@@ -8256,7 +8545,7 @@ function attackTick(allowAnim=true){
  if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};
  const totalStrike=damage+(isLyseraCombo?lyseraDmg:0);
  if(totalStrike>(state.stats.maxHit||0))state.stats.maxHit=totalStrike;
- if(allowAnim&&typeof triggerArenaAttackAnim==='function')triggerArenaAttackAnim(damage,isCrit,isWrath,isChain,isLyseraCombo,lyseraDmg);
+ if(allowAnim&&typeof triggerArenaAttackAnim==='function')triggerArenaAttackAnim(damage,isCrit,isWrath,isChain,isLyseraCombo,lyseraDmg,critTier);
  if(state.reiatsuSuppressed&&!isReiatsuUnleashed()){
   const lbComp=(getActiveLoungeBuff()?.compMult)||1;
   state.reiatsuCompression=Math.min(100,(state.reiatsuCompression||0)+0.35*lbComp);
@@ -9268,14 +9557,61 @@ function renderGodTournamentCard(){
 }
 
 
+
+function recordStatsSnapshot(){
+ if(!Array.isArray(state.statsHistory))state.statsHistory=[];
+ const now=Date.now();
+ const last=state.statsHistory[state.statsHistory.length-1];
+ if(last && (now-last.t)<30000)return;
+ state.statsHistory.push({t:now,stage:getHighestStage(),fear:calcFearValue(),gold:state.gold||0});
+ if(state.statsHistory.length>24)state.statsHistory.shift();
+}
+function renderStatsHistoryChart(){
+ recordStatsSnapshot();
+ const cv=$('statsHistoryCanvas');
+ if(!cv)return;
+ const ctx=cv.getContext('2d');
+ const w=cv.width,h=cv.height;
+ ctx.clearRect(0,0,w,h);
+ const pts=Array.isArray(state.statsHistory)&&state.statsHistory.length>1?state.statsHistory:[{stage:1,fear:10},{stage:getHighestStage(),fear:calcFearValue()}];
+ const maxSt=Math.max(2,...pts.map(p=>p.stage||1));
+ ctx.strokeStyle='rgba(255,255,255,0.08)';
+ ctx.lineWidth=1;
+ for(let g=1;g<=3;g++){
+  const gy=(h/4)*g;
+  ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(w,gy);ctx.stroke();
+ }
+ ctx.strokeStyle='#c28aff';
+ ctx.lineWidth=2.5;
+ ctx.beginPath();
+ pts.forEach((p,idx)=>{
+  const x=(idx/(pts.length-1))*(w-24)+12;
+  const y=h-14-((p.stage||1)/maxSt)*(h-28);
+  if(idx===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ });
+ ctx.stroke();
+ pts.forEach((p,idx)=>{
+  const x=(idx/(pts.length-1))*(w-24)+12;
+  const y=h-14-((p.stage||1)/maxSt)*(h-28);
+  ctx.fillStyle='#ffd166';
+  ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
+ });
+ setText('statsChartLabel',`Max St. ${maxSt} · ${pts.length} Messpunkte`);
+}
+
 function getVaelithMoodQuote(){
  const h=Number(state.lounge&&state.lounge.hygiene)||50;
  const t=Number(state.nsfw&&state.nsfw.tension)||50;
  const fear=calcFearValue();
+ const moral=getMoralityAlignment();
+ if(isUrblitzAvatarActive())return '👁 „Meine Augen sehen jeden Riss in ihrer Existenz … niemand entkommt diesem Urblitz!“';
  if(isInnerHarmonyActive())return '💭 „Körper und Geist im Einklang … niemand kann meinen Sturm jetzt aufhalten.“';
  if(isOvercharged())return '⚡ „Alles um mich herum zerfällt zu purem Urblitz!“';
  if(h<30)return '💭 „Kampfstaub und Ruß kleben auf meiner Haut … eine Äther-Dusche in der Zuflucht wäre jetzt genau richtig.“';
  if(t>=80)return '💭 „Diese unruhige Hitze unter meiner Haut lässt mir kaum noch Ruhe …“';
+ if(moral.mode==='wrath')return '🩸 „Mein Donner kennt heute keine Gnade – jeder falsche Tempel wird fallen.“';
+ if(moral.mode==='mercy')return '✧ „Die Sterblichen erinnern sich wieder an meinen Schutz. Ihr Vertrauen stärkt meinen Sturm.“';
+ if((state.conqueredDistricts||[]).length>=4)return '👑 „Vom Himmel bis in die Unterstadt gehorcht jedes Viertel meinem Wort.“';
  if(state.activeCompanion==='lysera')return '💭 „Solange Lysera an meiner Seite kämpft, fühlt sich selbst dieser Himmel wie die Erste Ära an.“';
  if(state.activeCompanion==='seraphina')return '💭 „Seraphinas Sternenfäden leiten meinen Blick direkt zu den verborgenen Äther-Adern.“';
  if(fear>=10000000)return '💭 „Selbst Aureons goldene Mauern zittern jetzt bei jedem meiner Schritte.“';
@@ -9927,6 +10263,7 @@ function render(){
     <div class="hof-stat-box"><div class="hof-stat-label">🏔 Höchste Stufe</div><div class="hof-stat-val">Stufe ${getHighestStage()}</div></div>
     <div class="hof-stat-box"><div class="hof-stat-label">🔄 Reinkarnationen</div><div class="hof-stat-val">${state.reincarnations||0}</div></div>
    `;
+   renderStatsHistoryChart();
   }
  }
 
@@ -10789,7 +11126,7 @@ function refreshCachedThemeColors(){
 }
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
 function save(){try{state.lastTime=Date.now();localStorage.setItem('thunderborn-save-v1',JSON.stringify(state))}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
-function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','phonkcalm'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000);if(rawElapsed>=5){enableAutoSmartFarmForOffline();}
+function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000);if(rawElapsed>=5){enableAutoSmartFarmForOffline();}
  if(rawElapsed>=18000&&isLoungeEnabled()){
   ensureLoungeState();
   ensureNsfwState();
@@ -11144,6 +11481,52 @@ ${d.bonusText}`);
  render();
  save();
 }
+
+const bizTradeRoutesData=[
+ {id:'route_harbor_cath',from:'Hafenviertel',to:'Kathedralen-Ring',req:['harbor','cathedral'],cost:25000,bonusText:'+30 % Passives Gold & Essenz',goldMult:1.30,essMult:1.30},
+ {id:'route_cath_under',from:'Kathedralen-Ring',to:'Unterstadt-Katakomben',req:['cathedral','underworld'],cost:90000,bonusText:'+35 % Gold & +15 % Schaden',goldMult:1.35,essMult:1.15},
+ {id:'route_under_glacier',from:'Unterstadt-Katakomben',to:'Gletscher-Tor',req:['underworld','glaciergate'],cost:320000,bonusText:'+50 % Imperiums-Gesamtertrag',goldMult:1.50,essMult:1.50}
+];
+function getTradeRouteMultipliers(){
+ if(!isBusinessEnabled())return {gold:1,ess:1};
+ const active=Array.isArray(state.tradeRoutes)?state.tradeRoutes:[];
+ let gold=1,ess=1;
+ bizTradeRoutesData.forEach(r=>{
+  if(active.includes(r.id)){gold*=r.goldMult;ess*=r.essMult;}
+ });
+ if(state.routeRaidAlert)gold*=0.85;
+ return {gold,ess};
+}
+function buildBizTradeRoute(routeId){
+ const r=bizTradeRoutesData.find(x=>x.id===routeId);
+ if(!r)return;
+ const owned=Array.isArray(state.conqueredDistricts)?state.conqueredDistricts:[];
+ if(!r.req.every(d=>owned.includes(d))){toast('🔒 Erobere zuerst beide verbundenen Stadtbezirke!');return;}
+ if(!Array.isArray(state.tradeRoutes))state.tradeRoutes=[];
+ if(state.tradeRoutes.includes(routeId))return;
+ if(state.gold<r.cost){toast(`Noch nicht genug Gold (${fmt(r.cost)} benötigt)`);return;}
+ state.gold-=r.cost;
+ state.tradeRoutes.push(routeId);
+ playSound('upgrade');
+ toast(`🛤 Handelsroute errichtet: ${r.from} ↔ ${r.to}!`);
+ say(`🛤 HANDELSROUTE AKTIV: ${r.from} ↔ ${r.to} (${r.bonusText})`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+function defendBizTradeRoutes(){
+ if(!state.routeRaidAlert)return;
+ if(!spendActionPoint()){toast('⏳ 1 Aktionspunkt benötigt, um den Überfall abzuwehren!');return;}
+ state.routeRaidAlert=false;
+ const reward=Math.max(1500,Math.floor(state.gold*0.08));
+ state.gold+=reward;
+ playSound('boss');
+ toast(`🛡 Überfall zerschlagen! +${fmt(reward)} Gold Beute gesichert!`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+
 function renderBizDistrictsCard(){
  const card=$('bizDistrictsCard');
  if(!card)return;
@@ -11169,9 +11552,29 @@ function renderBizDistrictsCard(){
    }).join('')}
   </div>
  `;
+ <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">
+   <div style="display:flex;justify-content:space-between;align-items:center">
+    <strong style="font-size:11.5px;color:var(--cyan)">🛤 Imperiale Handelsrouten (${(state.tradeRoutes||[]).length}/3)</strong>
+    ${state.routeRaidAlert?`<button type="button" class="biz-visit-btn" id="defendRoutesBtn" style="width:auto;padding:4px 8px;font-size:9.5px">🚨 Überfall abwehren (1 AP)</button>`:'<span class="small" style="color:#9ff0c2">✓ Routen gesichert</span>'}
+   </div>
+   ${bizTradeRoutesData.map(r=>{
+    const isBuilt=(state.tradeRoutes||[]).includes(r.id);
+    const reqMet=r.req.every(d=>owned.includes(d));
+    const can=reqMet&&state.gold>=r.cost;
+    return `<div class="trade-route-row ${isBuilt?'active-route':''}">
+     <div><strong style="font-size:10.5px">${r.from} ↔ ${r.to}</strong><div class="small">${r.bonusText}</div></div>
+     <button type="button" class="buy ${isBuilt?'':(can?'':'locked')}" data-build-route="${r.id}" style="width:auto;margin:0;padding:5px 8px;font-size:9.5px" ${isBuilt||!reqMet?'disabled':''}>${isBuilt?'✓ Aktiv':(!reqMet?'🔒 Bezirke fehlen':`◈ ${fmt(r.cost)}`)}</button>
+    </div>`;
+   }).join('')}
+  </div>
+ `;
  card.querySelectorAll('[data-conquer-dist]').forEach(btn=>{
   btn.onclick=()=>conquerBizDistrict(btn.dataset.conquerDist);
  });
+ card.querySelectorAll('[data-build-route]').forEach(btn=>{
+  btn.onclick=()=>buildBizTradeRoute(btn.dataset.buildRoute);
+ });
+ if($('defendRoutesBtn'))$('defendRoutesBtn').onclick=defendBizTradeRoutes;
 }
 
 
@@ -11731,6 +12134,46 @@ function syncMinimalCombatlogUI(){
 if($('toggleMinimalCombatlogBtn'))$('toggleMinimalCombatlogBtn').onclick=()=>{
  state.minimalCombatLog=!state.minimalCombatLog;
  syncMinimalCombatlogUI();
+
+if($('activateUrblitzAvatarBtn'))$('activateUrblitzAvatarBtn').onclick=activateUrblitzAvatar;
+document.querySelectorAll('[data-tab-ost]').forEach(sel=>{
+ sel.addEventListener('change',()=>{
+  if(!state.tabOstOverrides||typeof state.tabOstOverrides!=='object')state.tabOstOverrides={};
+  state.tabOstOverrides[sel.dataset.tabOst]=sel.value||'auto';
+  syncOstUI();
+  save();
+  toast('🎵 Tab-OST aktualisiert');
+ });
+});
+setInterval(()=>{
+ const avOn=isUrblitzAvatarActive();
+ document.body.classList.toggle('urblitz-avatar-active',avOn);
+ const btn=$('activateUrblitzAvatarBtn'),desc=$('urblitzAvatarDesc');
+ if(btn&&desc){
+  const now=Date.now();
+  if(avOn){
+   const rem=Math.max(1,Math.ceil((state.urblitzAvatarUntil-now)/1000));
+   btn.textContent=`👁 Aktiv (${rem}s)`;
+   btn.classList.add('active');
+   btn.disabled=false;
+   desc.textContent='Ghoul-Augen aktiv: +85 % Schaden & +25 % Krit-Chance!';
+  }else if(now<(Number(state.urblitzAvatarCooldownUntil)||0)){
+   const rem=Math.max(1,Math.ceil((state.urblitzAvatarCooldownUntil-now)/1000));
+   btn.textContent=`⏳ ${rem}s`;
+   btn.classList.remove('active');
+   btn.disabled=true;
+   desc.textContent='Urblitz-Avatar regeneriert …';
+  }else{
+   btn.textContent='👁 Entfesseln';
+   btn.classList.remove('active');
+   btn.disabled=false;
+   desc.textContent='15s Göttergestalt (+85 % Schaden & rote Augen)';
+  }
+ }
+ const curSeas=getActiveSeasonalEvent();
+ document.body.classList.toggle('astral-shadow-event',Boolean(curSeas&&curSeas.id==='astral_ascension'));
+},500);
+
 
 // #689: Einstellungs-Suchfilter Schnell-Löschen (✕)
 if($('settingsSearchInput')&&$('clearSettingsSearchBtn')){
@@ -12524,7 +12967,7 @@ function getActiveArenaEnemyInfo(){
  return {isBoss:false,regSkin:mobVariant,regIdx:curRegIdx,name:`${mobVariant.name} · St. ${state.stage}`,sub:mobVariant.sub};
 }
 
-function triggerArenaAttackAnim(dmg,isCrit,isWrath,isChain,isLyseraCombo=false,lyseraDmg=0){
+function triggerArenaAttackAnim(dmg,isCrit,isWrath,isChain,isLyseraCombo=false,lyseraDmg=0,critTier=0){
  // Keine Animationen aufstauen, wenn der Browser-Tab im Hintergrund ist oder ein anderer In-Game-Tab offen ist!
  if(!isArenaVisible())return;
  if(state.lowPowerMode){
@@ -12631,11 +13074,13 @@ function triggerArenaAttackAnim(dmg,isCrit,isWrath,isChain,isLyseraCombo=false,l
 
  // Schadenszahlen
  const dispDmg=(typeof isFlashbackActive==='function'&&isFlashbackActive())?(dmg*1e9*(1.2+Math.random()*2.5)):dmg;
+ const critPrefix=critTier>=3?'🌌 GÖTTER-KRIT! ':critTier===2?'🔥 SUPER-KRIT! ':(spaehrenActive?'⚡⚡ ':(isCrit?'⚡ ':'-'));
  arenaState.dmgTexts.push({
   x:tx+(Math.random()-.5)*34,
   y:ty-16,
-  text:(spaehrenActive?'⚡⚡ ':(isCrit?'⚡ ':'-'))+fmt(dispDmg),
+  text:critPrefix+fmt(dispDmg),
   crit:isCrit||isWrath||spaehrenActive,
+  critTier:critTier,
   alpha:1.0
  });
  if(arenaState.dmgTexts.length>5)arenaState.dmgTexts.shift();
@@ -13353,15 +13798,25 @@ function drawAnimatedVaelithFighter(ctx,time,accent,coreCol,over){
  ctx.moveTo(4,-97+breath);
  ctx.quadraticCurveTo(11,-89+breath, 7,-80+breath);
  ctx.stroke();
- ctx.fillStyle='#ffffff';
- ctx.shadowColor=accent;
- ctx.shadowBlur=0;
- ctx.beginPath();
- ctx.moveTo(2,-91+breath);
- ctx.lineTo(8,-90+breath);
- ctx.lineTo(4,-88.5+breath);
- ctx.closePath();
- ctx.fill();
+ const isGhoulAvatar=isUrblitzAvatarActive();
+ if(isGhoulAvatar){
+  ctx.fillStyle='#090205';
+  ctx.beginPath();ctx.ellipse(5,-89.8+breath,4.2,2.4,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ff1e42';
+  ctx.beginPath();ctx.arc(5.3,-89.8+breath,1.7,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffd1dc';
+  ctx.beginPath();ctx.arc(5.5,-89.9+breath,0.7,0,Math.PI*2);ctx.fill();
+ }else{
+  ctx.fillStyle='#ffffff';
+  ctx.shadowColor=accent;
+  ctx.shadowBlur=0;
+  ctx.beginPath();
+  ctx.moveTo(2,-91+breath);
+  ctx.lineTo(8,-90+breath);
+  ctx.lineTo(4,-88.5+breath);
+  ctx.closePath();
+  ctx.fill();
+ }
  ctx.shadowBlur=0;
 
  // 8. Waffe vs. Waffenlose Göttliche Spährenentfaltung:
@@ -14451,7 +14906,7 @@ function initCombatArenaLoop(){
     if(d.alpha<=0){arenaState.dmgTexts.splice(i,1);continue;}
     ctx.save();
     ctx.globalAlpha=d.alpha;
-    ctx.fillStyle=d.crit?'#ffd166':'#ffffff';
+    ctx.fillStyle=(d.critTier>=3)?'#e879f9':((d.critTier===2)?'#fb923c':(d.crit?'#ffd166':'#ffffff'));
     ctx.shadowColor='#000000';
     ctx.shadowBlur=0;
     ctx.fillText(d.text,d.x,d.y);
@@ -14502,7 +14957,8 @@ const changelogHistoryData=[
    'Souveränitäts-Schwur (#388), Sanfter Herzschlag im Gemach (#387), Kompakte Business/Lounge-Ansicht (#397) & Meisterwerk-Modus (#400): Neuer Endgame-Titel „Urgöttin von Himmel & Unterwelt“, sanfter Puls-Effekt unter 20 % Spannung, kompakte Darstellung sowie ein Augen-Button zum Ausblenden des HUDs.',
    'Upgrade-Meilenstein-Glanz ab Rang 100 (#427), Nharak Waffen-Aura-Farbwahl (#430), Himmels-Belagerungs-Truhen ab Stufe 100–200 (#455), Gemach-Kamin-Knistern (#472) & täglicher AP-Notfall-Trank im Business (#486).',
    'Offline-Echo-Sammler ab NG+ #1 (#540), AP-Notfall-Trank-Vorrat 2x täglich bei Penthouse-Besitz (#576), Einstellungs-Suchfilter (#595) & Kampflog-Stil „Minimal“ (#598).',
-   'Urgöttin-Upgrade-Rahmen ab Rang 500 (#626), Tempo-Aura >10 AS (#608), Transzendenter Sternen-Hieb NG+ #4+ (#625), 15/15 Sternbild-Gold-Resonanz (#634), Ewige AP im NG+ Shop (#638), 24h Offline-Spiegelscherbe (#640), Nharak Leeren-Schatten-Aura (#643), Sternennacht-Laternen & Samt-Vorhang (#667/#668), Kirschblüten-Licht (#669), Gold-Logo bei Souveränitäts-Schwur (#686) sowie Such-Löschen, Drop-Filter, Auto-Kompakt, Meisterwerk-Porträtwechsel & Kampflog-Farbakzente (#689–#698).'
+   'Urgöttin-Upgrade-Rahmen ab Rang 500 (#626), Tempo-Aura >10 AS (#608), Transzendenter Sternen-Hieb NG+ #4+ (#625), 15/15 Sternbild-Gold-Resonanz (#634), Ewige AP im NG+ Shop (#638), 24h Offline-Spiegelscherbe (#640), Nharak Leeren-Schatten-Aura (#643), Sternennacht-Laternen & Samt-Vorhang (#667/#668), Kirschblüten-Licht (#669), Gold-Logo bei Souveränitäts-Schwur (#686) sowie Such-Löschen, Drop-Filter, Auto-Kompakt, Meisterwerk-Porträtwechsel & Kampflog-Farbakzente (#689–#698).',
+   '3 neue OSTs (TG1–3.mp3) + individuelle OST-Auswahl pro Tab, Urblitz-Avatar mit Tokyo-Ghoul-roten Augen (#767), Spezial-Event „Sternen-Ascension: Astrale Schatten-Welten“ (#795), Kritische Überladung mit Tier-2 & Tier-3 Krits (#779), Imperiale Handelsrouten (#745), Vaeliths Privat-Audienz (#787), erweitertes Stimmungssystem (#794) & Chronik-Graphen in der Ruhmeshalle (#758).'
   ]
  },
  {
@@ -15497,7 +15953,7 @@ let ostFadeRafId=null;
 let ostTrackPhonkFailed=false,ostTrack2Failed=false,ostTrack3Failed=false,ostTrackPhonkCalmFailed=false,ostTrackLoungeFailed=false;
 
 function getOstElements(){
- return [$('ostAudio'),$('ostAudioPhonk'),$('ostAudio2'),$('ostAudio3'),$('ostAudioPhonkCalm'),$('ostAudioLounge')].filter(Boolean);
+ return [$('ostAudio'),$('ostAudioPhonk'),$('ostAudio2'),$('ostAudio3'),$('ostAudioPhonkCalm'),$('ostAudioLounge'),$('ostAudioTG1'),$('ostAudioTG2'),$('ostAudioTG3')].filter(Boolean);
 }
 function getActivePageName(){
  const actBtn=document.querySelector('.tab.active');
@@ -15522,6 +15978,19 @@ function getAvailableLoungeTracks(){
  if($('ostAudio3')&&!ostTrack3Failed)list.push({idx:3,el:$('ostAudio3')});
  return list;
 }
+function resolveOstTrackByKey(key){
+ const a1=$('ostAudio'),aPhonk=$('ostAudioPhonk'),a2=$('ostAudio2'),a3=$('ostAudio3'),aPhonkCalm=$('ostAudioPhonkCalm'),aLounge=$('ostAudioLounge'),aTG1=$('ostAudioTG1'),aTG2=$('ostAudioTG2'),aTG3=$('ostAudioTG3');
+ if(key==='ost1')return a1;
+ if(key==='phonk')return (aPhonk&&!ostTrackPhonkFailed)?aPhonk:a1;
+ if(key==='ost2')return (a2&&!ostTrack2Failed)?a2:a1;
+ if(key==='ost3')return (a3&&!ostTrack3Failed)?a3:((a2&&!ostTrack2Failed)?a2:a1);
+ if(key==='lounge'||key==='loungebad')return (aLounge&&!ostTrackLoungeFailed)?aLounge:((a3&&!ostTrack3Failed)?a3:a1);
+ if(key==='phonkcalm')return (aPhonkCalm&&!ostTrackPhonkCalmFailed)?aPhonkCalm:((a2&&!ostTrack2Failed)?a2:a1);
+ if(key==='tg1')return aTG1||a1;
+ if(key==='tg2')return aTG2||a1;
+ if(key==='tg3')return aTG3||a1;
+ return null;
+}
 function getTargetOstAudioElement(){
  const a1=$('ostAudio'),aPhonk=$('ostAudioPhonk'),a2=$('ostAudio2'),a3=$('ostAudio3'),aPhonkCalm=$('ostAudioPhonkCalm'),aLounge=$('ostAudioLounge');
  if(!a1)return null;
@@ -15529,12 +15998,15 @@ function getTargetOstAudioElement(){
  if(state.customOstName)return a1;
  const mode=state.ostPlayMode||'dynamic';
  // Fester Einzel-OST-Modus (falls in den Einstellungen ausgewählt)
- if(mode==='ost1')return a1;
- if(mode==='phonk')return (aPhonk&&!ostTrackPhonkFailed)?aPhonk:a1;
- if(mode==='ost2')return (a2&&!ostTrack2Failed)?a2:a1;
- if(mode==='ost3')return (a3&&!ostTrack3Failed)?a3:((a2&&!ostTrack2Failed)?a2:a1);
- if(mode==='lounge'||mode==='loungebad')return (aLounge&&!ostTrackLoungeFailed)?aLounge:((a3&&!ostTrack3Failed)?a3:a1);
- if(mode==='phonkcalm')return (aPhonkCalm&&!ostTrackPhonkCalmFailed)?aPhonkCalm:((a2&&!ostTrack2Failed)?a2:a1);
+ const globalTrack=resolveOstTrackByKey(mode);
+ if(globalTrack)return globalTrack;
+ // Pro-Tab OST-Zuweisung (falls für den aktuellen Tab gesetzt)
+ const activeTab=getActivePageName();
+ const tabOverride=(state.tabOstOverrides&&state.tabOstOverrides[activeTab])||'auto';
+ if(tabOverride&&tabOverride!=='auto'){
+  const tabTrack=resolveOstTrackByKey(tabOverride);
+  if(tabTrack)return tabTrack;
+ }
  // Im NSFW / Gemach-Bereich läuft ausschließlich Lounge.mp3 im Loop
  if(currentOstZone==='nsfw'){
   if(aLounge&&!ostTrackLoungeFailed)return aLounge;
@@ -15858,11 +16330,19 @@ function syncOstUI(){
  const on=(state.musicEnabled!==false)&&!state.muted;
  const mode=state.ostPlayMode||'dynamic';
  const a1=$('ostAudio'),aPhonk=$('ostAudioPhonk'),a2=$('ostAudio2'),a3=$('ostAudio3'),aPhonkCalm=$('ostAudioPhonkCalm'),aLounge=$('ostAudioLounge');
- if(a1)a1.loop=Boolean(state.customOstName)||(mode==='ost1');
- if(aPhonk)aPhonk.loop=(mode==='phonk');
- if(a2)a2.loop=(mode==='ost2');
- if(a3)a3.loop=(mode==='ost3')||(currentOstZone==='lounge'&&getAvailableLoungeTracks().length<=1);
- if(aLounge)aLounge.loop=(mode==='lounge')||(currentOstZone==='lounge'&&getAvailableLoungeTracks().length<=1);
+ const activeTabNow=getActivePageName();
+ const activeTabOv=(state.tabOstOverrides&&state.tabOstOverrides[activeTabNow])||'auto';
+ if(a1)a1.loop=Boolean(state.customOstName)||(mode==='ost1')||(mode==='dynamic'&&activeTabOv==='ost1');
+ if(aPhonk)aPhonk.loop=(mode==='phonk')||(mode==='dynamic'&&activeTabOv==='phonk');
+ if(a2)a2.loop=(mode==='ost2')||(mode==='dynamic'&&activeTabOv==='ost2');
+ if(a3)a3.loop=(mode==='ost3')||(mode==='dynamic'&&activeTabOv==='ost3')||(currentOstZone==='lounge'&&getAvailableLoungeTracks().length<=1);
+ if(aLounge)aLounge.loop=(mode==='lounge')||(mode==='dynamic'&&activeTabOv==='lounge')||(currentOstZone==='lounge'&&getAvailableLoungeTracks().length<=1);
+ ['ostAudioTG1','ostAudioTG2','ostAudioTG3'].forEach(tid=>{if($(tid))$(tid).loop=true;});
+ document.querySelectorAll('[data-tab-ost]').forEach(sel=>{
+  const tk=sel.dataset.tabOst;
+  sel.value=(state.tabOstOverrides&&state.tabOstOverrides[tk])||'auto';
+  sel.disabled=Boolean(state.customOstName)||(mode!=='dynamic');
+ });
  if($('toggleOstMusicBtn')){
   $('toggleOstMusicBtn').textContent=(state.musicEnabled!==false)?'🎵 Musik: An':'🎵 Musik: Aus';
  }
@@ -15871,7 +16351,7 @@ function syncOstUI(){
   $('ostModeSelect').disabled=Boolean(state.customOstName);
  }
  if($('ostSourceStatusText')){
-  const modeLabels={dynamic:'Dynamisch nach Tab',ost1:'Kampf',phonk:'Phonk',ost2:'Ambiente',ost3:'Lofi',lounge:'Lounge',phonkcalm:'Phonk Calm'};
+  const modeLabels={dynamic:'Dynamisch / Pro Tab',ost1:'Kampf',phonk:'Phonk',ost2:'Ambiente',ost3:'Lofi',lounge:'Lounge',phonkcalm:'Phonk Calm',tg1:'TG1',tg2:'TG2',tg3:'TG3'};
   $('ostSourceStatusText').textContent=state.customOstName?('Quelle: '+state.customOstName):('Modus: '+(modeLabels[mode]||'Dynamisch'));
  }
  if($('removeCustomMp3Btn')){
@@ -15888,7 +16368,7 @@ if($('ostModeSelect'))$('ostModeSelect').addEventListener('change',()=>{
  state.ostPlayMode=$('ostModeSelect').value||'dynamic';
  syncOstUI();
  save();
- const modeNames={dynamic:'Dynamisch nach Tab aktiv',ost1:'Kampf-Musik aktiv',phonk:'Phonk aktiv',ost2:'Ambiente-Musik aktiv',ost3:'Lofi-Musik aktiv',lounge:'Lounge-Musik aktiv',phonkcalm:'Phonk Calm aktiv'};
+ const modeNames={dynamic:'Dynamisch / Pro Tab aktiv',ost1:'Kampf-Musik aktiv',phonk:'Phonk aktiv',ost2:'Ambiente-Musik aktiv',ost3:'Lofi-Musik aktiv',lounge:'Lounge-Musik aktiv',phonkcalm:'Phonk Calm aktiv',tg1:'TG1 aktiv',tg2:'TG2 aktiv',tg3:'TG3 aktiv'};
  toast(modeNames[state.ostPlayMode]||'Soundtrack-Modus geändert');
 });
 if($('toggleOstMusicBtn'))$('toggleOstMusicBtn').onclick=()=>{
@@ -16187,6 +16667,61 @@ function playSeraphinaStarReading(){
  render();
  save();
 }
+
+const vaelithAudienceTopics={
+ first_era:{
+  title:'⚡ Die Erste Ära',
+  vaelith:'„Damals vor tausend Jahren war der Himmel noch nicht in goldenes Schweigen gehüllt. Wenn wir über den Wolken trainierten, spürte jede Provinz das Knistern unseres Donners – frei und ungezähmt.“',
+  bonus:'Vertrauen & Klarheit (+10 % Entladungs-Tempo für 10 Min.)'
+ },
+ aureon_betrayal:{
+  title:'🗡 Aureons Verrat',
+  vaelith:'„Aureon fürchtete nicht meine Klinge – er fürchtete, dass die Menschen erkennen könnten, dass sein Licht nur geborgt ist. Dieses Siegel im Grabgletscher war sein Eingeständnis.“',
+  bonus:'Kampfeswille (+15 % Gesamtschaden für 10 Min.)'
+ },
+ future_world:{
+  title:'🌌 Zukunft der Welt',
+  vaelith:'„Wenn die letzten Säulen des Allerheiligsten fallen, wird es keinen falschen Thron mehr geben. Nur den Sturm, die Sterne – und dich an meiner Seite.“',
+  bonus:'Welten-Harmonie (+15 % Gold & Blitzessenz für 10 Min.)'
+ },
+ personal_wish:{
+  title:'💜 Persönliche Wünsche',
+  vaelith:'„Manchmal … wenn der Lärm der Schlachten verstummt, wünsche ich mir einfach nur genau solche ruhigen Abende hier in der Zuflucht, an denen ich keine Göttin sein muss.“',
+  bonus:'Seelen-Ruhe (+5 % Hygiene & +1 Vertrauen)'
+ }
+};
+function renderLoungeAudienceBox(){
+ const box=$('loungeAudienceBox');
+ if(!box)return;
+ const cur=state.activeAudienceTopic||'first_era';
+ const data=vaelithAudienceTopics[cur]||vaelithAudienceTopics.first_era;
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <strong style="font-size:12px;color:#ffd166">💬 Vaeliths Privat-Audienz</strong>
+   <span class="small" style="color:var(--cyan)">0 AP · Gesprächs-Pfade</span>
+  </div>
+  <div class="audience-topic-grid">
+   ${Object.entries(vaelithAudienceTopics).map(([k,v])=>`<button type="button" class="audience-topic-btn ${cur===k?'active':''}" data-aud-topic="${k}">${v.title}</button>`).join('')}
+  </div>
+  <div class="visitor-scene-box" style="margin-top:8px">
+   <div style="font-style:italic;color:var(--text)">${data.vaelith}</div>
+   <div style="margin-top:6px;font-size:9.5px;color:#9ff0c2;font-weight:750">✦ Resonanz: ${data.bonus}</div>
+  </div>
+ `;
+ box.querySelectorAll('[data-aud-topic]').forEach(b=>{
+  b.onclick=()=>{
+   const k=b.dataset.audTopic;
+   state.activeAudienceTopic=k;
+   if(k==='personal_wish'&&state.lounge){
+    state.lounge.hygiene=Math.min(100,(Number(state.lounge.hygiene)||50)+5);
+   }
+   playSound('tap');
+   renderLoungeAudienceBox();
+   save();
+  };
+ });
+}
+
 function renderLoungeCompanionGames(){
  const box=$('loungeCompanionGamesBox');
  if(!box)return;
@@ -16265,6 +16800,7 @@ function renderLoungePage(force=false){
   btn.onclick=()=>triggerLoungeActivity(btn.dataset.loungeAct);
  });
  renderLoungeCompanionGames();
+ renderLoungeAudienceBox();
  const lVisBox=$('loungeVisitorBox');
  if(lVisBox){
   lVisBox.innerHTML=renderVisitorSection('zuflucht');
