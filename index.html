@@ -5457,19 +5457,10 @@ body.astral-shadow-event .hero{
     <div class="settings-field" style="margin:8px 0 9px;padding-top:8px;border-top:1px dashed var(--line)">
      <label style="font-size:11px;color:var(--pink);margin-bottom:4px">🎛 Eigener OST pro Tab (wenn Global auf „Dynamisch / Pro Tab“ steht)</label>
      <div class="tab-ost-grid" id="tabOstOverridesGrid">
-      ${[
-       ['battle','⚡ Kampf-Tab'],
-       ['relics','◇ Relikte-Tab'],
-       ['lounge','🛋 Lounge / Gemach'],
-       ['business','💼 Business-Tab'],
-       ['prestige','✧ Prestige-Tab'],
-       ['lore','☽ Chroniken-Tab'],
-       ['settings','⚙ Einstellungen']
-      ].map(([tabKey,tabLabel])=>`
-       <div class="tab-ost-item">
-        <label for="tabOstSel_${tabKey}">${tabLabel}</label>
-        <select data-tab-ost="${tabKey}" id="tabOstSel_${tabKey}">
-         <option value="auto">Auto (Standard)</option>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_battle">⚡ Kampf-Tab</label>
+       <select data-tab-ost="battle" id="tabOstSel_battle">
+        <option value="auto">Auto (Standard)</option>
          <option value="ost1">Kampf (ost.mp3)</option>
          <option value="phonk">Phonk (Phonk.mp3)</option>
          <option value="ost2">Ambiente (ost2.mp3)</option>
@@ -5479,9 +5470,98 @@ body.astral-shadow-event .hero{
          <option value="tg1">TG1 (TG1.mp3)</option>
          <option value="tg2">TG2 (TG2.mp3)</option>
          <option value="tg3">TG3 (TG3.mp3)</option>
-        </select>
-       </div>
-      `).join('')}
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_relics">◇ Relikte-Tab</label>
+       <select data-tab-ost="relics" id="tabOstSel_relics">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_lounge">🛋 Lounge / Gemach</label>
+       <select data-tab-ost="lounge" id="tabOstSel_lounge">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_business">💼 Business-Tab</label>
+       <select data-tab-ost="business" id="tabOstSel_business">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_prestige">✧ Prestige-Tab</label>
+       <select data-tab-ost="prestige" id="tabOstSel_prestige">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_lore">☽ Chroniken-Tab</label>
+       <select data-tab-ost="lore" id="tabOstSel_lore">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
+      <div class="tab-ost-item">
+       <label for="tabOstSel_settings">⚙ Einstellungen</label>
+       <select data-tab-ost="settings" id="tabOstSel_settings">
+        <option value="auto">Auto (Standard)</option>
+         <option value="ost1">Kampf (ost.mp3)</option>
+         <option value="phonk">Phonk (Phonk.mp3)</option>
+         <option value="ost2">Ambiente (ost2.mp3)</option>
+         <option value="ost3">Lofi (ost3.mp3)</option>
+         <option value="lounge">Lounge (Lounge.mp3)</option>
+         <option value="phonkcalm">Phonk Calm</option>
+         <option value="tg1">TG1 (TG1.mp3)</option>
+         <option value="tg2">TG2 (TG2.mp3)</option>
+         <option value="tg3">TG3 (TG3.mp3)</option>
+       </select>
+      </div>
      </div>
     </div>
     <div class="settings-actions">
@@ -10337,7 +10417,7 @@ function render(){
    lineEl.classList.toggle('maxed',maxed);
   }
  });
- setText('constellationSummaryTag',totalConstStars>=15?'👑 15 / 15 · STERNBILD-RESONANZ':'`${totalConstStars} / 15 Sterne entzündet`'.replace(/`/g,''));
+ setText('constellationSummaryTag',totalConstStars>=15?'👑 15 / 15 · STERNBILD-RESONANZ':`${totalConstStars} / 15 Sterne entzündet`);
  const cMapWrap=document.querySelector('.constellation-map-wrap');
  if(cMapWrap)cMapWrap.classList.toggle('all-maxed-gold',totalConstStars>=15);
  renderGodTournamentCard();
@@ -11551,8 +11631,7 @@ function renderBizDistrictsCard(){
     `;
    }).join('')}
   </div>
- `;
- <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">
+  <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--line)">
    <div style="display:flex;justify-content:space-between;align-items:center">
     <strong style="font-size:11.5px;color:var(--cyan)">🛤 Imperiale Handelsrouten (${(state.tradeRoutes||[]).length}/3)</strong>
     ${state.routeRaidAlert?`<button type="button" class="biz-visit-btn" id="defendRoutesBtn" style="width:auto;padding:4px 8px;font-size:9.5px">🚨 Überfall abwehren (1 AP)</button>`:'<span class="small" style="color:#9ff0c2">✓ Routen gesichert</span>'}
@@ -12108,6 +12187,10 @@ if($('portraitPresetSelect'))$('portraitPresetSelect').addEventListener('change'
  state.portraitMode=val;
  refreshCharacterImage();
  syncFrameAndAtmosphereUI();
+ save();
+ const pObj=portraitPresetMap[val];
+ toast('Porträt gewechselt: '+(pObj?pObj.label:'Eigenes Bild'));
+});
 
 function syncCompactSocialAndMasterpiece(){
  const cs=Boolean(state.compactSocial);
@@ -12121,6 +12204,16 @@ function syncCompactSocialAndMasterpiece(){
 if($('toggleCompactSocialBtn'))$('toggleCompactSocialBtn').onclick=()=>{
  state.compactSocial=!state.compactSocial;
  syncCompactSocialAndMasterpiece();
+ save();
+ toast(state.compactSocial?'📐 Kompakte Ansicht für Business & Lounge aktiv':'📐 Standard-Ansicht aktiv');
+};
+if($('masterpieceModeBtn'))$('masterpieceModeBtn').onclick=()=>{
+ document.body.classList.add('masterpiece-hud-hidden');
+};
+if($('exitMasterpieceBtn'))$('exitMasterpieceBtn').onclick=()=>{
+ document.body.classList.remove('masterpiece-hud-hidden');
+};
+syncCompactSocialAndMasterpiece();
 
 function syncMinimalCombatlogUI(){
  const mc=Boolean(state.minimalCombatLog);
@@ -12134,6 +12227,10 @@ function syncMinimalCombatlogUI(){
 if($('toggleMinimalCombatlogBtn'))$('toggleMinimalCombatlogBtn').onclick=()=>{
  state.minimalCombatLog=!state.minimalCombatLog;
  syncMinimalCombatlogUI();
+ save();
+ toast(state.minimalCombatLog?'💬 Kampflog-Stil: Minimal aktiv':'💬 Kampflog-Stil: Standard aktiv');
+};
+syncMinimalCombatlogUI();
 
 if($('activateUrblitzAvatarBtn'))$('activateUrblitzAvatarBtn').onclick=activateUrblitzAvatar;
 document.querySelectorAll('[data-tab-ost]').forEach(sel=>{
@@ -12173,7 +12270,6 @@ setInterval(()=>{
  const curSeas=getActiveSeasonalEvent();
  document.body.classList.toggle('astral-shadow-event',Boolean(curSeas&&curSeas.id==='astral_ascension'));
 },500);
-
 
 // #689: Einstellungs-Suchfilter Schnell-Löschen (✕)
 if($('settingsSearchInput')&&$('clearSettingsSearchBtn')){
@@ -12247,29 +12343,6 @@ if($('toggleAutoCompactSocialBtn'))$('toggleAutoCompactSocialBtn').onclick=()=>{
 applyAutoCompactSocialIfNeeded();
 window.addEventListener('resize',applyAutoCompactSocialIfNeeded);
 
- save();
- toast(state.minimalCombatLog?'💬 Kampflog-Stil: Minimal aktiv':'💬 Kampflog-Stil: Standard aktiv');
-};
-syncMinimalCombatlogUI();
-
-if($('settingsSearchInput')){
- $('settingsSearchInput').addEventListener('input',()=>{
-  const q=$('settingsSearchInput').value.trim().toLowerCase();
-  const cards=document.querySelectorAll('#page-settings .section > .card');
-  cards.forEach(c=>{
-   if(c.classList.contains('creator-card')){c.style.display='';return;}
-   if(!q){c.style.display='';return;}
-   const match=c.textContent.toLowerCase().includes(q);
-   c.style.display=match?'':'none';
-   if(match){
-    const body=c.querySelector('.settings-acc-body');
-    if(body)body.classList.add('open');
-   }
-  });
- });
-}
-
-
 if($('nharakAuraSelect')){
  $('nharakAuraSelect').value=state.nharakAuraColor||'auto';
  $('nharakAuraSelect').addEventListener('change',()=>{
@@ -12279,21 +12352,6 @@ if($('nharakAuraSelect')){
  });
 }
 
- save();
- toast(state.compactSocial?'📐 Kompakte Ansicht für Business & Lounge aktiv':'📐 Standard-Ansicht aktiv');
-};
-if($('masterpieceModeBtn'))$('masterpieceModeBtn').onclick=()=>{
- document.body.classList.add('masterpiece-hud-hidden');
-};
-if($('exitMasterpieceBtn'))$('exitMasterpieceBtn').onclick=()=>{
- document.body.classList.remove('masterpiece-hud-hidden');
-};
-syncCompactSocialAndMasterpiece();
-
- save();
- const pObj=portraitPresetMap[val];
- toast('Porträt gewechselt: '+(pObj?pObj.label:'Eigenes Bild'));
-});
 function downloadText(filename,text,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportSaveBtn').onclick=()=>{state.lastBackupAt=Date.now();save();render();downloadText('thunderborn-save-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({...state,exportedAt:new Date().toISOString(),game:'THUNDERBORN',version:'0.8.0'},null,2),'application/json');toast('✓ Spielstand exportiert & Backup-Status aktualisiert')};
 $('importSaveBtn').onclick=()=>$('saveImportFile').click();
