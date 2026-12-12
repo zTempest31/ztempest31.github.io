@@ -3954,41 +3954,72 @@ body.compact-arena-mode .hero{
 
 
 /* === V0.8.0 FEATURES (#246, #248, #266, #269, #273, #280, #289, #291, #295, #300) === */
-/* #295: 7 Porträt-Rahmen-Stile */
+/* #295: 7 Porträt-Rahmen-Stile (deutlich sichtbar & überschreibt Standard-Ringe) */
 body[data-portrait-frame="minimal"] .portrait-rim,
-body[data-portrait-frame="minimal"] .ring{
- opacity:.18!important;
+body[data-portrait-frame="minimal"] .ring,
+body[data-portrait-frame="minimal"] .portrait-rim::before,
+body[data-portrait-frame="minimal"] .portrait-rim::after{
+ opacity:.14!important;
  border-style:solid!important;
+ border-width:1px!important;
+ box-shadow:none!important;
  animation:none!important;
 }
 body[data-portrait-frame="double_rune"] .portrait-rim{
- border:2.5px double var(--fx-core)!important;
- box-shadow:0 0 24px var(--fx-main), inset 0 0 18px var(--fx-sub)!important;
+ border:3px double #ffffff!important;
+ box-shadow:0 0 26px var(--fx-main), 0 0 44px var(--fx-sub), inset 0 0 18px #ffffff!important;
 }
 body[data-portrait-frame="double_rune"] .ring{
- border:2px dashed var(--fx-core)!important;
- width:174px;height:174px;
+ border:2.5px dashed var(--fx-core)!important;
+ width:176px!important;height:176px!important;
+ box-shadow:0 0 24px var(--fx-main)!important;
 }
 body[data-portrait-frame="star_crown"] .portrait-rim{
- border:2px solid #ffd166!important;
- box-shadow:0 0 22px #ffd166, 0 0 42px var(--fx-main), inset 0 0 16px #ffd166!important;
+ border:2.5px solid #ffd166!important;
+ box-shadow:0 0 24px #ffd166, 0 0 46px #f59e0b, inset 0 0 18px #ffd166!important;
+}
+body[data-portrait-frame="star_crown"] .portrait-rim::before{
+ border-top-color:#ffd166!important;
+ border-bottom-color:#fffbeb!important;
 }
 body[data-portrait-frame="star_crown"] .ring{
- border:1.5px dotted #ffd166!important;
+ border:2px dotted #ffd166!important;
+ width:174px!important;height:174px!important;
+ box-shadow:0 0 26px #ffd16688!important;
 }
 body[data-portrait-frame="primal_seal"] .portrait-rim{
- border:2.5px dashed var(--fx-main)!important;
- outline:1.5px solid var(--fx-core);
- outline-offset:4px;
- box-shadow:0 0 28px var(--fx-main), inset 0 0 22px #000000!important;
+ border:3px dashed var(--fx-main)!important;
+ outline:2px solid var(--fx-core)!important;
+ outline-offset:5px!important;
+ box-shadow:0 0 30px var(--fx-main), inset 0 0 24px #000000!important;
+}
+body[data-portrait-frame="primal_seal"] .ring{
+ border:1.5px solid var(--fx-core)!important;
+ width:178px!important;height:178px!important;
 }
 body[data-portrait-frame="crimson_sun"] .portrait-rim{
- border:2px solid #ff2a55!important;
- box-shadow:0 0 24px #ff2a55, 0 0 40px #ffd16688, inset 0 0 18px #9e0031!important;
+ border:2.5px solid #ff2a55!important;
+ box-shadow:0 0 26px #ff2a55, 0 0 44px #ffd16688, inset 0 0 20px #9e0031!important;
+}
+body[data-portrait-frame="crimson_sun"] .portrait-rim::before{
+ border-top-color:#ff2a55!important;
+ border-bottom-color:#ffd166!important;
+}
+body[data-portrait-frame="crimson_sun"] .ring{
+ border:1.8px dashed #ff4d6d!important;
+ box-shadow:0 0 24px #ff1e4288!important;
 }
 body[data-portrait-frame="aether_prism"] .portrait-rim{
- border:2px solid #72efdd!important;
- box-shadow:0 0 24px #72efdd, 0 0 42px #c28aff, inset 0 0 18px #38bdf8!important;
+ border:2.5px solid #72efdd!important;
+ box-shadow:0 0 26px #72efdd, 0 0 46px #c28aff, inset 0 0 20px #38bdf8!important;
+}
+body[data-portrait-frame="aether_prism"] .portrait-rim::before{
+ border-top-color:#72efdd!important;
+ border-bottom-color:#e879f9!important;
+}
+body[data-portrait-frame="aether_prism"] .ring{
+ border:1.8px solid #38bdf8!important;
+ box-shadow:0 0 26px #72efdd88!important;
 }
 
 /* #269: Lounge-Atmosphären-Wechsel */
@@ -4517,15 +4548,12 @@ body.astral-shadow-event .hero{
 <audio id="ostAudio" src="OST/ost.mp3" preload="auto"></audio><audio id="ostAudioPhonk" src="OST/Phonk.mp3" preload="auto"></audio><audio id="ostAudio2" src="OST/ost2.mp3" preload="auto"></audio><audio id="ostAudio3" src="OST/ost3.mp3" preload="auto"></audio><audio id="ostAudioPhonkCalm" src="OST/Phonkcalm.mp3" preload="auto"></audio><audio id="ostAudioLounge" src="OST/Lounge.mp3" preload="auto"></audio><audio id="ostAudioTG1" src="OST/TG1.mp3" preload="auto"></audio><audio id="ostAudioTG2" src="OST/TG2.mp3" preload="auto"></audio><audio id="ostAudioTG3" src="OST/TG3.mp3" preload="auto"></audio>
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
-<button type="button" class="masterpiece-cycle-btn" id="cycleMasterpiecePortraitBtn">🖼 Porträt wechseln ↻</button>
-<button type="button" class="masterpiece-exit-btn" id="exitMasterpieceBtn">👁 HUD einblenden</button>
 <div class="app">
 <header>
  <div><div class="logo">THUNDERBORN</div><div class="subtitle">THE FORGOTTEN GODDESS</div></div>
  <div class="header-actions">
   <button class="collect-all-btn" id="collectAllReadyBtn" type="button" title="Alle fälligen Belohnungen (Tribut, Expedition, Dividende) auf einmal einsammeln"><span>🎁</span><span>Alles</span></button>
   <button class="daily-btn" id="dailyLoginBtn" type="button" title="Täglicher Tribut (Lokale Zeit)"><span>📅</span><span id="dailyBtnLabel">Login</span><i class="daily-dot"></i></button>
-  <button class="iconbtn" id="masterpieceModeBtn" type="button" title="Meisterwerk-Modus: HUD ausblenden &amp; Vaelith pur betrachten">👁</button>
   <button class="iconbtn" id="soundBtn" aria-label="Soundeffekte umschalten">♫</button>
  </div>
 </header>
@@ -4654,18 +4682,8 @@ body.astral-shadow-event .hero{
       </g>
 
       <!-- Ghoul-Augen Overlay (#767 Urblitz-Avatar) -->
-      <g class="ghoul-eye-group" transform="rotate(-4 60.5 77.2)">
-       <ellipse cx="60.5" cy="77.2" rx="6.6" ry="3.5" fill="#090205" stroke="#ff1e42" stroke-width="0.6"/>
-       <circle cx="60.5" cy="77.1" r="2.3" fill="#dc2626"/>
-       <circle cx="60.5" cy="77.1" r="1.0" fill="#ff8fa3"/>
-       <path d="M55 77.2 L57.5 76.6 M66 77.0 L63.5 77.8" stroke="#ff1e42" stroke-width="0.45" opacity="0.85"/>
-      </g>
-      <g class="ghoul-eye-group" transform="rotate(-17 99.8 67.1)">
-       <ellipse cx="99.8" cy="67.1" rx="6.9" ry="3.7" fill="#090205" stroke="#ff1e42" stroke-width="0.6"/>
-       <circle cx="99.8" cy="67.0" r="2.4" fill="#dc2626"/>
-       <circle cx="99.8" cy="67.0" r="1.05" fill="#ff8fa3"/>
-       <path d="M94 67.1 L96.8 66.5 M105.5 67.0 L102.8 67.7" stroke="#ff1e42" stroke-width="0.45" opacity="0.85"/>
-      </g>
+      <g class="ghoul-eye-group" transform="rotate(-4 60.5 77.2)"><ellipse cx="60.5" cy="77.2" rx="6.6" ry="3.5" fill="#020103" stroke="#991b1b" stroke-width="0.65"/><circle cx="60.5" cy="77.06" r="2.2" fill="#7f1d1d"/><circle cx="60.5" cy="77.06" r="0.95" fill="#dc2626"/><path class="ghoul-vein-path" d="M58.2,80.4 Q56.9,83.7 54.9,86.8 M56.4,84.4 L54.0,85.1 M55.6,85.7 L57.3,86.5 M61.5,80.5 Q61.0,83.3 62.6,86.1 M61.7,84.7 L64.1,85.3 M54.7,78.4 Q50.9,80.2 49.0,82.3" fill="none" stroke="#991b1b" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-17 99.8 67.1)"><ellipse cx="99.8" cy="67.1" rx="6.9" ry="3.7" fill="#020103" stroke="#991b1b" stroke-width="0.68"/><circle cx="99.8" cy="66.95" r="2.3" fill="#7f1d1d"/><circle cx="99.8" cy="66.95" r="1.0" fill="#dc2626"/><path class="ghoul-vein-path" d="M97.4,70.5 Q96.0,73.9 93.9,77.3 M95.5,74.7 L93.0,75.4 M94.7,76.1 L96.5,76.9 M100.8,70.6 Q100.4,73.6 102.0,76.5 M101.0,75.1 L103.6,75.7 M93.7,68.4 Q89.8,70.2 87.7,72.5" fill="none" stroke="#991b1b" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
       <!-- 3. DIAGONALES SCHWERT LINKS UNTEN (verläuft exakt entlang der violetten Klingenkante von (7, 56) nach (67, 157)) -->
       <polygon points="5,55 15,59 73,157 59,157" fill="url(#vSwordBevelGlow)"/>
       <path d="M7.5 57.5 L24.5 88 L39.2 112 L54.2 136 L66.8 157" fill="none" stroke="url(#vSwordEdgeGrad)" stroke-width="4.2" stroke-linecap="round" opacity="0.62"/>
@@ -4686,14 +4704,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="107.2" cy="60.7" rx="1.55" ry="0.85" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="107.2" cy="60.7" rx="0.58" ry="1.1" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(9 69.8 57.3)">
-       <ellipse cx="69.8" cy="57.3" rx="4.2" ry="2.1" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="69.8" cy="57.2" r="1.5" fill="#dc2626"/><circle cx="69.8" cy="57.2" r="0.65" fill="#ff8fa3"/>
-      </g>
-      <g class="ghoul-eye-group" transform="rotate(-6 107.2 60.8)">
-       <ellipse cx="107.2" cy="60.8" rx="3.6" ry="1.9" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="107.2" cy="60.7" r="1.35" fill="#dc2626"/><circle cx="107.2" cy="60.7" r="0.6" fill="#ff8fa3"/>
-      </g>
+      <g class="ghoul-eye-group" transform="rotate(9 69.8 57.3)"><ellipse cx="69.8" cy="57.3" rx="4.2" ry="2.1" fill="#020103" stroke="#991b1b" stroke-width="0.41"/><circle cx="69.8" cy="57.22" r="1.45" fill="#7f1d1d"/><circle cx="69.8" cy="57.22" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M68.3,59.2 Q67.5,61.2 66.2,63.1 M67.2,61.6 L65.7,62.0 M66.7,62.4 L67.8,62.9 M70.4,59.3 Q70.1,61.0 71.1,62.7 M70.6,61.8 L72.1,62.2 M66.1,58.0 Q63.7,59.1 62.4,60.3" fill="none" stroke="#991b1b" stroke-width="0.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-6 107.2 60.8)"><ellipse cx="107.2" cy="60.8" rx="3.6" ry="1.9" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="107.2" cy="60.72" r="1.3" fill="#7f1d1d"/><circle cx="107.2" cy="60.72" r="0.6" fill="#dc2626"/><path class="ghoul-vein-path" d="M105.9,62.5 Q105.2,64.3 104.1,66.0 M105.0,64.7 L103.7,65.1 M104.5,65.4 L105.5,65.8 M107.7,62.6 Q107.5,64.1 108.4,65.6 M107.8,64.9 L109.2,65.2 M104.0,61.5 Q102.0,62.4 100.9,63.6" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
       <!-- Diagonales Schwert links (exakt entlang der Klinge von VaelithAlt4) -->
       <polygon points="0,20 14,0 24,0 66,160 42,160" fill="url(#vSwordBevelGlow)" opacity="0.85"/>
       <path d="M1.5 22 L13.5 60 L25.5 98 L35.5 132 L43.5 160" fill="none" stroke="url(#vSwordEdgeGrad)" stroke-width="4.4" stroke-linecap="round" opacity="0.72"/>
@@ -4715,14 +4727,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="76.5" cy="50.9" rx="1.9" ry="1.15" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="76.5" cy="50.9" rx="0.68" ry="1.45" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(6 31.8 64.5)">
-       <ellipse cx="31.8" cy="64.5" rx="3.9" ry="2.2" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="31.8" cy="64.4" r="1.5" fill="#dc2626"/><circle cx="31.8" cy="64.4" r="0.65" fill="#ff8fa3"/>
-      </g>
-      <g class="ghoul-eye-group" transform="rotate(-14 76.5 51.0)">
-       <ellipse cx="76.5" cy="51.0" rx="4.5" ry="2.6" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="76.5" cy="50.9" r="1.75" fill="#dc2626"/><circle cx="76.5" cy="50.9" r="0.75" fill="#ff8fa3"/>
-      </g>
+      <g class="ghoul-eye-group" transform="rotate(6 31.8 64.5)"><ellipse cx="31.8" cy="64.5" rx="3.9" ry="2.2" fill="#020103" stroke="#991b1b" stroke-width="0.38"/><circle cx="31.8" cy="64.41" r="1.45" fill="#7f1d1d"/><circle cx="31.8" cy="64.41" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M30.4,66.5 Q29.7,68.6 28.5,70.5 M29.4,69.0 L28.0,69.5 M28.9,69.8 L29.9,70.3 M32.4,66.6 Q32.1,68.3 33.0,70.1 M32.5,69.2 L33.9,69.6 M28.4,65.3 Q26.1,66.4 25.0,67.7" fill="none" stroke="#991b1b" stroke-width="0.31" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-14 76.5 51.0)"><ellipse cx="76.5" cy="51.0" rx="4.5" ry="2.6" fill="#020103" stroke="#991b1b" stroke-width="0.44"/><circle cx="76.5" cy="50.90" r="1.7" fill="#7f1d1d"/><circle cx="76.5" cy="50.90" r="0.72" fill="#dc2626"/><path class="ghoul-vein-path" d="M74.9,53.4 Q74.0,55.8 72.7,58.1 M73.7,56.3 L72.1,56.9 M73.2,57.3 L74.3,57.9 M77.2,53.5 Q76.9,55.5 77.9,57.6 M77.3,56.6 L79.0,57.0 M72.5,51.9 Q70.0,53.2 68.6,54.8" fill="none" stroke="#991b1b" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
       <!-- Diagonales Schwert von oben-rechts (146,0 .. 160,12) nach unten-links (31,148 .. 45,156) -->
       <polygon points="146,0 160,0 160,12 45,156 31,148" fill="url(#vSwordBevelGlowRight)" opacity="0.84"/>
       <path d="M156 2 L128 37 L98 74 L68 112 L42 146" fill="none" stroke="url(#vSwordEdgeGradRight)" stroke-width="4.4" stroke-linecap="round" opacity="0.72"/>
@@ -4744,14 +4750,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="84.3" cy="63.4" rx="1.45" ry="1.0" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="84.3" cy="63.4" rx="0.58" ry="1.25" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(4 47.2 72.3)">
-       <ellipse cx="47.2" cy="72.3" rx="4.0" ry="2.1" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="47.2" cy="72.2" r="1.5" fill="#dc2626"/><circle cx="47.2" cy="72.2" r="0.65" fill="#ff8fa3"/>
-      </g>
-      <g class="ghoul-eye-group" transform="rotate(-18 84.3 63.5)">
-       <ellipse cx="84.3" cy="63.5" rx="3.3" ry="2.2" fill="#090205" stroke="#ff1e42" stroke-width="0.5"/>
-       <circle cx="84.3" cy="63.4" r="1.35" fill="#dc2626"/><circle cx="84.3" cy="63.4" r="0.6" fill="#ff8fa3"/>
-      </g>
+      <g class="ghoul-eye-group" transform="rotate(4 47.2 72.3)"><ellipse cx="47.2" cy="72.3" rx="4.0" ry="2.1" fill="#020103" stroke="#991b1b" stroke-width="0.39"/><circle cx="47.2" cy="72.22" r="1.45" fill="#7f1d1d"/><circle cx="47.2" cy="72.22" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M45.8,74.2 Q45.0,76.2 43.8,78.1 M44.7,76.6 L43.3,77.0 M44.2,77.4 L45.3,77.9 M47.8,74.3 Q47.5,76.0 48.5,77.7 M47.9,76.8 L49.4,77.2 M43.7,73.0 Q41.4,74.1 40.2,75.3" fill="none" stroke="#991b1b" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-18 84.3 63.5)"><ellipse cx="84.3" cy="63.5" rx="3.3" ry="2.2" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="84.3" cy="63.41" r="1.3" fill="#7f1d1d"/><circle cx="84.3" cy="63.41" r="0.6" fill="#dc2626"/><path class="ghoul-vein-path" d="M83.1,65.5 Q82.5,67.6 81.5,69.5 M82.3,68.0 L81.1,68.5 M81.9,68.8 L82.7,69.3 M84.8,65.6 Q84.6,67.3 85.4,69.1 M84.9,68.2 L86.1,68.6 M81.4,64.3 Q79.5,65.4 78.5,66.7" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
       <!-- Breites Runenschwert exakt innerhalb der beiden äußeren Klingenkanten: Oberkante (150,28)->(64,127), Unterkante (159,64)->(88,148) -->
       <polygon points="150,28 160,64 88,148 85,147 80,114 65,131 64,127" fill="url(#vSwordBevelGlowRight)" opacity="0.72"/>
       <!-- Obere linke Klingenschneide (strikt außen am Klingenrand von 150,28 bis 66,125 und etwas kürzer) -->
@@ -4777,14 +4777,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="102.5" cy="58.0" rx="1.45" ry="0.78" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="102.5" cy="58.0" rx="0.54" ry="1.05" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(8 67.3 61.0)">
-       <ellipse cx="67.3" cy="61.0" rx="3.3" ry="1.6" fill="#090205" stroke="#ff1e42" stroke-width="0.45"/>
-       <circle cx="67.3" cy="60.9" r="1.2" fill="#dc2626"/><circle cx="67.3" cy="60.9" r="0.55" fill="#ff8fa3"/>
-      </g>
-      <g class="ghoul-eye-group" transform="rotate(-11 102.5 58.1)">
-       <ellipse cx="102.5" cy="58.1" rx="3.4" ry="1.7" fill="#090205" stroke="#ff1e42" stroke-width="0.45"/>
-       <circle cx="102.5" cy="58.0" r="1.25" fill="#dc2626"/><circle cx="102.5" cy="58.0" r="0.55" fill="#ff8fa3"/>
-      </g>
+      <g class="ghoul-eye-group" transform="rotate(8 67.3 61.0)"><ellipse cx="67.3" cy="61.0" rx="3.3" ry="1.6" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="67.3" cy="60.94" r="1.15" fill="#7f1d1d"/><circle cx="67.3" cy="60.94" r="0.55" fill="#dc2626"/><path class="ghoul-vein-path" d="M66.1,62.5 Q65.5,64.0 64.5,65.4 M65.3,64.3 L64.1,64.6 M64.9,64.9 L65.7,65.2 M67.8,62.5 Q67.6,63.8 68.4,65.1 M67.9,64.4 L69.1,64.7 M64.4,61.6 Q62.5,62.4 61.5,63.3" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-11 102.5 58.1)"><ellipse cx="102.5" cy="58.1" rx="3.4" ry="1.7" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="102.5" cy="58.03" r="1.2" fill="#7f1d1d"/><circle cx="102.5" cy="58.03" r="0.55" fill="#dc2626"/><path class="ghoul-vein-path" d="M101.3,59.7 Q100.6,61.2 99.6,62.8 M100.4,61.6 L99.2,61.9 M100.0,62.2 L100.9,62.6 M103.0,59.7 Q102.8,61.1 103.6,62.4 M103.1,61.8 L104.4,62.0 M99.5,58.7 Q97.6,59.5 96.5,60.6" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
       <!-- Diagonales Schwert rechts unten von (160,54 .. 160,104) zum Heft bei (102,120 .. 120,144) -->
       <polygon points="160,54 160,104 120,144 102,120" fill="url(#vSwordBevelGlowRight)" opacity="0.85"/>
       <path d="M159 56 L144 73 L129 90 L115 106 L104 119" fill="none" stroke="url(#vSwordEdgeGradRight)" stroke-width="4.2" stroke-linecap="round" opacity="0.74"/>
@@ -4944,10 +4938,6 @@ body.astral-shadow-event .hero{
      <span class="sigil-core">⚡</span>
     </button>
     <div class="black-focus-hint" id="blackFocusHint" title="Halte den Balken oder das Blitz-Symbol gedrückt, um schwarze Blitze zu bündeln und deine Göttliche Entladung 3,5x schneller aufzuladen!">⚡ Gedrückthalten: Schwarzer Fokus (Schnell-Aufladung) · Antippen bei ⚡: Entladen</div>
-   </div>
-   <div class="urblitz-avatar-bar" id="urblitzAvatarBar">
-    <div><strong style="color:#ff708d">👁 Urblitz-Avatar (Ghoul-Erwachen)</strong><div class="small" id="urblitzAvatarDesc">15s Göttergestalt (+85 % Schaden &amp; rote Augen)</div></div>
-    <button type="button" class="urblitz-avatar-btn" id="activateUrblitzAvatarBtn">👁 Entfesseln</button>
    </div>
    </div>
   </div>
@@ -5123,7 +5113,7 @@ body.astral-shadow-event .hero{
 <section class="page" id="page-prestige">
  <div class="section">
   <div class="sectionhead"><h2>Echo der Ewigkeit</h2><span class="small">Prestige</span></div>
-  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zyklus #<span id="reincarnationCountDisplay">0</span></span></h3><p>Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub.</p><div style="font-size:12px;margin-bottom:12px">Voraussichtliche Belohnung: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div class="notice">Erfordert mindestens Gebiet 10. Gold, Blitzessenz und Stufenfortschritt werden zurückgesetzt.</div></div>
+  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zyklus #<span id="reincarnationCountDisplay">0</span></span></h3><p>Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub.</p><div style="font-size:12px;margin-bottom:12px">Voraussichtliche Belohnung: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div id="integratedNgPlusSlot" style="margin-top:10px"></div><div class="notice">Erfordert mindestens Gebiet 10. Gold, Blitzessenz und Stufenfortschritt werden zurückgesetzt.</div></div>
  </div>
  <div class="section">
   <div class="sectionhead"><h2>Erinnerungsbaum</h2><span class="small">Dauerhafte Verbesserungen</span></div>
@@ -5198,9 +5188,8 @@ body.astral-shadow-event .hero{
   <div class="card" id="godTournamentCard"></div>
  </div>
  <div class="section">
-  <div class="sectionhead"><h2>Thunderborn · Neues Spiel+</h2><span class="small" id="ngPlusBadge">Ascension 0</span></div>
-  <div class="card ngplus-card" id="ngPlusCard"></div>
-  <div class="card" style="margin-top:10px" id="transcendenceShopCard"></div>
+  <div class="sectionhead"><h2>Transzendenz &amp; Urgöttin-Prüfung</h2><span class="small" id="ngPlusBadge">Ascension 0</span></div>
+  <div class="card" id="transcendenceShopCard"></div>
   <div class="card" style="margin-top:10px" id="urgoddessTrialCard"></div>
  </div>
  <div class="section">
@@ -7341,7 +7330,7 @@ function getSkillBulkInfo(s){
 function costUpgrade(u){return Math.floor(u.base*Math.pow(u.growth,state.upgrades[u.id]))}
 
 function isUrblitzAvatarActive(){
- return Date.now()<(Number(state.urblitzAvatarUntil)||0);
+ return isOvercharged() || Date.now()<(Number(state.urblitzAvatarUntil)||0);
 }
 function activateUrblitzAvatar(){
  const now=Date.now();
@@ -8434,7 +8423,7 @@ function damageMult(){
   if(vBuff&&vBuff.dmgMult)m*=vBuff.dmgMult;
  }
  if(isInnerHarmonyActive())m*=1.20;
- if(isUrblitzAvatarActive())m*=1.85;
+ if(isUrblitzAvatarActive()&&!isOvercharged())m*=1.85;
  m*=getVaelithTrustInfo().mult;
  m*=(getActiveArenaWeather().dmgMult||1)*(getDistrictMultipliers().dmg||1);
  return m;
@@ -9907,21 +9896,24 @@ function renderNgPlusAndEndgameExtras(){
 }
 
 function renderNgPlusCard(){
- const card=$('ngPlusCard');
- if(!card)return;
+ const slot=$('integratedNgPlusSlot');
  const ng=Number(state.ngPlusCount)||0;
  const hs=getHighestStage();
  const canNg=hs>=150;
- setText('ngPlusBadge',`Ascension ${ng} (${getNgPlusMult()}x Basis)`);
- card.innerHTML=`
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-   <strong style="font-size:12.5px;color:#ffd166">👑 Urgöttin-Aufstieg (Ab Stufe 150+)</strong>
-   <span class="small" style="color:var(--cyan)">Aktuell: Stufe ${hs}/150</span>
-  </div>
-  <p class="small" style="margin:0 0 9px;color:var(--text);line-height:1.45">Starte einen vollständigen Endgame-Zyklus mit dauerhaftem <strong>Urgöttin-Emblem</strong> neben Vaeliths Titel und <strong>doppelten Basis-Werten</strong> pro Aufstieg (aktuell: <strong>${getNgPlusMult()}x</strong>).</p>
-  <button type="button" class="primary" id="startNgPlusBtn" ${canNg?'':'disabled'}>${canNg?`👑 Neues Spiel+ #${ng+1} starten (${getNgPlusMult()*2}x Basis)`:`🔒 Erfordert Stufe 150 (Fehlt: ${150-hs})`}</button>
- `;
- if($('startNgPlusBtn'))$('startNgPlusBtn').onclick=triggerNewGamePlus;
+ setText('ngPlusBadge',`NG+${ng} (${getNgPlusMult()}x Basis)`);
+ if(slot){
+  slot.innerHTML=`
+   <div style="padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb, #ffd166 55%, var(--line));background:rgba(12,7,22,0.72);text-align:left">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+     <strong style="font-size:11.5px;color:#ffd166">👑 Zyklus-Ascension (Neues Spiel+ #${ng+1})</strong>
+     <span class="small" style="color:var(--cyan)">Stufe ${hs}/150 · Aktuell ${getNgPlusMult()}x</span>
+    </div>
+    <p class="small" style="margin:0 0 7px;line-height:1.4">Ab Stufe 150 kannst du deinen Zeitalterzyklus als <strong>Neues Spiel+</strong> abschließen: Verdoppelt dauerhaft alle Basis-Werte (${getNgPlusMult()*2}x), verleiht +3 Transzendenz-Punkte &amp; das Urgöttin-Emblem.</p>
+    <button type="button" class="secondary" id="startNgPlusBtn" style="border-color:#ffd166;color:#ffd166;padding:8px;font-size:11px" ${canNg?'':'disabled'}>${canNg?`👑 Zyklus als Neues Spiel+ #${ng+1} aufsteigen (${getNgPlusMult()*2}x Basis)`:`🔒 Ascension ab Stufe 150 (noch ${150-hs} Stufen)`}</button>
+   </div>
+  `;
+  if($('startNgPlusBtn'))$('startNgPlusBtn').onclick=triggerNewGamePlus;
+ }
  renderNgPlusAndEndgameExtras();
 }
 
@@ -10135,6 +10127,7 @@ function render(){
  const hasAnyStack=(!ocActive&&(curStacks>=1||(state.overcharge||0)>=100));
  const isMaxStacks=isMaxStacksState();
  document.body.classList.toggle('overcharge-active',ocActive);
+ document.body.classList.toggle('urblitz-avatar-active',ocActive);
  document.body.classList.toggle('overcharge-ready',hasAnyStack);
  document.body.classList.toggle('overcharge-max-stacks',isMaxStacks);
 
@@ -11207,6 +11200,7 @@ function refreshCachedThemeColors(){
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
 function save(){try{state.lastTime=Date.now();localStorage.setItem('thunderborn-save-v1',JSON.stringify(state))}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
 function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000);if(rawElapsed>=5){enableAutoSmartFarmForOffline();}
+state.portraitFrame=['standard','double_rune','star_crown','primal_seal','crimson_sun','aether_prism','minimal'].includes(s.portraitFrame)?s.portraitFrame:'standard';if(typeof syncFrameAndAtmosphereUI==='function')syncFrameAndAtmosphereUI();
  if(rawElapsed>=18000&&isLoungeEnabled()){
   ensureLoungeState();
   ensureNsfwState();
@@ -11971,14 +11965,15 @@ function activateDivineDischarge(){
   allBolts.forEach((b,idx)=>setTimeout(()=>fireSingleBolt(b,idx),idx*55));
  }
  const mult=getOverchargeStackMult(stacksReady);
+ document.body.classList.add('urblitz-avatar-active');
  if(stacksReady>=5){
   if(typeof triggerVaelithBattleQuote==='function')triggerVaelithBattleQuote('spaehren');
-  say('⚡ GÖTTLICHE SPÄHRENENTFALTUNG! Vaelith schwebt im Urblitz und zerschmettert die Realität ('+mult.toFixed(1).replace('.0','')+'x Macht)!');
-  toast(`⚡ Göttliche Spährenentfaltung (5x MAX · ${(durMs/1000).toFixed(0)}s)`);
+  say('👁⚡ GÖTTLICHE SPÄHRENENTFALTUNG! Vaeliths Augen erwachen blutrot und sie schwebt im Urblitz ('+mult.toFixed(1).replace('.0','')+'x Macht)!');
+  toast(`👁⚡ Göttliche Spährenentfaltung (5x MAX · ${(durMs/1000).toFixed(0)}s)`);
  }else{
   if(typeof triggerVaelithBattleQuote==='function')triggerVaelithBattleQuote('overcharge');
-  say(`⚡ GÖTTLICHE ENTLADUNG (${stacksReady}x)! Die Luft bricht unter Vaeliths Urblitz zusammen (${mult.toFixed(1).replace('.0','')}x Macht)!`);
-  toast(`⚡ Göttliche Entladung (${stacksReady}x · ${(durMs/1000).toFixed(0)}s)`);
+  say(`👁⚡ GÖTTLICHE ENTLADUNG (${stacksReady}x)! Vaeliths Ghoul-Augen glühen auf (${mult.toFixed(1).replace('.0','')}x Macht)!`);
+  toast(`👁⚡ Göttliche Entladung (${stacksReady}x · ${(durMs/1000).toFixed(0)}s)`);
  }
  render();
 }
@@ -12208,7 +12203,7 @@ if($('toggleCompactSocialBtn'))$('toggleCompactSocialBtn').onclick=()=>{
  toast(state.compactSocial?'📐 Kompakte Ansicht für Business & Lounge aktiv':'📐 Standard-Ansicht aktiv');
 };
 if($('masterpieceModeBtn'))$('masterpieceModeBtn').onclick=()=>{
- document.body.classList.add('masterpiece-hud-hidden');
+ 
 };
 if($('exitMasterpieceBtn'))$('exitMasterpieceBtn').onclick=()=>{
  document.body.classList.remove('masterpiece-hud-hidden');
@@ -16966,6 +16961,8 @@ function syncCompactAndOledUI(){
 if($('toggleCompactArenaBtn'))$('toggleCompactArenaBtn').onclick=()=>{
  state.compactArena=!state.compactArena;
  syncCompactAndOledUI();
+ save();
+};
 
 const wardrobeComments={
  vaelith_png:'💭 Vaelith: „Mein klassisches Kampfgewand – bereit, jeden falschen Gott in die Knie zu zwingen.“',
@@ -17001,9 +16998,6 @@ document.querySelectorAll('[data-lounge-atmo]').forEach(btn=>{
 });
 if($('collectAllReadyBtn'))$('collectAllReadyBtn').onclick=collectAllReadyRewards;
 syncFrameAndAtmosphereUI();
-
- save();
-};
 if($('toggleOledBlackBtn'))$('toggleOledBlackBtn').onclick=()=>{
  state.oledBlack=!state.oledBlack;
  syncCompactAndOledUI();
