@@ -4194,12 +4194,177 @@ body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
  animation:gemachHearthGlow 2.4s ease-in-out infinite;
 }
 
+
+/* === V0.8.0 PATCH (#540, #576, #595, #598) === */
+/* #598: Kampflog-Stil „Minimal“ */
+body.minimal-combatlog .combatlog{
+ background:rgba(14, 14, 23, 0.42)!important;
+ border-color:rgba(255, 255, 255, 0.08)!important;
+ padding:6px 10px!important;
+ min-height:26px!important;
+ font-size:10px!important;
+ opacity:0.82;
+}
+
+/* #595: Einstellungs-Suchfilter */
+.settings-search-bar{
+ margin-bottom:10px;
+}
+.settings-search-bar input{
+ width:100%;
+ border:1px solid var(--btn-border);
+ background:var(--panel);
+ color:var(--text);
+ border-radius:12px;
+ padding:10px 12px;
+ font:inherit;
+ font-size:12px;
+ box-shadow:0 4px 14px rgba(0,0,0,0.4);
+}
+
+
+/* === V0.8.0 PATCH (#608, #625, #626, #634, #638, #640, #643, #667, #668, #669, #686, #689, #690, #691, #692, #695, #698) === */
+/* #626: Upgrade-Meilenstein-Stufe 500 (Urgöttin-Rahmen) */
+@keyframes urgoddessCardPulse{
+ 0%,100%{
+  border-color:#ffd166!important;
+  box-shadow:0 0 22px rgba(255, 209, 102, 0.45), 0 0 36px rgba(194, 138, 255, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.16)!important;
+ }
+ 50%{
+  border-color:#ffffff!important;
+  box-shadow:0 0 28px #ffffff, 0 0 44px rgba(194, 138, 255, 0.55), inset 0 0 24px rgba(255, 209, 102, 0.25)!important;
+ }
+}
+.card.upgrade-milestone-500{
+ border:1.8px solid #ffffff!important;
+ animation:urgoddessCardPulse 2.4s ease-in-out infinite!important;
+}
+.card.upgrade-milestone-500 .cardicon{
+ border:1.5px solid #ffffff;
+ background:linear-gradient(135deg, #5c2d91, #b45309)!important;
+ color:#ffffff!important;
+ box-shadow:0 0 14px #ffd166;
+}
+
+/* #634: Sternbild-Resonanz-Aura (15/15 Sterne = Gold-Schimmer auf der Sternenkarte) */
+.constellation-map-wrap.all-maxed-gold{
+ border-color:#ffd166!important;
+ box-shadow:inset 0 0 34px rgba(255, 209, 102, 0.22), 0 0 24px rgba(255, 209, 102, 0.35)!important;
+}
+
+/* #667: Zuflucht Sternennacht-Laternen (sanfte blaue Glühwürmchen-Punkte bei Sternennacht) */
+@keyframes starlightFireflies{
+ 0%,100%{opacity:.35;transform:translateY(0)}
+ 50%{opacity:.95;transform:translateY(-5px)}
+}
+body[data-lounge-atmo="starlight"] .lounge-stage-frame::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:2;
+ background-image:
+  radial-gradient(2px 2px at 16% 24%, #bae6fd 80%, transparent 100%),
+  radial-gradient(2.5px 2.5px at 82% 30%, #7dd3fc 80%, transparent 100%),
+  radial-gradient(2px 2px at 25% 72%, #a5b4fc 80%, transparent 100%),
+  radial-gradient(2.5px 2.5px at 76% 68%, #e0f2fe 80%, transparent 100%),
+  radial-gradient(1.8px 1.8px at 50% 18%, #93c5fd 80%, transparent 100%);
+ animation:starlightFireflies 3.8s ease-in-out infinite;
+}
+
+/* #668: Gemach Samt-Vorhang-Atmosphäre bei Sternennacht */
+body[data-lounge-atmo="starlight"] .nsfw-stage-frame::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:1;
+ background:radial-gradient(ellipse at 50% 45%, transparent 46%, rgba(12, 8, 32, 0.68) 100%);
+}
+
+/* #669: Lounge-Atmosphäre „Kirschblüten-Dämmerung“ */
+body.lounge-chill-mode[data-lounge-atmo="sakura"]{
+ --bg-top:#6e2b4b!important;--hero-top:#823359!important;--violet:#f9a8d4!important;--cyan:#fde68a!important;--pink:#fbcfe8!important;
+}
+
+/* #686: Vaeliths Souveränitäts-Aura (THUNDERBORN Logo glänzt golden bei Titel 'sovereign_oath') */
+body[data-active-title="sovereign_oath"] .logo{
+ color:#ffd166!important;
+ text-shadow:0 0 10px rgba(255, 209, 102, 0.75), 0 0 22px rgba(194, 138, 255, 0.55);
+}
+
+/* #689: Einstellungs-Suchfilter Schnell-Löschen (✕) */
+.settings-search-bar{
+ position:relative;
+}
+.settings-search-clear{
+ position:absolute;
+ right:10px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:rgba(255,255,255,0.12);
+ color:var(--text);
+ border-radius:50%;
+ width:22px;
+ height:22px;
+ font-size:11px;
+ display:none;
+ place-items:center;
+ cursor:pointer;
+}
+.settings-search-clear.visible{
+ display:grid;
+}
+
+/* #691: Meisterwerk-Modus Porträt-Wechsel */
+.masterpiece-cycle-btn{
+ position:fixed;
+ top:max(16px, env(safe-area-inset-top));
+ left:16px;
+ z-index:999;
+ border:1px solid var(--fx-core);
+ background:rgba(10, 7, 20, 0.84);
+ backdrop-filter:blur(8px);
+ color:#ffffff;
+ border-radius:99px;
+ padding:7px 13px;
+ font-size:11px;
+ font-weight:800;
+ display:none;
+ align-items:center;
+ gap:5px;
+ box-shadow:0 0 18px var(--fx-main);
+}
+body.masterpiece-hud-hidden .masterpiece-cycle-btn{
+ display:inline-flex;
+}
+
+/* #695: Offline-Bericht Echo-Hervorhebung */
+.offline-echo-highlight{
+ border:1.5px solid #ffd166!important;
+ background:linear-gradient(145deg, rgba(84, 52, 16, 0.68), rgba(32, 16, 52, 0.88))!important;
+ box-shadow:0 0 14px rgba(255, 209, 102, 0.35);
+}
+
+/* #698: Kampflog-Farbakzente */
+.combatlog.log-accent-gold{
+ color:#ffd166!important;
+ border-color:rgba(255, 209, 102, 0.45)!important;
+ text-shadow:0 0 8px rgba(255, 209, 102, 0.32);
+}
+.combatlog.log-accent-cyan{
+ color:#8fe8ff!important;
+ border-color:rgba(143, 232, 255, 0.4)!important;
+}
+
 </style>
 </head>
 <body>
 <audio id="ostAudio" src="OST/ost.mp3" preload="auto"></audio><audio id="ostAudioPhonk" src="OST/Phonk.mp3" preload="auto"></audio><audio id="ostAudio2" src="OST/ost2.mp3" preload="auto"></audio><audio id="ostAudio3" src="OST/ost3.mp3" preload="auto"></audio><audio id="ostAudioPhonkCalm" src="OST/Phonkcalm.mp3" preload="auto"></audio><audio id="ostAudioLounge" src="OST/Lounge.mp3" preload="auto"></audio>
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
+<button type="button" class="masterpiece-cycle-btn" id="cycleMasterpiecePortraitBtn">🖼 Porträt wechseln ↻</button>
 <button type="button" class="masterpiece-exit-btn" id="exitMasterpieceBtn">👁 HUD einblenden</button>
 <div class="app">
 <header>
@@ -4664,6 +4829,7 @@ body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
      <button type="button" class="jukebox-btn active" data-lounge-atmo="sunset">Abendrot</button>
      <button type="button" class="jukebox-btn" data-lounge-atmo="starlight">Sternennacht</button>
      <button type="button" class="jukebox-btn" data-lounge-atmo="morning">Morgensonne</button>
+     <button type="button" class="jukebox-btn" data-lounge-atmo="sakura">Kirschblüte</button>
     </div>
    </div>
    <div class="ap-status-bar" id="loungeApBar"></div>
@@ -4902,6 +5068,10 @@ body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
 <section class="page" id="page-settings">
  <div class="section">
   <div class="sectionhead"><h2>Einstellungen</h2><span class="small" id="settingsVersionBadge" role="button" tabindex="0" title="Tippe hier, um die Changelogs anzuzeigen" style="cursor:pointer;text-decoration:underline dotted;color:var(--cyan)">Thunderborn 0.8.0 📋</span></div>
+  <div class="settings-search-bar">
+   <input type="text" id="settingsSearchInput" placeholder="🔍 Einstellungen durchsuchen (z. B. Rahmen, OLED, Audio, Backup, Reset) …" aria-label="Einstellungen durchsuchen" style="padding-right:34px">
+   <button type="button" class="settings-search-clear" id="clearSettingsSearchBtn" aria-label="Suche löschen">✕</button>
+  </div>
   <div class="card creator-card" style="margin-bottom:10px">
    <button type="button" class="creator-version-pill" id="creatorVersionBtn" title="Changelogs & Patchnotes öffnen">⚡ THUNDERBORN · VERSION 0.8.0 · CHANGELOGS ▾</button>
    <h3 class="creator-title">The Forgotten Goddess</h3>
@@ -5030,6 +5200,25 @@ body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
     <button class="secondary" id="toggleCompactSocialBtn" type="button">📐 Business &amp; Lounge: Standard</button>
     <p class="setting-note">Reduziert Bildhöhen und Abstände in Business, Lounge und Gemach für weniger Scrollen auf kleineren Smartphone-Displays.</p>
    </div>
+   <div class="settings-field" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+     <label for="toggleAutoCompactSocialBtn" style="margin:0">📱 Kompakte Ansicht: Auto-Erkennung</label>
+     <span class="small" id="autoCompactSocialBadge" style="color:var(--muted)">Aus</span>
+    </div>
+    <button class="secondary" id="toggleAutoCompactSocialBtn" type="button">📱 Auto-Kompakt (Schmale Displays): Aus</button>
+    <p class="setting-note">Aktiviert die kompakte Business- &amp; Lounge-Ansicht automatisch auf schmalen Smartphone-Displays (unter 400px Breite).</p>
+   </div>
+   <div class="settings-field" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+     <label for="toggleMinimalCombatlogBtn" style="margin:0">💬 Kampflog-Stil &amp; Drop-Filter</label>
+     <span class="small" id="minimalCombatlogStatusBadge" style="color:var(--muted)">Standard</span>
+    </div>
+    <div class="settings-actions">
+     <button class="secondary" id="toggleMinimalCombatlogBtn" type="button" style="font-size:11px">💬 Stil: Standard</button>
+     <button class="secondary" id="toggleCombatlogFilterBtn" type="button" style="font-size:11px">🎯 Filter: Alle</button>
+    </div>
+    <p class="setting-note">Macht das Kampflog schmal und filtert auf Wunsch nur wichtige Ereignisse (Bosse, Relikte, Drops, Buffs).</p>
+   </div>
    </div>
   </div>
   <div class="card" style="margin-top:10px">
@@ -5092,6 +5281,7 @@ body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
       <option value="cyan">💎 Äther-Cyan (#38bdf8)</option>
       <option value="gold">👑 Souverän-Gold (#ffd166)</option>
       <option value="crimson">🩸 Karmesin-Rot (#ff2a55)</option>
+      <option value="void_shadow">🌑 Leeren-Schatten (#6d28d9)</option>
      </select>
     </div>
     <div class="settings-field" style="margin:10px 0 8px">
@@ -5216,7 +5406,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -7363,7 +7553,9 @@ function renderVisitorSection(mode){
 
 // === V0.7.4: AKTIONS-PUNKTE (AP), INNERE HARMONIE, BUFF-ÜBERSICHT & DEV-MODUS ===
 function getMaxActionPoints(){
- return (isBusinessEnabled()&&state.penthouseOwned)?5:4;
+ const baseAp=(isBusinessEnabled()&&state.penthouseOwned)?5:4;
+ const transAp=Math.min(4,Number(state.transUpgrades&&state.transUpgrades.ap)||0);
+ return baseAp+transAp;
 }
 function getApRegenMs(){
  // #164 Lounge-Ruhe-Bonus: Wenn der Spieler im Lounge-Tab verweilt, regenerieren AP doppelt so schnell (7,5 Min statt 15 Min)!
@@ -7998,7 +8190,17 @@ function enableAutoSmartFarmForOffline(){
 }
 function resetEnemy(){state.enemyMax=enemyMax();state.enemyHp=state.enemyMax;render()}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
-function say(msg){$('combatlog').textContent=msg}
+function say(msg){
+ const cl=$('combatlog');
+ if(!cl)return;
+ const txt=String(msg||'');
+ const isGoldEvent=/(BOSS|KOLOSS|RELIKT|SPIEGELSCHERBE|EWIGKEITSECHO|URGÖTTIN|INVASION|INQUISITOR|TRESOR|TRUHEN|SIEGELBRUCH|SPÄHREN|KRIT)/i.test(txt);
+ const isCyanEvent=/(BUFF|SEGEN|EXPEDITION|STERNBILD|HARMONIE|AUREON|LYSERA|SERAPHINA)/i.test(txt);
+ if(state.combatlogImportantOnly && !isGoldEvent && !isCyanEvent)return;
+ cl.textContent=txt;
+ cl.classList.toggle('log-accent-gold',isGoldEvent);
+ cl.classList.toggle('log-accent-cyan',!isGoldEvent && isCyanEvent);
+}
 function buyUpgrade(id){
  let u=upgradeData.find(x=>x.id===id);if(!u)return;
  const info=getUpgradeBulkInfo(u);
@@ -9234,6 +9436,10 @@ function renderNgPlusAndEndgameExtras(){
      <div><strong style="font-size:11px">🚀 Zeitsprung-Start (St. ${tu.startStage||0})</strong><div class="small">Startet nach Prestige &amp; NG+ auf Stufe ${1+(tu.startStage||0)*5}</div></div>
      <button type="button" class="buy ${tPts>=(1+(tu.startStage||0))?'':'locked'}" data-trans-buy="startStage" style="width:auto;margin:0;padding:6px 10px;font-size:10px">${1+(tu.startStage||0)} TP</button>
     </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+     <div><strong style="font-size:11px">⚡ Ewige AP (St. ${tu.ap||0}/4)</strong><div class="small">+1 maximale Aktionspunkte dauerhaft</div></div>
+     <button type="button" class="buy ${(tu.ap||0)>=4||tPts<(1+(tu.ap||0))?'locked':''}" data-trans-buy="ap" style="width:auto;margin:0;padding:6px 10px;font-size:10px" ${(tu.ap||0)>=4?'disabled':''}>${(tu.ap||0)>=4?'MAX':`${1+(tu.ap||0)} TP`}</button>
+    </div>
    </div>
   `;
   shopCard.querySelectorAll('[data-trans-buy]').forEach(b=>{
@@ -9347,6 +9553,7 @@ function render(){
  if(Math.abs(state.essence-displayedEssence)<1.5)displayedEssence=state.essence;
  setText('gold',fmt(displayedGold));setText('essence',fmt(displayedEssence));setText('echoes',fmt(state.echoes));checkTitleUnlocks();
  state.characterTitle=resolveCharacterTitle();
+ document.body.dataset.activeTitle=state.selectedTitle||'stormborn';
  if((state.ngPlusCount||0)>0){
   $('characterTitleDisplay').innerHTML=`${state.characterTitle}<span class="urgent-emblem-pill">👑 NG+${state.ngPlusCount}</span>`;
  }else{
@@ -9605,7 +9812,7 @@ function render(){
   let c=bInfo.cost,l=state.upgrades[u.id],can=bInfo.can;
   const refLvl=getUpgradeRefinement(u.id),refCost=getUpgradeRefinementCost(u.id),canRef=(state.mirrorShards||0)>=refCost&&refLvl<10;
   const cardEl=$('up-card-'+u.id),lvlEl=$('up-lvl-'+u.id),btnEl=$('up-btn-'+u.id),refEl=$('up-ref-'+u.id);
-  if(cardEl)cardEl.classList.toggle('upgrade-milestone-100',l>=100);
+  if(cardEl){cardEl.classList.toggle('upgrade-milestone-100',l>=100&&l<500);cardEl.classList.toggle('upgrade-milestone-500',l>=500);}
   const spdExtra=(u.id==='speed'&&getRawAttackSpeed()>6.0)?` · ⚡Übertempo +${Math.round((getSpeedOverdriveMult()-1)*100)}% DMG`:'';
   if(lvlEl)lvlEl.textContent='Rang '+l+(refLvl>0?` · ✦${refLvl} (+${refLvl*20}%)`:'')+spdExtra;
   const cntTag=(state.buyMult&&state.buyMult!=='1')?` (+${bInfo.count})`:'';
@@ -9793,7 +10000,9 @@ function render(){
    lineEl.classList.toggle('maxed',maxed);
   }
  });
- setText('constellationSummaryTag',`${totalConstStars} / 15 Sterne entzündet`);
+ setText('constellationSummaryTag',totalConstStars>=15?'👑 15 / 15 · STERNBILD-RESONANZ':'`${totalConstStars} / 15 Sterne entzündet`'.replace(/`/g,''));
+ const cMapWrap=document.querySelector('.constellation-map-wrap');
+ if(cMapWrap)cMapWrap.classList.toggle('all-maxed-gold',totalConstStars>=15);
  renderGodTournamentCard();
  if($('collectAllReadyBtn'))$('collectAllReadyBtn').classList.toggle('ready',hasAnythingToCollect());
  renderNgPlusCard();
@@ -10588,7 +10797,7 @@ function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw)
   state.nsfw.tension=5;
   state.actionPoints={val:getMaxActionPoints(),max:getMaxActionPoints(),lastRegenAt:Date.now()};
   setTimeout(()=>toast('🌙 Schlaf-Modus: Vaelith ist über Nacht voll erholt (100% Hygiene, 4/4 AP)!'),1200);
- }const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;if(rawElapsed>=10&&(offGold>0||offEss>0)){state.gold+=offGold;state.essence+=offEss;const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
+ }const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;let offEchoes=offCalc.bonusEchoes||0;let offShards=offCalc.bonusShards||0;if(rawElapsed>=10&&(offGold>0||offEss>0||offEchoes>0||offShards>0)){state.gold+=offGold;state.essence+=offEss;if(offEchoes>0){state.echoes+=offEchoes;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+offEchoes;}if(offShards>0){state.mirrorShards=(Number(state.mirrorShards)||0)+offShards;}const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
 
 // === VAELITHS IMPERIUM / BUSINESS SYSTEM (ANZUG, DOMINANZ, ANSAGE, IMMOBILIEN & SCHWARZMARKT) ===
 const businessArtPools={
@@ -11021,17 +11230,28 @@ function claimDailySyndicateDividend(){
  save();
 }
 
+function getEmergencyApMaxUses(){
+ return state.penthouseOwned?2:1;
+}
+function getEmergencyApUsesToday(){
+ const today=getLocalYYYYMMDD();
+ if(state.lastEmergencyApDate!==today)return 0;
+ return Math.max(1,Number(state.emergencyApUsesToday)||1);
+}
 function buyEmergencyApPotion(){
  const today=getLocalYYYYMMDD();
- if(state.lastEmergencyApDate===today){toast('✓ Der AP-Notfall-Trank wurde heute bereits genutzt.');return;}
+ const maxUses=getEmergencyApMaxUses();
+ const used=getEmergencyApUsesToday();
+ if(used>=maxUses){toast(`✓ Der AP-Notfall-Trank wurde heute bereits ${maxUses}x genutzt.`);return;}
  const cost=Math.max(2500,Math.floor(state.gold*0.15));
  if(state.gold<cost){toast(`Noch nicht genug Gold (${fmt(cost)} benötigt)`);return;}
  state.gold-=cost;
  state.lastEmergencyApDate=today;
+ state.emergencyApUsesToday=used+1;
  const ap=ensureActionPoints();
  ap.val=Math.min(ap.max+2,ap.val+2);
  playSound('upgrade');
- toast(`🧪 AP-Notfall-Trank getrunken! +2 Aktionspunkte (${ap.val}/${ap.max} AP)`);
+ toast(`🧪 AP-Notfall-Trank (${used+1}/${maxUses}) getrunken! +2 Aktionspunkte (${ap.val}/${ap.max} AP)`);
  renderBusinessPage(true);
  render();
  save();
@@ -11061,8 +11281,8 @@ function renderBizOpsExtraCard(){
     <button type="button" class="primary" id="claimDividendBtn" style="width:auto;padding:6px 10px;font-size:10px" ${divClaimed?'disabled':''}>${divClaimed?'✓ Heute abgeholt':'🎁 Abholen'}</button>
    </div>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(10,6,18,0.65)">
-    <div><strong style="font-size:11px">🧪 AP-Notfall-Trank (1x täglich)</strong><div class="small">Gewährt sofort +2 Aktionspunkte</div></div>
-    <button type="button" class="buy ${state.lastEmergencyApDate===today?'locked':''}" id="buyEmergencyApBtn" style="width:auto;margin:0;padding:6px 10px;font-size:10px" ${state.lastEmergencyApDate===today?'disabled':''}>${state.lastEmergencyApDate===today?'✓ Heute genutzt':`◈ ${fmt(Math.max(2500,Math.floor(state.gold*0.15)))} Gold`}</button>
+    <div><strong style="font-size:11px">🧪 AP-Notfall-Trank (${getEmergencyApUsesToday()}/${getEmergencyApMaxUses()} täglich${phOwned?' · Penthouse':''})</strong><div class="small">Gewährt sofort +2 Aktionspunkte</div></div>
+    <button type="button" class="buy ${getEmergencyApUsesToday()>=getEmergencyApMaxUses()?'locked':''}" id="buyEmergencyApBtn" style="width:auto;margin:0;padding:6px 10px;font-size:10px" ${getEmergencyApUsesToday()>=getEmergencyApMaxUses()?'disabled':''}>${getEmergencyApUsesToday()>=getEmergencyApMaxUses()?'✓ Limit erreicht':`◈ ${fmt(Math.max(2500,Math.floor(state.gold*0.15)))} Gold`}</button>
    </div>
   </div>
  `;
@@ -11498,6 +11718,114 @@ function syncCompactSocialAndMasterpiece(){
 if($('toggleCompactSocialBtn'))$('toggleCompactSocialBtn').onclick=()=>{
  state.compactSocial=!state.compactSocial;
  syncCompactSocialAndMasterpiece();
+
+function syncMinimalCombatlogUI(){
+ const mc=Boolean(state.minimalCombatLog);
+ document.body.classList.toggle('minimal-combatlog',mc);
+ if($('toggleMinimalCombatlogBtn'))$('toggleMinimalCombatlogBtn').textContent=mc?'💬 Kampflog-Stil: Minimal':'💬 Kampflog-Stil: Standard';
+ if($('minimalCombatlogStatusBadge')){
+  $('minimalCombatlogStatusBadge').textContent=mc?'Minimal':'Standard';
+  $('minimalCombatlogStatusBadge').style.color=mc?'#9ff0c2':'var(--muted)';
+ }
+}
+if($('toggleMinimalCombatlogBtn'))$('toggleMinimalCombatlogBtn').onclick=()=>{
+ state.minimalCombatLog=!state.minimalCombatLog;
+ syncMinimalCombatlogUI();
+
+// #689: Einstellungs-Suchfilter Schnell-Löschen (✕)
+if($('settingsSearchInput')&&$('clearSettingsSearchBtn')){
+ const inp=$('settingsSearchInput'),clr=$('clearSettingsSearchBtn');
+ const runSettingsFilter=()=>{
+  const q=inp.value.trim().toLowerCase();
+  clr.classList.toggle('visible',q.length>0);
+  const cards=document.querySelectorAll('#page-settings .section > .card');
+  cards.forEach(c=>{
+   if(c.classList.contains('creator-card')){c.style.display='';return;}
+   if(!q){c.style.display='';return;}
+   const match=c.textContent.toLowerCase().includes(q);
+   c.style.display=match?'':'none';
+   if(match){
+    const body=c.querySelector('.settings-acc-body');
+    if(body)body.classList.add('open');
+   }
+  });
+ };
+ inp.addEventListener('input',runSettingsFilter);
+ clr.onclick=()=>{inp.value='';runSettingsFilter();inp.focus();};
+}
+
+// #690: Kampflog-Filter (Nur wichtige Drops)
+function syncCombatlogFilterUI(){
+ const fo=Boolean(state.combatlogImportantOnly);
+ if($('toggleCombatlogFilterBtn'))$('toggleCombatlogFilterBtn').textContent=fo?'🎯 Filter: Nur Drops':'🎯 Filter: Alle';
+}
+if($('toggleCombatlogFilterBtn'))$('toggleCombatlogFilterBtn').onclick=()=>{
+ state.combatlogImportantOnly=!state.combatlogImportantOnly;
+ syncCombatlogFilterUI();
+ save();
+ toast(state.combatlogImportantOnly?'🎯 Kampflog zeigt nur noch wichtige Drops & Bosse':'💬 Kampflog zeigt wieder alle Meldungen');
+};
+syncCombatlogFilterUI();
+
+// #691: Meisterwerk-Modus Porträt-Wechsel
+if($('cycleMasterpiecePortraitBtn'))$('cycleMasterpiecePortraitBtn').onclick=()=>{
+ const order=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4'];
+ if(state.customPortraitData)order.push('custom');
+ const curIdx=order.indexOf(state.portraitMode||'vaelith_png');
+ const nextMode=order[(curIdx+1)%order.length];
+ state.portraitMode=nextMode;
+ if($('portraitPresetSelect'))$('portraitPresetSelect').value=nextMode;
+ refreshCharacterImage();
+ syncFrameAndAtmosphereUI();
+ save();
+ const pObj=portraitPresetMap[nextMode];
+ toast('🖼 '+(pObj?pObj.label:'Eigenes Bild'));
+};
+
+// #692: Kompakte Ansicht Auto-Erkennung für schmale Displays (<400px)
+function applyAutoCompactSocialIfNeeded(){
+ const autoOn=Boolean(state.autoCompactSocial);
+ if($('toggleAutoCompactSocialBtn'))$('toggleAutoCompactSocialBtn').textContent=autoOn?'📱 Auto-Kompakt (Schmale Displays): An':'📱 Auto-Kompakt (Schmale Displays): Aus';
+ if($('autoCompactSocialBadge')){
+  $('autoCompactSocialBadge').textContent=autoOn?'Aktiv':'Aus';
+  $('autoCompactSocialBadge').style.color=autoOn?'#9ff0c2':'var(--muted)';
+ }
+ if(autoOn && window.innerWidth<400 && !state.compactSocial){
+  state.compactSocial=true;
+  syncCompactSocialAndMasterpiece();
+ }
+}
+if($('toggleAutoCompactSocialBtn'))$('toggleAutoCompactSocialBtn').onclick=()=>{
+ state.autoCompactSocial=!state.autoCompactSocial;
+ applyAutoCompactSocialIfNeeded();
+ save();
+ toast(state.autoCompactSocial?'📱 Auto-Kompakt für schmale Displays aktiviert':'📱 Auto-Kompakt deaktiviert');
+};
+applyAutoCompactSocialIfNeeded();
+window.addEventListener('resize',applyAutoCompactSocialIfNeeded);
+
+ save();
+ toast(state.minimalCombatLog?'💬 Kampflog-Stil: Minimal aktiv':'💬 Kampflog-Stil: Standard aktiv');
+};
+syncMinimalCombatlogUI();
+
+if($('settingsSearchInput')){
+ $('settingsSearchInput').addEventListener('input',()=>{
+  const q=$('settingsSearchInput').value.trim().toLowerCase();
+  const cards=document.querySelectorAll('#page-settings .section > .card');
+  cards.forEach(c=>{
+   if(c.classList.contains('creator-card')){c.style.display='';return;}
+   if(!q){c.style.display='';return;}
+   const match=c.textContent.toLowerCase().includes(q);
+   c.style.display=match?'':'none';
+   if(match){
+    const body=c.querySelector('.settings-acc-body');
+    if(body)body.classList.add('open');
+   }
+  });
+ });
+}
+
 
 if($('nharakAuraSelect')){
  $('nharakAuraSelect').value=state.nharakAuraColor||'auto';
@@ -12238,6 +12566,12 @@ function triggerArenaAttackAnim(dmg,isCrit,isWrath,isChain,isLyseraCombo=false,l
    heavy:over
   });
   if(arenaState.slashes.length>4)arenaState.slashes.shift();
+ }
+ arenaState.totalArenaStrikes=(arenaState.totalArenaStrikes||0)+1;
+ if((Number(state.ngPlusCount)||0)>=4 && arenaState.totalArenaStrikes%10===0){
+  if(!arenaState.starRunes)arenaState.starRunes=[];
+  arenaState.starRunes.push({x:tx+(Math.random()-.5)*40,y:ty-24+(Math.random()-.5)*28,alpha:1.0,rot:Math.random()*Math.PI});
+  if(arenaState.starRunes.length>5)arenaState.starRunes.shift();
  }
 
  // Direkter Blitzstrahl (bei Göttlicher Spährenentfaltung doppelt verflochten, extrem stark & direkt aus ihrer Hand-Sphäre)
@@ -13065,7 +13399,8 @@ function drawAnimatedVaelithFighter(ctx,time,accent,coreCol,over){
    auto:{v:'#c28aff',d:'#7e22ce',l:'#e9d5ff'},
    cyan:{v:'#38bdf8',d:'#0369a1',l:'#e0f2fe'},
    gold:{v:'#ffd166',d:'#b45309',l:'#fef3c7'},
-   crimson:{v:'#ff2a55',d:'#9f1239',l:'#ffe4e6'}
+   crimson:{v:'#ff2a55',d:'#9f1239',l:'#ffe4e6'},
+   void_shadow:{v:'#7c3aed',d:'#1e1b4b',l:'#c4b5fd'}
   }[nColMode]||{v:'#c28aff',d:'#7e22ce',l:'#e9d5ff'};
   const nharakViolet=nPal.v;
   const nharakDeep=nPal.d;
@@ -13319,6 +13654,22 @@ function drawAnimatedVaelithFighter(ctx,time,accent,coreCol,over){
   }
  }
 
+ // #608: Donnerschlag-Tempo-Aura bei Angriffstempo > 10.0 AS
+ if(typeof getRawAttackSpeed==='function'&&getRawAttackSpeed()>10.0){
+  ctx.save();
+  ctx.strokeStyle='#8fe8ff';
+  ctx.lineWidth=1.1;
+  ctx.globalAlpha=0.38+Math.sin(time*14)*0.16;
+  for(let s=0;s<3;s++){
+   const sy=-18-s*26+Math.sin(time*10+s)*4;
+   const sxOff=Math.sin(time*16+s*2)*8;
+   ctx.beginPath();
+   ctx.moveTo(-22+sxOff,sy);
+   ctx.quadraticCurveTo(0,sy-5,22-sxOff,sy+2);
+   ctx.stroke();
+  }
+  ctx.restore();
+ }
  ctx.restore();
 }
 
@@ -13903,6 +14254,29 @@ function initCombatArenaLoop(){
     drawRegularEnemy(ctx,info.regSkin,time,arenaState.eHitAnim,accent);
    }
 
+   // #625: Draw Transcendent Star Runes (NG+ #4+)
+   if(arenaState.starRunes){
+    for(let i=arenaState.starRunes.length-1;i>=0;i--){
+     const sr=arenaState.starRunes[i];
+     sr.alpha-=0.025;
+     sr.rot+=0.04;
+     if(sr.alpha<=0){arenaState.starRunes.splice(i,1);continue;}
+     ctx.save();
+     ctx.translate(sr.x,sr.y);
+     ctx.rotate(sr.rot);
+     ctx.globalAlpha=sr.alpha;
+     ctx.strokeStyle='#ffd166';
+     ctx.lineWidth=1.4;
+     ctx.beginPath();
+     for(let k=0;k<4;k++){
+      const ang=(k*Math.PI)/2;
+      ctx.moveTo(Math.cos(ang)*-9,Math.sin(ang)*-9);
+      ctx.lineTo(Math.cos(ang)*9,Math.sin(ang)*9);
+     }
+     ctx.stroke();
+     ctx.restore();
+    }
+   }
    // Draw flying Crescent Sword-Waves (Schwertwellen)
    for(let i=arenaState.slashes.length-1;i>=0;i--){
     const sl=arenaState.slashes[i];
@@ -14126,7 +14500,9 @@ const changelogHistoryData=[
    'Imperiums-Monopol-Bonus (#280) & Ein-Klick-Sammel-Button (#289): +50 % auf alle Business-Einnahmen bei 4 eroberten Bezirken sowie ein Sammel-Button im Header für Dividende, Expedition & Tribut.',
    'Kompakte Buff-Fortschrittsbalken (#291) & Thunderborn Legenden-Zertifikat (#300): Live-Zeitbalken unter den Buff-Pillen und eine vollständige Reise-Übersicht im Prestige-Tab.',
    'Souveränitäts-Schwur (#388), Sanfter Herzschlag im Gemach (#387), Kompakte Business/Lounge-Ansicht (#397) & Meisterwerk-Modus (#400): Neuer Endgame-Titel „Urgöttin von Himmel & Unterwelt“, sanfter Puls-Effekt unter 20 % Spannung, kompakte Darstellung sowie ein Augen-Button zum Ausblenden des HUDs.',
-   'Upgrade-Meilenstein-Glanz ab Rang 100 (#427), Nharak Waffen-Aura-Farbwahl (#430), Himmels-Belagerungs-Truhen ab Stufe 100–200 (#455), Gemach-Kamin-Knistern (#472) & täglicher AP-Notfall-Trank im Business (#486).'
+   'Upgrade-Meilenstein-Glanz ab Rang 100 (#427), Nharak Waffen-Aura-Farbwahl (#430), Himmels-Belagerungs-Truhen ab Stufe 100–200 (#455), Gemach-Kamin-Knistern (#472) & täglicher AP-Notfall-Trank im Business (#486).',
+   'Offline-Echo-Sammler ab NG+ #1 (#540), AP-Notfall-Trank-Vorrat 2x täglich bei Penthouse-Besitz (#576), Einstellungs-Suchfilter (#595) & Kampflog-Stil „Minimal“ (#598).',
+   'Urgöttin-Upgrade-Rahmen ab Rang 500 (#626), Tempo-Aura >10 AS (#608), Transzendenter Sternen-Hieb NG+ #4+ (#625), 15/15 Sternbild-Gold-Resonanz (#634), Ewige AP im NG+ Shop (#638), 24h Offline-Spiegelscherbe (#640), Nharak Leeren-Schatten-Aura (#643), Sternennacht-Laternen & Samt-Vorhang (#667/#668), Kirschblüten-Licht (#669), Gold-Logo bei Souveränitäts-Schwur (#686) sowie Such-Löschen, Drop-Filter, Auto-Kompakt, Meisterwerk-Porträtwechsel & Kampflog-Farbakzente (#689–#698).'
   ]
  },
  {
@@ -14640,11 +15016,13 @@ function calculateOfflineEarnings(totalElapsedSec){
  const baseEss=Math.floor(baseSec*(farmInfo.essPerSec||0)*rate);
  const extEss=Math.floor(extSec*(farmInfo.essPerSec||0)*rate*0.20);
  const estKills=Math.max(1,Math.floor(((baseSec+extSec*0.20)*0.65)/Math.max(0.25,farmInfo.clearTimeSec||1)));
+ const bonusEchoes=((Number(state.ngPlusCount)||0)>=1 && totalSec>=12*3600)?1:0;
+ const bonusShards=((Number(state.ngPlusCount)||0)>=1 && totalSec>=24*3600)?1:0;
  return {
   totalSec,baseSec,extSec,
   baseGold,extGold,totalGold:baseGold+extGold,
   baseEss,extEss,totalEss:baseEss+extEss,
-  estKills,farmStage:farmInfo.stage,farmInfo
+  bonusEchoes,bonusShards,estKills,farmStage:farmInfo.stage,farmInfo
  };
 }
 const offlineVaeArtworks=[
@@ -14691,7 +15069,7 @@ function openOfflineWelcomeModal(calcOrSec,isTestPreview=false){
   <div class="hall-of-fame-grid" style="margin-top:8px">
    <div class="hof-stat-box"><div class="hof-stat-label">◈ Erbeutetes Gold</div><div class="hof-stat-val" style="color:#ffd166">+${fmt(data.totalGold)}</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">ϟ Blitzessenz</div><div class="hof-stat-val" style="color:var(--pink)">+${fmt(data.totalEss)}</div></div>
-   <div class="hof-stat-box"><div class="hof-stat-label">⚔ Besiegte Schatten</div><div class="hof-stat-val">+${fmt(data.estKills)}</div></div>
+   <div class="hof-stat-box ${(data.bonusEchoes>0||data.bonusShards>0)?'offline-echo-highlight':''}"><div class="hof-stat-label">⚔ Schatten &amp; NG+-Schätze</div><div class="hof-stat-val">+${fmt(data.estKills)}${data.bonusEchoes>0?` · <span style="color:#ffd166">+${data.bonusEchoes} Echo</span>`:''}${data.bonusShards>0?` · <span style="color:#ff8fa3">+${data.bonusShards} Scherbe</span>`:''}</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">🏔 Farm-Stufe</div><div class="hof-stat-val">Stufe ${data.farmStage}</div></div>
   </div>
   <div class="daily-status-banner" style="margin-top:8px;margin-bottom:0;padding:8px 10px;border-color:${hasExt?'#ffd16688':'var(--line)'}">
