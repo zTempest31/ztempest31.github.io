@@ -4056,18 +4056,158 @@ body.lounge-chill-mode[data-lounge-atmo="morning"]{
  margin:8px 0;
 }
 
+
+/* === V0.8.0 PATCH (#387, #388, #397, #400) === */
+/* #387: Privates Gemach: Sanfter Herzschlag-Modus bei Spannung < 20% */
+@keyframes gemachHeartbeatFrame{
+ 0%,100%{
+  box-shadow:0 10px 26px rgba(0, 0, 0, 0.72), 0 0 14px rgba(251, 113, 133, 0.25), inset 0 0 18px rgba(251, 113, 133, 0.14);
+  transform:scale(1);
+ }
+ 18%{
+  box-shadow:0 10px 30px rgba(0, 0, 0, 0.75), 0 0 28px rgba(244, 63, 94, 0.58), inset 0 0 26px rgba(251, 113, 133, 0.30);
+  transform:scale(1.008);
+ }
+ 36%{
+  box-shadow:0 10px 26px rgba(0, 0, 0, 0.72), 0 0 16px rgba(251, 113, 133, 0.28), inset 0 0 18px rgba(251, 113, 133, 0.15);
+  transform:scale(1);
+ }
+ 52%{
+  box-shadow:0 10px 28px rgba(0, 0, 0, 0.75), 0 0 24px rgba(244, 63, 94, 0.48), inset 0 0 22px rgba(251, 113, 133, 0.24);
+  transform:scale(1.005);
+ }
+}
+.nsfw-stage-frame.heartbeat-calm{
+ animation:gemachHeartbeatFrame 2.6s ease-in-out infinite;
+ border-color:#fda4af!important;
+}
+
+/* #397: Kompakte Ansicht für Business & Lounge */
+body.compact-social-mode #page-lounge .section,
+body.compact-social-mode #page-business .section{
+ padding-top:10px!important;
+}
+body.compact-social-mode .lounge-stage-frame,
+body.compact-social-mode .nsfw-stage-frame,
+body.compact-social-mode .biz-stage-frame{
+ max-height:280px!important;
+ aspect-ratio:4/3.1!important;
+}
+body.compact-social-mode .lounge-activity-grid,
+body.compact-social-mode .nsfw-activity-grid,
+body.compact-social-mode .biz-grid,
+body.compact-social-mode .district-grid{
+ gap:6px!important;
+ margin-top:7px!important;
+}
+body.compact-social-mode .lounge-act-card,
+body.compact-social-mode .nsfw-act-card,
+body.compact-social-mode .biz-card,
+body.compact-social-mode .district-card{
+ padding:8px!important;
+}
+body.compact-social-mode .lounge-act-desc,
+body.compact-social-mode .nsfw-act-desc,
+body.compact-social-mode .biz-card-desc{
+ margin:4px 0!important;
+ font-size:9.2px!important;
+}
+
+/* #400: Thunderborn „Meisterwerk-Modus“ (HUD ausblenden für reines Porträt & Effekte im Vollbild) */
+body.masterpiece-hud-hidden header,
+body.masterpiece-hud-hidden .resources,
+body.masterpiece-hud-hidden .tabs,
+body.masterpiece-hud-hidden .hero-top,
+body.masterpiece-hud-hidden .hero-bottom,
+body.masterpiece-hud-hidden .combatlog,
+body.masterpiece-hud-hidden .vaelith-mood-bar,
+body.masterpiece-hud-hidden #page-battle .section{
+ display:none!important;
+}
+body.masterpiece-hud-hidden #page-battle{
+ display:block!important;
+}
+body.masterpiece-hud-hidden .hero{
+ margin:0!important;
+ border-radius:0!important;
+ border:0!important;
+ min-height:100vh!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+body.masterpiece-hud-hidden .character{
+ height:340px!important;
+ transform:scale(1.38);
+}
+.masterpiece-exit-btn{
+ position:fixed;
+ top:max(16px, env(safe-area-inset-top));
+ right:16px;
+ z-index:999;
+ border:1px solid var(--fx-core);
+ background:rgba(10, 7, 20, 0.84);
+ backdrop-filter:blur(8px);
+ color:#ffffff;
+ border-radius:99px;
+ padding:7px 13px;
+ font-size:11px;
+ font-weight:800;
+ display:none;
+ align-items:center;
+ gap:5px;
+ box-shadow:0 0 18px var(--fx-main);
+}
+body.masterpiece-hud-hidden .masterpiece-exit-btn{
+ display:inline-flex;
+}
+
+
+/* === V0.8.0 PATCH (#427, #430, #455, #472, #486) === */
+/* #427: Upgrade-Meilenstein-Glanz ab Rang 100 */
+.card.upgrade-milestone-100{
+ border:1.5px solid #ffd166!important;
+ box-shadow:0 0 18px rgba(255, 209, 102, 0.28), inset 0 0 14px rgba(255, 209, 102, 0.12)!important;
+}
+.card.upgrade-milestone-100 .cardicon{
+ border:1px solid #ffd166;
+ color:#ffd166!important;
+ box-shadow:0 0 10px rgba(255, 209, 102, 0.35);
+}
+
+/* #472: Gemach-Kamin-Knistern (Visuell bei aktivem Abendrot-Licht) */
+@keyframes gemachHearthGlow{
+ 0%,100%{opacity:.55;transform:scaleY(1)}
+ 35%{opacity:.88;transform:scaleY(1.08)}
+ 70%{opacity:.65;transform:scaleY(.96)}
+}
+body[data-lounge-atmo="sunset"] .nsfw-stage-frame::after{
+ content:"";
+ position:absolute;
+ left:0;right:0;bottom:0;
+ height:34%;
+ pointer-events:none;
+ z-index:1;
+ background:radial-gradient(ellipse at 50% 100%, rgba(255, 138, 61, 0.45) 0%, rgba(244, 63, 94, 0.18) 48%, transparent 80%);
+ mix-blend-mode:screen;
+ transform-origin:bottom center;
+ animation:gemachHearthGlow 2.4s ease-in-out infinite;
+}
+
 </style>
 </head>
 <body>
 <audio id="ostAudio" src="OST/ost.mp3" preload="auto"></audio><audio id="ostAudioPhonk" src="OST/Phonk.mp3" preload="auto"></audio><audio id="ostAudio2" src="OST/ost2.mp3" preload="auto"></audio><audio id="ostAudio3" src="OST/ost3.mp3" preload="auto"></audio><audio id="ostAudioPhonkCalm" src="OST/Phonkcalm.mp3" preload="auto"></audio><audio id="ostAudioLounge" src="OST/Lounge.mp3" preload="auto"></audio>
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
+<button type="button" class="masterpiece-exit-btn" id="exitMasterpieceBtn">👁 HUD einblenden</button>
 <div class="app">
 <header>
  <div><div class="logo">THUNDERBORN</div><div class="subtitle">THE FORGOTTEN GODDESS</div></div>
  <div class="header-actions">
   <button class="collect-all-btn" id="collectAllReadyBtn" type="button" title="Alle fälligen Belohnungen (Tribut, Expedition, Dividende) auf einmal einsammeln"><span>🎁</span><span>Alles</span></button>
   <button class="daily-btn" id="dailyLoginBtn" type="button" title="Täglicher Tribut (Lokale Zeit)"><span>📅</span><span id="dailyBtnLabel">Login</span><i class="daily-dot"></i></button>
+  <button class="iconbtn" id="masterpieceModeBtn" type="button" title="Meisterwerk-Modus: HUD ausblenden &amp; Vaelith pur betrachten">👁</button>
   <button class="iconbtn" id="soundBtn" aria-label="Soundeffekte umschalten">♫</button>
  </div>
 </header>
@@ -4695,6 +4835,10 @@ body.lounge-chill-mode[data-lounge-atmo="morning"]{
   <div class="card" style="margin-top:10px" id="urgoddessTrialCard"></div>
  </div>
  <div class="section">
+  <div class="sectionhead"><h2>Himmels-Belagerungs-Meilensteine</h2><span class="small">Stufen-Truhen</span></div>
+  <div class="card" id="skySiegeMilestonesCard"></div>
+ </div>
+ <div class="section">
   <div class="sectionhead"><h2>Thunderborn Legenden-Zertifikat</h2><span class="small">Reise-Übersicht</span></div>
   <div class="card legend-cert-card" id="legendCertificateCard"></div>
  </div>
@@ -4878,6 +5022,14 @@ body.lounge-chill-mode[data-lounge-atmo="morning"]{
     <button class="secondary" id="toggleOledBlackBtn" type="button">🌑 OLED-Schwarz: Aus</button>
     <p class="setting-note">Setzt den Hintergrund auf tiefstes Schwarz (#000000) für maximalen Kontrast und minimalen Akkuverbrauch auf OLED-Displays.</p>
    </div>
+   <div class="settings-field" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+     <label for="toggleCompactSocialBtn" style="margin:0">📐 Kompakte Ansicht (Business &amp; Lounge)</label>
+     <span class="small" id="compactSocialStatusBadge" style="color:var(--muted)">Standard</span>
+    </div>
+    <button class="secondary" id="toggleCompactSocialBtn" type="button">📐 Business &amp; Lounge: Standard</button>
+    <p class="setting-note">Reduziert Bildhöhen und Abstände in Business, Lounge und Gemach für weniger Scrollen auf kleineren Smartphone-Displays.</p>
+   </div>
    </div>
   </div>
   <div class="card" style="margin-top:10px">
@@ -4933,6 +5085,15 @@ body.lounge-chill-mode[data-lounge-atmo="morning"]{
      <option value="custom" id="portraitCustomOption" disabled>Eigenes hochgeladenes Bild</option>
     </select>
    </div>
+    <div class="settings-field" style="margin:10px 0 8px">
+     <label for="nharakAuraSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">⚔ Nharak Waffen-Aura-Farbe (Kampfbühne)</label>
+     <select id="nharakAuraSelect" aria-label="Nharak Waffen-Aura-Farbe auswählen">
+      <option value="auto">✦ Standard (Elektro-Violett)</option>
+      <option value="cyan">💎 Äther-Cyan (#38bdf8)</option>
+      <option value="gold">👑 Souverän-Gold (#ffd166)</option>
+      <option value="crimson">🩸 Karmesin-Rot (#ff2a55)</option>
+     </select>
+    </div>
     <div class="settings-field" style="margin:10px 0 8px">
      <label for="portraitFrameSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">Porträt-Rahmen-Stil (7 Designs)</label>
      <select id="portraitFrameSelect" aria-label="Porträt-Rahmen-Stil auswählen">
@@ -5055,7 +5216,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -5078,7 +5239,8 @@ const titleData=[
  {id:'merciful',name:'Gnadenfunke der Ruinen',fxName:'Äther-Türkis & Saphir-Violett (#72efdd)',colors:{main:'#72efdd',mainName:'Äther-Türkis',sub:'#5e60ce',subName:'Saphir-Violett',core:'#ffffff',coreName:'Reinweiß'},desc:'Beruhigendes, leuchtendes Äther-Türkis für Blitze und Aura, kombiniert mit einem sanften saphir-violetten Schimmer.',unlock:()=>(state.mercyCount||0)>=3||state.unlockedTitles.includes('merciful'),condition:'Chroniken: 3x gnädig auf Sterbliche reagieren'},
  {id:'wrathful',name:'Zorniges Donnergericht',fxName:'Blutrot & Goldener Blitzkern (#ff1e42 / #ffd166)',colors:{main:'#ff1e42',mainName:'Gerichts-Blutrot',sub:'#590d22',subName:'Schwarzkarmesin',core:'#ffd166',coreName:'Gold-Blitzkern'},desc:'Besonderheit: Außen blutrote Zorn-Blitze, während das Innere jedes Blitzes (Blitz-Kern) in reinem Gold (#ffd166) statt Weiß aufleuchtet!',unlock:()=>(state.wrathCount||0)>=3||state.unlockedTitles.includes('wrathful'),condition:'Chroniken: 3x zornig auf Sterbliche reagieren'},
  {id:'tribut7',name:'Hüterin des Siebten Tributs',fxName:'Sonnen-Gold & Purpur-Magenta (#ffd166 / #b5179e)',colors:{main:'#ffd166',mainName:'Tribut-Gold',sub:'#b5179e',subName:'Purpur-Magenta',core:'#ffffff',coreName:'Reinweiß'},desc:'Zweifarbige 7-Tage-Aura: Goldene Hauptblitze und Ringe, unterlegt mit einem königlichen Purpur-Magenta-Schatten.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=7||state.dailyLogin.totalDays>=7))||state.unlockedTitles.includes('tribut7')),condition:'Tribut-Gewölbe: 7 Login-Tage erreichen'},
- {id:'tribut30',name:'Ewige Tribut-Souveränin',fxName:'Prisma-Türkis, Violett & Gold (#00f5d4 / #9b5de5)',colors:{main:'#00f5d4',mainName:'Prisma-Türkis',sub:'#9b5de5',subName:'Astral-Violett',core:'#ffffff',coreName:'Reinweiß'},desc:'Dreifarbige 30-Tage-Meisteraura: Prisma-Türkis für Aura & Ringe, Astral-Violett als Tiefen-Glow und gold-weiße Blitze.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=30||state.dailyLogin.totalDays>=30))||state.unlockedTitles.includes('tribut30')),condition:'Tribut-Gewölbe: 30 Login-Tage erreichen'}
+ {id:'tribut30',name:'Ewige Tribut-Souveränin',fxName:'Prisma-Türkis, Violett & Gold (#00f5d4 / #9b5de5)',colors:{main:'#00f5d4',mainName:'Prisma-Türkis',sub:'#9b5de5',subName:'Astral-Violett',core:'#ffffff',coreName:'Reinweiß'},desc:'Dreifarbige 30-Tage-Meisteraura: Prisma-Türkis für Aura & Ringe, Astral-Violett als Tiefen-Glow und gold-weiße Blitze.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=30||state.dailyLogin.totalDays>=30))||state.unlockedTitles.includes('tribut30')),condition:'Tribut-Gewölbe: 30 Login-Tage erreichen'},
+ {id:'sovereign_oath',name:'Urgöttin von Himmel & Unterwelt',fxName:'Kaiser-Gold, Purpur & Cyan (#ffd166 / #38bdf8)',colors:{main:'#ffd166',mainName:'Souverän-Gold',sub:'#7e22ce',subName:'Imperiums-Purpur',core:'#e0faff',coreName:'Himmels-Weiß'},desc:'Vaeliths Souveränitäts-Schwur: Vereint göttliche Harmonie und die Herrschaft über die Unterwelt in golden-purpurnen Blitzen.',unlock:()=>((typeof getVaelithTrustInfo==='function'&&getVaelithTrustInfo().pts>=100)&&Array.isArray(state.conqueredDistricts)&&state.conqueredDistricts.length>=4&&(Number(state.ngPlusCount)||0)>=1)||state.unlockedTitles.includes('sovereign_oath'),condition:'100 % Vertrauen, 4 Bezirke & Neues Spiel+ #1'}
 ];
 function allTitlesUnlocked(){
  return Array.isArray(state.unlockedTitles)&&titleData.every(t=>state.unlockedTitles.includes(t.id));
@@ -7466,6 +7628,8 @@ function renderNsfwPage(force=false){
  ensureNsfwState();
  renderVaelithTrustCard();
  renderMidnightGemachBox();
+ const curTension=Math.max(0,Math.min(100,Number(state.nsfw&&state.nsfw.tension)||50));
+ if($('nsfwStageFrame'))$('nsfwStageFrame').classList.toggle('heartbeat-calm',curTension<20);
  if($('gemachApBar'))$('gemachApBar').innerHTML=renderApBarHtml();
  const harmOnG=isInnerHarmonyActive();
  if($('gemachHarmonyPill')){$('gemachHarmonyPill').classList.toggle('active',harmOnG);$('gemachHarmonyPill').textContent=harmOnG?'⚖ Innere Harmonie: AKTIV (+20% auf alles)':'⚖ Innere Harmonie (Hygiene ≥65% & Spannung ≤35%)';}
@@ -8344,7 +8508,7 @@ function doPrestige(){let gain=prestigeGain();if(gain<1)return; if(!confirm('Ein
  state.echoes+=gain;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;state.reincarnations=(state.reincarnations||0)+1;state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8;state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');save()}
 let domBuilt=false;
 function buildInteractiveLists(){
- $('upgradeGrid').innerHTML=upgradeData.map(u=>`<div class="card"><div class="cardhead"><div class="cardicon">${u.icon}</div><div><div class="cardtitle">${u.name}</div><div class="level" id="up-lvl-${u.id}">Rang 0</div></div></div><div class="carddesc">${u.desc}<span class="stat-val-line"><br>${u.stat}</span></div><button class="buy" type="button" id="up-btn-${u.id}" data-up="${u.id}">⬡ 0 Gold</button><button class="refine-btn" type="button" id="up-ref-${u.id}" title="Mit Spiegelscherben dauerhaft veredeln (+20 % Grundwert pro Stufe, bleibt nach Prestige)">🪞 Veredeln ✦0/10 (1 Scherbe)</button></div>`).join('');
+ $('upgradeGrid').innerHTML=upgradeData.map(u=>`<div class="card" id="up-card-${u.id}"><div class="cardhead"><div class="cardicon">${u.icon}</div><div><div class="cardtitle">${u.name}</div><div class="level" id="up-lvl-${u.id}">Rang 0</div></div></div><div class="carddesc">${u.desc}<span class="stat-val-line"><br>${u.stat}</span></div><button class="buy" type="button" id="up-btn-${u.id}" data-up="${u.id}">⬡ 0 Gold</button><button class="refine-btn" type="button" id="up-ref-${u.id}" title="Mit Spiegelscherben dauerhaft veredeln (+20 % Grundwert pro Stufe, bleibt nach Prestige)">🪞 Veredeln ✦0/10 (1 Scherbe)</button></div>`).join('');
  $('skillList').innerHTML=skillData.map(s=>`<div class="listitem"><div class="skillrow"><div class="cardicon">${s.icon}</div><div><strong>${s.name}</strong><p>${s.desc}<span class="stat-val-line"><br>${s.stat}</span></p><div class="level" id="sk-lvl-${s.id}">Rang 0</div></div></div><button class="buy" type="button" id="sk-btn-${s.id}" data-skill="${s.id}">0 Essenz</button></div>`).join('');
  $('talentList').innerHTML=talentData.map(t=>`<div class="listitem"><div><strong id="tl-title-${t.id}">${t.icon} ${t.name} · Rang 0/${t.max}</strong><p>${t.desc}<span class="stat-val-line"><br>${t.stat}</span></p></div><button class="buy" type="button" id="tl-btn-${t.id}" style="width:auto;min-width:78px;margin:0" data-talent="${t.id}">0 Echos</button></div>`).join('');
  upgradeData.forEach(u=>{const b=$('up-btn-'+u.id);if(b)b.onclick=()=>buyUpgrade(u.id);const rb=$('up-ref-'+u.id);if(rb)rb.onclick=e=>refineUpgradeWithShard(u.id,e);});
@@ -8999,7 +9163,53 @@ function challengeUrgoddessTrial(){
  render();
  save();
 }
+
+const skySiegeChests=[
+ {stage:100,echoes:15,shards:2,label:'Tor der Wolkenzitadelle'},
+ {stage:125,echoes:25,shards:3,label:'Bastion der Seraphim'},
+ {stage:150,echoes:40,shards:4,label:'Schwelle des Zeitrisses'},
+ {stage:175,echoes:65,shards:5,label:'Allerheiligstes Vorhof'},
+ {stage:200,echoes:100,shards:8,label:'Aureons Thron-Zitadelle'}
+];
+function claimSkySiegeChest(st){
+ const chest=skySiegeChests.find(x=>x.stage===st);
+ if(!chest)return;
+ if(getHighestStage()<st){toast(`🔒 Erreiche zuerst Stufe ${st}!`);return;}
+ if(!Array.isArray(state.claimedSiegeStages))state.claimedSiegeStages=[];
+ if(state.claimedSiegeStages.includes(st))return;
+ state.claimedSiegeStages.push(st);
+ state.echoes+=chest.echoes;
+ state.mirrorShards=(Number(state.mirrorShards)||0)+chest.shards;
+ playSound('boss');
+ toast(`🏰 Belagerungs-Truhe (Stufe ${st}) geöffnet!\n+${chest.echoes} Ewigkeitsechos & +${chest.shards} Spiegelscherben!`);
+ render();
+ save();
+}
+function renderSkySiegeMilestones(){
+ const card=$('skySiegeMilestonesCard');
+ if(!card)return;
+ const hs=getHighestStage();
+ const claimed=Array.isArray(state.claimedSiegeStages)?state.claimedSiegeStages:[];
+ card.innerHTML=`
+  <p class="small" style="margin:0 0 8px">Einmalige Belagerungs-Truhen beim erstmaligen Erreichen hoher Gebietsstufen:</p>
+  <div style="display:flex;flex-direction:column;gap:6px">
+   ${skySiegeChests.map(c=>{
+    const isClaimed=claimed.includes(c.stage);
+    const unlocked=hs>=c.stage;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:rgba(10,6,18,0.6)">
+     <div><strong style="font-size:11px;color:${isClaimed?'var(--cyan)':'#ffd166'}">🏰 Stufe ${c.stage} · ${c.label}</strong><div class="small">+${c.echoes} Echos &amp; +${c.shards} Spiegelscherben</div></div>
+     <button type="button" class="buy ${isClaimed||!unlocked?'locked':''}" data-siege-claim="${c.stage}" style="width:auto;margin:0;padding:5px 9px;font-size:10px" ${isClaimed||!unlocked?'disabled':''}>${isClaimed?'✓ Geöffnet':(unlocked?'🎁 Öffnen':'🔒 St. '+c.stage)}</button>
+    </div>`;
+   }).join('')}
+  </div>
+ `;
+ card.querySelectorAll('[data-siege-claim]').forEach(b=>{
+  b.onclick=()=>claimSkySiegeChest(Number(b.dataset.siegeClaim));
+ });
+}
+
 function renderNgPlusAndEndgameExtras(){
+ renderSkySiegeMilestones();
  const ng=Number(state.ngPlusCount)||0;
  const tPts=Number(state.transcendencePts)||0;
  const tu=state.transUpgrades||{dmg:0,gold:0,startStage:0};
@@ -9394,7 +9604,8 @@ function render(){
   const bInfo=getUpgradeBulkInfo(u);
   let c=bInfo.cost,l=state.upgrades[u.id],can=bInfo.can;
   const refLvl=getUpgradeRefinement(u.id),refCost=getUpgradeRefinementCost(u.id),canRef=(state.mirrorShards||0)>=refCost&&refLvl<10;
-  const lvlEl=$('up-lvl-'+u.id),btnEl=$('up-btn-'+u.id),refEl=$('up-ref-'+u.id);
+  const cardEl=$('up-card-'+u.id),lvlEl=$('up-lvl-'+u.id),btnEl=$('up-btn-'+u.id),refEl=$('up-ref-'+u.id);
+  if(cardEl)cardEl.classList.toggle('upgrade-milestone-100',l>=100);
   const spdExtra=(u.id==='speed'&&getRawAttackSpeed()>6.0)?` · ⚡Übertempo +${Math.round((getSpeedOverdriveMult()-1)*100)}% DMG`:'';
   if(lvlEl)lvlEl.textContent='Rang '+l+(refLvl>0?` · ✦${refLvl} (+${refLvl*20}%)`:'')+spdExtra;
   const cntTag=(state.buyMult&&state.buyMult!=='1')?` (+${bInfo.count})`:'';
@@ -10809,6 +11020,23 @@ function claimDailySyndicateDividend(){
  render();
  save();
 }
+
+function buyEmergencyApPotion(){
+ const today=getLocalYYYYMMDD();
+ if(state.lastEmergencyApDate===today){toast('✓ Der AP-Notfall-Trank wurde heute bereits genutzt.');return;}
+ const cost=Math.max(2500,Math.floor(state.gold*0.15));
+ if(state.gold<cost){toast(`Noch nicht genug Gold (${fmt(cost)} benötigt)`);return;}
+ state.gold-=cost;
+ state.lastEmergencyApDate=today;
+ const ap=ensureActionPoints();
+ ap.val=Math.min(ap.max+2,ap.val+2);
+ playSound('upgrade');
+ toast(`🧪 AP-Notfall-Trank getrunken! +2 Aktionspunkte (${ap.val}/${ap.max} AP)`);
+ renderBusinessPage(true);
+ render();
+ save();
+}
+
 function renderBizOpsExtraCard(){
  const card=$('bizOpsExtraCard');
  if(!card)return;
@@ -10832,11 +11060,16 @@ function renderBizOpsExtraCard(){
     <div><strong style="font-size:11px">💰 Syndikats-Tresor-Dividende</strong><div class="small">Tägliche 5-Minuten-Sofort-Ausschüttung (0 AP)</div></div>
     <button type="button" class="primary" id="claimDividendBtn" style="width:auto;padding:6px 10px;font-size:10px" ${divClaimed?'disabled':''}>${divClaimed?'✓ Heute abgeholt':'🎁 Abholen'}</button>
    </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(10,6,18,0.65)">
+    <div><strong style="font-size:11px">🧪 AP-Notfall-Trank (1x täglich)</strong><div class="small">Gewährt sofort +2 Aktionspunkte</div></div>
+    <button type="button" class="buy ${state.lastEmergencyApDate===today?'locked':''}" id="buyEmergencyApBtn" style="width:auto;margin:0;padding:6px 10px;font-size:10px" ${state.lastEmergencyApDate===today?'disabled':''}>${state.lastEmergencyApDate===today?'✓ Heute genutzt':`◈ ${fmt(Math.max(2500,Math.floor(state.gold*0.15)))} Gold`}</button>
+   </div>
   </div>
  `;
  if($('buyPenthouseBtn'))$('buyPenthouseBtn').onclick=buyLuxuryPenthouse;
  if($('interrogateSpyBtn'))$('interrogateSpyBtn').onclick=interrogateCartelSpy;
  if($('claimDividendBtn'))$('claimDividendBtn').onclick=claimDailySyndicateDividend;
+ if($('buyEmergencyApBtn'))$('buyEmergencyApBtn').onclick=buyEmergencyApPotion;
 }
 
 function renderBusinessPage(force=false){
@@ -11252,6 +11485,40 @@ if($('portraitPresetSelect'))$('portraitPresetSelect').addEventListener('change'
  state.portraitMode=val;
  refreshCharacterImage();
  syncFrameAndAtmosphereUI();
+
+function syncCompactSocialAndMasterpiece(){
+ const cs=Boolean(state.compactSocial);
+ document.body.classList.toggle('compact-social-mode',cs);
+ if($('toggleCompactSocialBtn'))$('toggleCompactSocialBtn').textContent=cs?'📐 Business & Lounge: Kompakt':'📐 Business & Lounge: Standard';
+ if($('compactSocialStatusBadge')){
+  $('compactSocialStatusBadge').textContent=cs?'Kompakt':'Standard';
+  $('compactSocialStatusBadge').style.color=cs?'#9ff0c2':'var(--muted)';
+ }
+}
+if($('toggleCompactSocialBtn'))$('toggleCompactSocialBtn').onclick=()=>{
+ state.compactSocial=!state.compactSocial;
+ syncCompactSocialAndMasterpiece();
+
+if($('nharakAuraSelect')){
+ $('nharakAuraSelect').value=state.nharakAuraColor||'auto';
+ $('nharakAuraSelect').addEventListener('change',()=>{
+  state.nharakAuraColor=$('nharakAuraSelect').value||'auto';
+  save();
+  toast('⚔ Nharak Waffen-Aura aktualisiert');
+ });
+}
+
+ save();
+ toast(state.compactSocial?'📐 Kompakte Ansicht für Business & Lounge aktiv':'📐 Standard-Ansicht aktiv');
+};
+if($('masterpieceModeBtn'))$('masterpieceModeBtn').onclick=()=>{
+ document.body.classList.add('masterpiece-hud-hidden');
+};
+if($('exitMasterpieceBtn'))$('exitMasterpieceBtn').onclick=()=>{
+ document.body.classList.remove('masterpiece-hud-hidden');
+};
+syncCompactSocialAndMasterpiece();
+
  save();
  const pObj=portraitPresetMap[val];
  toast('Porträt gewechselt: '+(pObj?pObj.label:'Eigenes Bild'));
@@ -12793,9 +13060,16 @@ function drawAnimatedVaelithFighter(ctx,time,accent,coreCol,over){
  }else{
   // Schwert-Arm & NHARAK — 5-stufige Klingen-Evolution in kräftigem Lila (im Normalzustand & bei 1–4 Stacks)
   const bTier=getNharakEvolutionTier();
-  const nharakViolet='#c28aff';
-  const nharakDeep='#7e22ce';
-  const nharakLight='#e9d5ff';
+  const nColMode=state.nharakAuraColor||'auto';
+  const nPal={
+   auto:{v:'#c28aff',d:'#7e22ce',l:'#e9d5ff'},
+   cyan:{v:'#38bdf8',d:'#0369a1',l:'#e0f2fe'},
+   gold:{v:'#ffd166',d:'#b45309',l:'#fef3c7'},
+   crimson:{v:'#ff2a55',d:'#9f1239',l:'#ffe4e6'}
+  }[nColMode]||{v:'#c28aff',d:'#7e22ce',l:'#e9d5ff'};
+  const nharakViolet=nPal.v;
+  const nharakDeep=nPal.d;
+  const nharakLight=nPal.l;
   ctx.save();
   ctx.translate(3,-71+breath);
   let swingAngle=-0.32+Math.sin(time*3.2)*0.05;
@@ -13850,7 +14124,9 @@ const changelogHistoryData=[
    'Krit-Durchbruch-Cap (#246): Maximale kritische Trefferchance von 85 % auf 100 % angehoben.',
    'Lounge-Atmosphären-Wechsel (#269) & Kleiderschrank-Notizen (#273): Wähle zwischen Abendrot, Sternennacht und Morgensonne in der Zuflucht und erhalte persönliche Kommentare beim Porträt-Wechsel.',
    'Imperiums-Monopol-Bonus (#280) & Ein-Klick-Sammel-Button (#289): +50 % auf alle Business-Einnahmen bei 4 eroberten Bezirken sowie ein Sammel-Button im Header für Dividende, Expedition & Tribut.',
-   'Kompakte Buff-Fortschrittsbalken (#291) & Thunderborn Legenden-Zertifikat (#300): Live-Zeitbalken unter den Buff-Pillen und eine vollständige Reise-Übersicht im Prestige-Tab.'
+   'Kompakte Buff-Fortschrittsbalken (#291) & Thunderborn Legenden-Zertifikat (#300): Live-Zeitbalken unter den Buff-Pillen und eine vollständige Reise-Übersicht im Prestige-Tab.',
+   'Souveränitäts-Schwur (#388), Sanfter Herzschlag im Gemach (#387), Kompakte Business/Lounge-Ansicht (#397) & Meisterwerk-Modus (#400): Neuer Endgame-Titel „Urgöttin von Himmel & Unterwelt“, sanfter Puls-Effekt unter 20 % Spannung, kompakte Darstellung sowie ein Augen-Button zum Ausblenden des HUDs.',
+   'Upgrade-Meilenstein-Glanz ab Rang 100 (#427), Nharak Waffen-Aura-Farbwahl (#430), Himmels-Belagerungs-Truhen ab Stufe 100–200 (#455), Gemach-Kamin-Knistern (#472) & täglicher AP-Notfall-Trank im Business (#486).'
   ]
  },
  {
