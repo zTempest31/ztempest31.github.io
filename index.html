@@ -9896,6 +9896,7 @@ function getVaelithMoodQuote(){
 }
 
 
+
 // === #171 PERSÖNLICHE BEGRÜSSUNG NACH TAGESZEIT & #197 SMOOTH ROLL-UP ZÄHLER ===
 let displayedGold=0,displayedEssence=0;
 function getTimeOfDayGreeting(){
@@ -12072,7 +12073,16 @@ function renderBusinessPage(force=false){
  });
 }
 
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));if(typeof clearArenaAnimations==='function')clearArenaAnimations();const isGem=(b.dataset.page==='lounge'&&state.loungeSubtab==='gemach'&&isNsfwEnabled());document.body.classList.toggle('lounge-chill-mode',b.dataset.page==='lounge'&&!isGem);document.body.classList.toggle('nsfw-theme-mode',isGem);document.body.classList.toggle('business-theme-mode',b.dataset.page==='business');if(typeof updateOstForActiveTab==='function')updateOstForActiveTab(b.dataset.page);if(b.dataset.page==='lounge'){if(isGem){setNsfwScene('private',true);renderNsfwPage(true);}else{setLoungeScene('casual',true);renderLoungePage(true);}}if(b.dataset.page==='business'){setBusinessScene('suit',true);renderBusinessPage(true);}}));
+function scrollToTopOnTabSwitch(){
+ try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(_){window.scrollTo(0,0);}
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ const hud=$('floatingMiniHud');
+ const resBar=document.querySelector('.resources');
+ if(hud)hud.classList.remove('visible');
+ if(resBar)resBar.style.opacity='1';
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page));scrollToTopOnTabSwitch();if(typeof clearArenaAnimations==='function')clearArenaAnimations();const isGem=(b.dataset.page==='lounge'&&state.loungeSubtab==='gemach'&&isNsfwEnabled());document.body.classList.toggle('lounge-chill-mode',b.dataset.page==='lounge'&&!isGem);document.body.classList.toggle('nsfw-theme-mode',isGem);document.body.classList.toggle('business-theme-mode',b.dataset.page==='business');if(typeof updateOstForActiveTab==='function')updateOstForActiveTab(b.dataset.page);if(b.dataset.page==='lounge'){if(isGem){setNsfwScene('private',true);renderNsfwPage(true);}else{setLoungeScene('casual',true);renderLoungePage(true);}}if(b.dataset.page==='business'){setBusinessScene('suit',true);renderBusinessPage(true);}}));
 // Direct onclick handlers bound on persistent DOM buttons in buildInteractiveLists()
 $('prestigeBtn').onclick=doPrestige;
 if($('stageHoldToggleBtn'))$('stageHoldToggleBtn').onclick=()=>{
@@ -12189,6 +12199,7 @@ if($('overchargeBtn'))$('overchargeBtn').onclick=e=>{e.stopPropagation();activat
 if($('overchargeWrap'))$('overchargeWrap').onclick=()=>{if(((state.overchargeStacks||0)>=1||(state.overcharge||0)>=100)&&!isOvercharged())activateDivineDischarge()};
 const chooseCharacter=()=> $('characterUpload').click();
 $('portraitHitbox').addEventListener('click',chooseCharacter);
+
 $('characterUpload').addEventListener('change',event=>{
  const file=event.target.files&&event.target.files[0];if(!file)return;
  if(!file.type.startsWith('image/')){toast('Bitte eine Bilddatei auswählen.');return;}
@@ -13027,14 +13038,6 @@ function initBleachReiatsuCanvas(){
 }
 
 // === V0.8.1: #42 TAGESZEIT-BEGRÜSSUNGEN, #49 WUNSCHLISTE, #55 FENSTERREGEN, #57 SCHREIBTISCH-NOTIZEN, #60 STIMMUNGS-AURA, #91 PORTRÄT-PARTIKEL, #95 SCHWEBE-MINI-HUD & #98 ERWACHENS-SPLASH ===
-function getLoungeTimeOfDayGreeting(){
- const hr=new Date().getHours();
- if(hr>=5&&hr<11)return '☀️ Morgen-Pose: „Die ersten Sonnenstrahlen streifen Vaeliths Schultern, während sie sich streckt und ihren Morgentee genießt.“';
- if(hr>=11&&hr<17)return '🌤 Nachmittags-Pose: „Im warmen Tageslicht lehnt sich Vaelith entspannt zurück – fernab von jedem Schlachtfeld.“';
- if(hr>=17&&hr<22)return '🌅 Abend-Pose: „Im goldenen Abendrot legt Vaelith ihre letzten Rüstungsteile ab und genießt die Stille.“';
- return '🌙 Mitternachts-Pose: „Spät in der Nacht, wenn selbst die Sterne ruhen, gehört Vaeliths ungeteilte Aufmerksamkeit nur dir.“';
-}
-
 const vaelithWishlistItems=[
  {id:'wish_tea',icon:'🍵',title:'Sternenblüten-Tee aufbrühen',cond:()=>(Number(state.lounge?.hygiene)||0)>=65,rewardText:'+1 AP & +5 % Vertrauen',apply:()=>{const ap=ensureActionPoints();ap.val=Math.min(ap.max,ap.val+1);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
  {id:'wish_bath',icon:'🛁',title:'Erholsames Bad nach dem Kampf',cond:()=>(Number(state.lounge?.hygiene)||0)>=85,rewardText:'+120s Gold-Schub & +5 % Vertrauen',apply:()=>{state.gold+=Math.max(250,calcStageRewardsAndEfficiency(state.stage||1).goldPerSec*120);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
@@ -17126,7 +17129,7 @@ function setLoungeScene(poolName,forceDifferent=true){
   img.src=item.src;
  }
  setText('loungeCategoryBadge',item.badge);
-  setText('loungeCaptionText',poolName==='casual'?`${item.caption} · ${getLoungeTimeOfDayGreeting()}`:item.caption);
+  setText('loungeCaptionText',item.caption);
 }
 function triggerLoungeActivity(actId){
  ensureLoungeState();
