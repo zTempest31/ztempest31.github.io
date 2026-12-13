@@ -114,7 +114,7 @@ body.glitch-full:after{content:"";position:fixed;inset:0;z-index:999;pointer-eve
 .level{font-size:10px;color:#c5b0ff;margin-top:7px}
 .buy{width:100%;margin-top:10px;padding:9px 7px;border-radius:9px;border:1px solid #5c4786;background:linear-gradient(90deg,#38295b,#2b2045);font-weight:750;font-size:11px}
 .buy:disabled{opacity:.38;cursor:not-allowed}.buy.locked{opacity:.42;border-color:#42335b;background:linear-gradient(90deg,#251936,#1b1228);color:var(--muted)}.skillrow{display:flex;gap:10px;align-items:center;flex:1;min-width:0}.skillrow .carddesc{min-height:0;margin-top:4px}#skillList .listitem>.buy{width:96px;min-width:96px;flex-shrink:0;margin:0;text-align:center}
-.tabs{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(516px,calc(100% - 16px));padding:5px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:color-mix(in srgb, var(--panel) 88%, #05040a);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid color-mix(in srgb, var(--line) 85%, var(--violet));border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.78),inset 0 1px 0 rgba(255,255,255,0.06);z-index:10}
+.tabs{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(516px,calc(100% - 16px));padding:5px;display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:color-mix(in srgb, var(--panel) 88%, #05040a);border:1px solid color-mix(in srgb, var(--line) 85%, var(--violet));border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,0.78),inset 0 1px 0 rgba(255,255,255,0.06);z-index:10}
 .tab{position:relative;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:13px;padding:6px 2px 5px;font-size:7.8px;font-weight:700;letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:0;overflow:hidden;white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}.tab span{display:block;font-size:15.5px;line-height:1;margin:0 0 3px;pointer-events:none;transition:transform .2s ease}.tab.active{color:#ffffff;background:linear-gradient(180deg,color-mix(in srgb, var(--btn-bg1) 82%, var(--tab-active)),color-mix(in srgb, var(--panel2) 90%, #090612));border-color:color-mix(in srgb, var(--violet) 55%, var(--line));box-shadow:0 3px 12px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.12)}.tab.active span{transform:translateY(-0.5px)}
 .page{display:none}.page.active{display:block}
 .storybox{border:1px solid #37304f;border-radius:15px;background:linear-gradient(145deg,#1a1729,#101019);padding:15px;line-height:1.65;font-size:13px;color:#d4d1e6}.storybox em{color:#c8adff}.storybox h3{font-family:Georgia,serif;font-size:20px;margin:0 0 8px;color:#fff}
@@ -133,7 +133,7 @@ body.glitch-full:after{content:"";position:fixed;inset:0;z-index:999;pointer-eve
 .settings-field{margin:12px 0}.settings-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.settings-field input,.settings-field select{width:100%;border:1px solid var(--line);background:#100d18;color:var(--text);border-radius:10px;padding:11px;font:inherit}.settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.secondary{width:100%;border:1px solid #704a89;background:#25182f;border-radius:10px;padding:11px;font-weight:700;font-size:12px}.danger{border-color:#9e4968;background:#351522}.danger:disabled{opacity:.35}.setting-note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:7px}.reset-panel{display:none;margin-top:12px;padding:12px;border:1px solid #9e4968;border-radius:12px;background:#25121c}.reset-panel.open{display:block}
 
 /* Bild-Zuschneiden Dialog (Cropper Modal) */
-.cropper-modal{position:fixed;inset:0;background:#08070de6;backdrop-filter:blur(10px);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.cropper-modal{position:fixed;inset:0;background:#08070de6;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 .cropper-modal.open{display:flex}
 .cropper-card{background:linear-gradient(145deg,#1b1328,#100c18);border:1px solid #6b437c;border-radius:20px;max-width:380px;width:100%;padding:18px;box-shadow:0 12px 35px #000000a0,0 0 25px #c28aff25;text-align:center}
 .cropper-card h3{margin:0 0 6px;font-family:Georgia,serif;font-size:18px;color:#f7f0ff}
@@ -723,7 +723,7 @@ body.overcharge-active .reiatsu-screen-vignette{
   linear-gradient(180deg, rgba(2, 1, 6, 0.78) 0%, rgba(5, 2, 12, 0.22) 38%, rgba(5, 2, 12, 0.25) 68%, rgba(2, 1, 6, 0.84) 100%),
   radial-gradient(ellipse at 50% 38%, transparent 32%, rgba(2, 1, 6, 0.88) 100%);
  box-shadow:inset 0 28px 95px rgba(0,0,0,0.95), inset 0 0 120px rgba(0,0,0,0.92), inset 0 0 48px color-mix(in srgb, var(--fx-main) 38%, #000)!important;
- backdrop-filter:contrast(1.14) saturate(0.82);
+ 
 }
 body.overcharge-active .reiatsu-pressure{
  opacity:1!important;
@@ -1487,7 +1487,7 @@ body.simplified-stats .stat-val-line{
  position:fixed;
  inset:0;
  background:#07050ce8;
- backdrop-filter:blur(12px);
+ 
  z-index:110;
  display:none;
  align-items:center;
@@ -4703,12 +4703,12 @@ body.hide-mini-hud .floating-mini-hud{
 }
 
 
-/* === SCHLANKE THUNDERBORN-SCROLLLEISTE (WEBVIEW & DESKTOP) === */
-*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--violet) 65%, #2b2c43) rgba(8, 7, 16, 0.35);}
-::-webkit-scrollbar{width:5px;height:5px;}
-::-webkit-scrollbar-track{background:rgba(8, 7, 16, 0.35);border-radius:99px;}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg, var(--violet), var(--pink));border-radius:99px;box-shadow:0 0 8px color-mix(in srgb, var(--violet) 45%, transparent);}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg, var(--cyan), var(--violet));}
+/* === THUNDERBORN SCROLLLEISTE (WEBVIEW & DESKTOP) === */
+html,body,*,.info-modal-body{scrollbar-width:thin!important;scrollbar-color:#c28aff #141024!important;}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar,.info-modal-body::-webkit-scrollbar{width:8px!important;height:8px!important;-webkit-appearance:none!important;}
+html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,*::-webkit-scrollbar-track,.info-modal-body::-webkit-scrollbar-track{background:#120e20!important;border-radius:99px!important;}
+html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,*::-webkit-scrollbar-thumb,.info-modal-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet,#c28aff),var(--pink,#f0a0d8))!important;border-radius:99px!important;border:1px solid #ffffff44!important;}
+html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:hover,.info-modal-body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan,#8fe8ff),var(--violet,#c28aff))!important;}
 </style>
 </head>
 <body>
@@ -5091,7 +5091,7 @@ body.hide-mini-hud .floating-mini-hud{
      <div class="boss-intro-title" id="bossIntroTitle">KOLOSS I · VALGORTH</div>
      <div class="boss-intro-sub" id="bossIntroSub">Wandernder Fels-Titan</div>
     </div>
-    <canvas class="arena-canvas" id="combatArenaCanvas" width="680" height="244"></canvas>
+    <canvas class="arena-canvas" id="combatArenaCanvas" width="540" height="196"></canvas>
     <div class="arena-footer">
      <span id="arenaColossusHint">Schwachpunkt-Siegel aktiv</span>
      <button type="button" class="arena-weather-pill" id="arenaWeatherToggleBtn" title="Tageszeit &amp; Wetter in der Kampfbühne wechseln">🌙 Gewitternacht</button>
@@ -5459,7 +5459,6 @@ body.hide-mini-hud .floating-mini-hud{
    </div>
    <p class="setting-note">Exportiere deinen Fortschritt als JSON-Datei oder importiere einen zuvor exportierten Spielstand. Wenn dein letztes Backup länger als 7 Tage zurückliegt, erinnert dich ein roter Punkt am Einstellungs-Tab.</p>
    <div class="settings-actions" style="margin-top:12px"><button class="secondary" id="exportSaveBtn">↓ Spielstand exportieren</button><button class="secondary" id="importSaveBtn">↑ Spielstand importieren</button></div>
-   <div style="margin-top:8px"><button class="secondary" type="button" id="checkApkUpdateBtn">🔄 Automatische Update-Prüfung (APK)</button></div>
    <input id="saveImportFile" type="file" accept=".json,application/json" hidden>
   </div>
     <div class="card" style="margin-top:10px">
@@ -5892,19 +5891,7 @@ body.hide-mini-hud .floating-mini-hud{
 </div>
 
 
-<div class="info-modal" id="apkUpdateModal" role="dialog" aria-modal="true" aria-labelledby="apkUpdateModalTitle">
- <div class="info-modal-card">
-  <div class="info-modal-head">
-   <h3 id="apkUpdateModalTitle">⚡ Neues Thunderborn-Update verfügbar!</h3>
-   <button class="iconbtn" type="button" id="closeApkUpdateModalBtn" aria-label="Update-Fenster schließen" style="width:32px;height:32px">✕</button>
-  </div>
-  <div class="info-modal-body" id="apkUpdateModalBody" style="font-size:12px;line-height:1.55"></div>
-  <div class="settings-actions" style="margin-top:12px">
-   <button class="secondary" type="button" id="cancelApkUpdateBtn">Später</button>
-   <button class="primary" type="button" id="confirmApkUpdateDownloadBtn">⬇ Jetzt herunterladen</button>
-  </div>
- </div>
-</div>
+
 
 <div class="toast" id="toast"></div>
 </div>
@@ -13216,7 +13203,7 @@ function syncLoungeRainAndMoodUI(){
 function initPortraitParticles(){
  const canvas=$('portraitParticleCanvas');
  if(!canvas)return;
- const ctx=canvas.getContext('2d');
+ const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
  const particles=Array.from({length:22},()=>({
   x:Math.random()*220,
   y:Math.random()*220,
@@ -15141,7 +15128,7 @@ function executeColossusSigilBreak(targetSigil){
 function initCombatArenaLoop(){
  const canvas=$('combatArenaCanvas');
  if(!canvas)return;
- const ctx=canvas.getContext('2d');
+ const ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});
  const cw=canvas.width,ch=canvas.height;
 
  if($('cycleColossusBtn')){
@@ -15186,7 +15173,7 @@ function initCombatArenaLoop(){
 
  let lastArenaMs=0;
  function stepArena(nowMs){
-  const arenaFrameInterval=state.lowPowerMode?42:27; // Flüssige ~37 FPS ohne GPU-Überlastung auf der Kampfbühne
+  const arenaFrameInterval=state.lowPowerMode?33:16; // Volles Tempo (bis zu 60 FPS im Standardmodus, 30 FPS im Akku-Sparmodus)
   if(isArenaVisible() && (nowMs-lastArenaMs>=arenaFrameInterval)){
    lastArenaMs=nowMs;
    const now=Date.now();
@@ -15483,7 +15470,7 @@ function initCombatArenaLoop(){
    ctx.textAlign='center';
    for(let i=arenaState.dmgTexts.length-1;i>=0;i--){
     const d=arenaState.dmgTexts[i];
-    const dmgStepMult=state.lowPowerMode?1.15:0.58; // 30 FPS im Akku-Sparmodus, 60 FPS im Standardmodus
+    const dmgStepMult=state.lowPowerMode?1.15:0.62;
     d.y-=0.95*dmgStepMult;
     d.alpha-=0.024*dmgStepMult;
     if(d.alpha<=0){arenaState.dmgTexts.splice(i,1);continue;}
@@ -17810,95 +17797,6 @@ document.addEventListener('visibilitychange',()=>{
   syncOstUI();
   render();
  }
-});
-
-// === APK AUTOMATISCHE UPDATE-PRÜFUNG & BESTÄTIGUNGS-DOWNLOAD ===
-const APP_CURRENT_VERSION = '0.8.0';
-let pendingApkUpdateUrl = '';
-
-function getApkUpdateEndpoint(){
- const origin = (window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://ztempest31.github.io';
- const pathBase = (window.location && window.location.pathname) ? window.location.pathname.replace(/[^/]*$/, '') : '/';
- return origin + pathBase + 'version.json?t=' + Date.now();
-}
-
-function openApkUpdatePrompt(remoteVersion, notesText, apkUrl){
- pendingApkUpdateUrl = apkUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions';
- const body = $('apkUpdateModalBody');
- if(body){
-  body.innerHTML = `
-   <p style="margin:0 0 8px;color:var(--text)">Eine neue Version von <strong>Thunderborn</strong> wurde gefunden:</p>
-   <div style="padding:10px 12px;border-radius:11px;border:1px solid var(--violet);background:rgba(16,10,28,0.8);margin-bottom:8px">
-    <div>Aktuelle Version: <strong style="color:var(--muted)">${APP_CURRENT_VERSION}</strong></div>
-    <div>Neue Version: <strong style="color:#ffd166">${remoteVersion}</strong></div>
-   </div>
-   ${notesText ? `<p style="margin:0 0 8px;font-size:11px;color:var(--cyan)">${notesText}</p>` : ''}
-   <p style="margin:0;font-size:10.5px;color:var(--muted)">Möchtest du das Update jetzt herunterladen?</p>
-  `;
- }
- if($('apkUpdateModal')) $('apkUpdateModal').classList.add('open');
-}
-
-function closeApkUpdatePrompt(dismissVer){
- if($('apkUpdateModal')) $('apkUpdateModal').classList.remove('open');
- if(dismissVer) localStorage.setItem('thunderborn_dismissed_ver', String(dismissVer));
-}
-
-async function checkForApkUpdate(manualTrigger){
- if(!navigator.onLine){
-  if(manualTrigger) toast('📴 Kein Internet – Update-Prüfung nicht möglich');
-  return;
- }
- try{
-  const res = await fetch(getApkUpdateEndpoint(), { cache: 'no-store' });
-  if(!res.ok){
-   if(manualTrigger) toast('ℹ️ Keine version.json gefunden (GitHub Actions / Releases prüfen)');
-   return;
-  }
-  const data = await res.json();
-  const latestVer = String(data.version || '').trim();
-  const apkUrl = String(data.apkUrl || data.downloadUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions').trim();
-  const notes = String(data.notes || data.changelog || '').trim();
-  if(!latestVer || latestVer === APP_CURRENT_VERSION){
-   if(manualTrigger) toast(`✅ Du nutzt bereits die aktuelle Version (${APP_CURRENT_VERSION})`);
-   return;
-  }
-  const dismissed = localStorage.getItem('thunderborn_dismissed_ver') || '';
-  if(!manualTrigger && dismissed === latestVer) return;
-  openApkUpdatePrompt(latestVer, notes, apkUrl);
- }catch(err){
-  if(manualTrigger) toast('ℹ️ Update-Check derzeit nicht erreichbar');
- }
-}
-
-if($('closeApkUpdateModalBtn')) $('closeApkUpdateModalBtn').addEventListener('click', ()=>closeApkUpdatePrompt(''));
-if($('cancelApkUpdateBtn')) $('cancelApkUpdateBtn').addEventListener('click', ()=>{
- const modalBody = $('apkUpdateModalBody');
- const m = modalBody && modalBody.textContent.match(/Neue Version:\s*([^\s]+)/);
- closeApkUpdatePrompt(m ? m[1] : '');
-});
-if($('confirmApkUpdateDownloadBtn')) $('confirmApkUpdateDownloadBtn').addEventListener('click', ()=>{
- const url = pendingApkUpdateUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions';
- if($('apkUpdateModal')) $('apkUpdateModal').classList.remove('open');
- toast('⬇ Download wird gestartet …');
- try{
-  const a = document.createElement('a');
-  a.href = url;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  a.download = 'Thunderborn-Update.apk';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
- }catch(e){
-  window.open(url, '_blank');
- }
-});
-if($('checkApkUpdateBtn')) $('checkApkUpdateBtn').addEventListener('click', ()=>checkForApkUpdate(true));
-
-setTimeout(()=>checkForApkUpdate(false), 2500);
-document.addEventListener('visibilitychange', ()=>{
- if(!document.hidden) checkForApkUpdate(false);
 });
 
 })();
