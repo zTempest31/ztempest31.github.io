@@ -581,15 +581,22 @@ body.reiatsu-suppressed .reiatsu-suppress-btn.comp-ready{
  animation:none!important;
  transform:none!important;
 }
-/* Stärkeres Augenleuchten sobald das Siegel zu 100 % komprimiert ist */
+/* Siegel 100%: Kräftiger Kontrast & gedämpftes Leuchten ohne Überstrahlen */
+body.siegel-100-ready .character.default-png-active .character-image{
+ filter:contrast(1.26) saturate(1.18) brightness(0.92)!important;
+}
+body.siegel-100-ready .character:not(.default-png-active) .character-image{
+ filter:contrast(1.24) saturate(1.16) brightness(0.93)!important;
+}
 body.siegel-100-ready .character.default-png-active .vaelith-eye-sword-fx{
- filter:drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #ffd166) drop-shadow(0 0 24px var(--fx-main))!important;
+ filter:drop-shadow(0 0 4px #ffd166) drop-shadow(0 0 9px var(--fx-main))!important;
+ opacity:.88!important;
 }
 body.siegel-100-ready .vaelith-eye-group{
- filter:drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 8px #ffd166) brightness(1.45);
+ filter:drop-shadow(0 0 2px #ffd166) contrast(1.15) brightness(1.06)!important;
 }
 body.siegel-100-ready .portrait-hitbox{
- box-shadow:0 0 24px rgba(255, 209, 102, 0.48), inset 0 0 16px #090710!important;
+ box-shadow:0 0 22px rgba(255, 209, 102, 0.42), inset 0 0 22px rgba(0, 0, 0, 0.78)!important;
 }
 body.reiatsu-unleashed .reiatsu-suppress-btn{
  border-color:#ff4d6d;
@@ -13049,48 +13056,110 @@ function initBleachReiatsuCanvas(){
 
 // === V0.8.1: #42 TAGESZEIT-BEGRÜSSUNGEN, #49 WUNSCHLISTE, #55 FENSTERREGEN, #57 SCHREIBTISCH-NOTIZEN, #60 STIMMUNGS-AURA, #91 PORTRÄT-PARTIKEL, #95 SCHWEBE-MINI-HUD & #98 ERWACHENS-SPLASH ===
 const vaelithWishlistItems=[
- {id:'wish_tea',icon:'🍵',title:'Sternenblüten-Tee aufbrühen',cond:()=>(Number(state.lounge?.hygiene)||0)>=65,rewardText:'+1 AP & +5 % Vertrauen',apply:()=>{const ap=ensureActionPoints();ap.val=Math.min(ap.max,ap.val+1);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
- {id:'wish_bath',icon:'🛁',title:'Erholsames Bad nach dem Kampf',cond:()=>(Number(state.lounge?.hygiene)||0)>=85,rewardText:'+120s Gold-Schub & +5 % Vertrauen',apply:()=>{state.gold+=Math.max(250,calcStageRewardsAndEfficiency(state.stage||1).goldPerSec*120);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
- {id:'wish_boss',icon:'⚔',title:'Einen Gebiets-Koloss bezwingen',cond:()=>(state.bossKills||0)>=1,rewardText:'+1 Spiegelscherbe',apply:()=>{state.mirrorShards=(state.mirrorShards||0)+1;}},
- {id:'wish_harmony',icon:'⚖',title:'Innere Harmonie erreichen',cond:()=>isInnerHarmonyActive(),rewardText:'+2 Ewigkeitsechos',apply:()=>{state.echoes+=2;}}
+ {
+  id:'wish_tea',
+  icon:'🍵',
+  title:'Sternenblüten-Tee',
+  desc:'Hygiene ≥ 75 % & mind. 1 Lounge-Aktion',
+  cond:()=>(Number(state.lounge?.hygiene)||0)>=75 && (Number(state.lounge?.dailyActions)||0)>=1,
+  rewardText:'+1 AP · +5 % Vertrauen',
+  apply:()=>{const ap=ensureActionPoints();ap.val=Math.min(ap.max,ap.val+1);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}
+ },
+ {
+  id:'wish_bath',
+  icon:'🛁',
+  title:'Warmes Ruhemoment',
+  desc:'Hygiene ≥ 90 % & mind. 2 Lounge-Aktionen',
+  cond:()=>(Number(state.lounge?.hygiene)||0)>=90 && (Number(state.lounge?.dailyActions)||0)>=2,
+  rewardText:'+120s Gold · +5 % Vertrauen',
+  apply:()=>{state.gold+=Math.max(250,calcStageRewardsAndEfficiency(state.stage||1).goldPerSec*120);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}
+ },
+ {
+  id:'wish_boss',
+  icon:'⚔',
+  title:'Kolosse bezwingen',
+  desc:'Mind. 3 Boss-Siege erzielt',
+  cond:()=>(Number(state.bossKills)||0)>=3,
+  rewardText:'+1 Spiegelscherbe',
+  apply:()=>{state.mirrorShards=(state.mirrorShards||0)+1;}
+ },
+ {
+  id:'wish_harmony',
+  icon:'⚖',
+  title:'Innere Harmonie',
+  desc:'Harmonie aktiv & mind. 1 Lounge-Aktion',
+  cond:()=>isInnerHarmonyActive() && (Number(state.lounge?.dailyActions)||0)>=1,
+  rewardText:'+2 Ewigkeitsechos',
+  apply:()=>{state.echoes+=2;}
+ }
 ];
 
 function renderLoungeWishlistBox(){
  const box=$('loungeWishlistBox');
  if(!box)return;
  if(!Array.isArray(state.claimedWishes))state.claimedWishes=[];
+ const validIds=new Set(vaelithWishlistItems.map(x=>x.id));
+ state.claimedWishes=state.claimedWishes.filter(id=>validIds.has(id));
+ const doneCount=state.claimedWishes.length;
+ const allDone=doneCount>=vaelithWishlistItems.length;
+
  box.innerHTML=`
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
    <strong style="font-size:11.5px;color:#ffd166">💫 Vaeliths Wunschliste</strong>
    <div style="display:inline-flex;align-items:center;gap:6px">
-    <span class="small" style="color:var(--cyan)">${state.claimedWishes.length}/${vaelithWishlistItems.length} erfüllt</span>
-    ${state.claimedWishes.length>=vaelithWishlistItems.length?`<button type="button" class="reaction-reset" id="refreshWishlistBtn" style="color:#ffd166">↻ Neue Wünsche</button>`:''}
+    <span class="small" style="color:var(--cyan);font-weight:700">${doneCount}/${vaelithWishlistItems.length} erfüllt</span>
+    ${allDone?`<button type="button" class="reaction-reset" id="refreshWishlistBtn" style="color:#ffd166;font-weight:800">↻ Neue Runde</button>`:''}
    </div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch">
    ${vaelithWishlistItems.map(w=>{
     const done=state.claimedWishes.includes(w.id);
-    const ready=!done&&w.cond();
+    const ready=!done&&Boolean(w.cond());
+    const borderCol=done?'rgba(159,240,194,0.55)':(ready?'#ffd166':'var(--line)');
+    const bgCol=done?'rgba(18,38,30,0.68)':(ready?'rgba(56,36,14,0.72)':'rgba(10,6,18,0.72)');
     return `
-     <div style="padding:7px 8px;border-radius:9px;border:1px solid ${done?'#9ff0c266':(ready?'#ffd166':'var(--line)')};background:rgba(10,6,18,0.68);font-size:9.5px">
-      <div style="font-weight:800;color:#ffffff">${w.icon} ${w.title}</div>
-      <div style="color:var(--cyan);margin:2px 0 5px">${w.rewardText}</div>
-      <button type="button" class="buy ${done||!ready?'locked':''}" data-claim-wish="${w.id}" style="margin-top:0;padding:5px;font-size:9px" ${done||!ready?'disabled':''}>${done?'✓ Erfüllt':(ready?'🎁 Einlösen':'Offen')}</button>
+     <div style="display:flex;flex-direction:column;justify-content:space-between;padding:8px 9px;border-radius:10px;border:1px solid ${borderCol};background:${bgCol};min-width:0">
+      <div>
+       <div style="display:flex;align-items:center;gap:5px;font-weight:800;font-size:10.5px;color:#ffffff;line-height:1.25">
+        <span style="flex-shrink:0">${w.icon}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis">${w.title}</span>
+       </div>
+       <div style="font-size:9px;color:var(--muted);margin-top:3px;line-height:1.3">${w.desc}</div>
+       <div style="font-size:9px;color:#ffd166;font-weight:700;margin-top:3px;line-height:1.25">${w.rewardText}</div>
+      </div>
+      <div style="margin-top:7px">
+       ${done
+        ? `<div style="text-align:center;padding:5px 6px;border-radius:7px;background:rgba(159,240,194,0.14);color:#9ff0c2;font-size:9px;font-weight:800">✓ Erfüllt</div>`
+        : `<button type="button" class="buy" data-claim-wish="${w.id}" ${ready?'':'disabled'} style="margin-top:0;padding:6px 6px;font-size:9.5px;width:100%">${ready?'🎁 Einsammeln':'Noch offen'}</button>`
+       }
+      </div>
      </div>
     `;
    }).join('')}
   </div>
  `;
- if($('refreshWishlistBtn'))$('refreshWishlistBtn').onclick=()=>{state.claimedWishes=[];toast('💫 Vaeliths Wunschliste wurde erneuert!');renderLoungePage(true);save();};
+ if($('refreshWishlistBtn')){
+  $('refreshWishlistBtn').onclick=()=>{
+   state.claimedWishes=[];
+   playSound('upgrade');
+   toast('💫 Vaeliths Wunschliste wurde für eine neue Runde zurückgesetzt!');
+   renderLoungePage(true);
+   render();
+   save();
+  };
+ }
  box.querySelectorAll('[data-claim-wish]').forEach(btn=>{
   btn.onclick=()=>{
    const id=btn.dataset.claimWish;
    const w=vaelithWishlistItems.find(x=>x.id===id);
-   if(!w||state.claimedWishes.includes(id)||!w.cond())return;
+   if(!w||state.claimedWishes.includes(id)||!w.cond()){
+    toast('Voraussetzung für diesen Wunsch noch nicht erfüllt.');
+    return;
+   }
    state.claimedWishes.push(id);
    w.apply();
    playSound('upgrade');
-   toast(`💫 Wunsch erfüllt: ${w.title}!`);
+   toast(`💫 Wunsch erfüllt: ${w.title}! (${w.rewardText})`);
    renderLoungePage(true);
    render();
    save();
