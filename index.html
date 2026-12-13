@@ -4545,62 +4545,6 @@ body.astral-shadow-event .hero{
 
 
 /* === V0.8.1 FEATURES (#16, #19, #42, #49, #55, #57, #60, #91, #95, #98 & NG+-ZYKLUS) === */
-/* #98: Animierter Erwachens-Bildschirm beim Starten */
-@keyframes wakeScreenFadeOut{
- 0%{opacity:1;transform:scale(1)}
- 78%{opacity:1;transform:scale(1)}
- 100%{opacity:0;transform:scale(1.03);pointer-events:none}
-}
-@keyframes wakeBoltPulse{
- 0%,100%{transform:scale(0.95);filter:drop-shadow(0 0 12px var(--violet))}
- 50%{transform:scale(1.08);filter:drop-shadow(0 0 26px #ffffff) drop-shadow(0 0 42px var(--violet))}
-}
-.awakening-splash{
- position:fixed;
- inset:0;
- z-index:9999;
- background:radial-gradient(ellipse at 50% 38%, #281545 0%, #090611 65%, #040308 100%);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- padding:24px;
- text-align:center;
- cursor:pointer;
- animation:wakeScreenFadeOut 2.35s cubic-bezier(.22,.68,.35,1) forwards;
-}
-.awakening-splash.dismissed{
- display:none!important;
-}
-.awakening-sigil{
- font-size:56px;
- color:#ffffff;
- animation:wakeBoltPulse 1.1s ease-in-out infinite;
- margin-bottom:14px;
-}
-.awakening-title{
- font-family:Georgia,serif;
- font-size:26px;
- letter-spacing:.26em;
- font-weight:800;
- color:#ffffff;
- text-shadow:0 0 18px var(--violet);
-}
-.awakening-sub{
- font-size:11px;
- letter-spacing:.18em;
- text-transform:uppercase;
- color:var(--cyan);
- margin-top:6px;
-}
-.awakening-quote{
- margin-top:18px;
- max-width:320px;
- font-size:11.5px;
- font-style:italic;
- color:#e9d5ff;
- line-height:1.5;
-}
 
 /* #95: Schwebende Mini-HUD beim Scrollen (auf allen Tabs außer Einstellungen) */
 .floating-mini-hud{
@@ -4701,24 +4645,6 @@ body.hide-mini-hud .floating-mini-hud{
  z-index:6;
 }
 
-/* #55: Regen am Zufluchts-Fenster */
-@keyframes loungeRainFall{
- 0%{background-position:0 0, 14px 20px}
- 100%{background-position:-18px 90px, -4px 110px}
-}
-.lounge-stage-frame.rain-active::after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- z-index:2;
- opacity:.45;
- background-image:
-  repeating-linear-gradient(102deg, transparent 0 16px, rgba(186, 230, 253, 0.28) 16px 17px, transparent 17px 34px),
-  repeating-linear-gradient(102deg, transparent 0 23px, rgba(255, 255, 255, 0.16) 23px 24px, transparent 24px 47px);
- background-size:90px 90px, 110px 110px;
- animation:loungeRainFall .85s linear infinite;
-}
 
 /* #60: Stimmungs-Indikator mit Aura-Farbe auf der Lounge-Karte */
 .lounge-hero-card[data-mood-aura="radiant"]{
@@ -4783,12 +4709,7 @@ body.hide-mini-hud .floating-mini-hud{
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
 <div class="app">
-<div class="awakening-splash" id="awakeningSplash" title="Antippen zum Überspringen">
- <div class="awakening-sigil">⚡</div>
- <div class="awakening-title">THUNDERBORN</div>
- <div class="awakening-sub">The Forgotten Goddess · 0.8.1</div>
- <div class="awakening-quote" id="awakeningQuoteText">„Tausend Jahre Eis konnten den Urblitz nicht ersticken …“</div>
-</div>
+
 <div class="floating-mini-hud" id="floatingMiniHud" aria-label="Schnell-Übersicht">
  <div class="mini-hud-info">
   <div class="mini-hud-top">
@@ -4860,7 +4781,6 @@ body.hide-mini-hud .floating-mini-hud{
     <div class="stage" id="stageHeaderLabel">AKTUELLES GEBIET</div>
     <div style="display:flex;align-items:center;gap:4px">
      <button type="button" class="compact-stage-btn" id="toggleCompactArenaBtn" title="Kampfbühne &amp; Porträt ein-/ausklappen">▾ Bühne</button>
-     <button type="button" class="mini-mode-pill" id="autoFallbackToggleBtn" title="Auto-Fallback: Wechselt bei Boss-Wand (>8s) automatisch 45s in Smart-Farm und versucht den Boss danach erneut">↻ Auto-Farm</button>
      <button type="button" class="stage-mode-btn" id="stageHoldToggleBtn" title="Schaltet zwischen Vorstoß-Modus (höchste Stufe pushen) und Smart Farm-Modus (wählt automatisch die optimale Stufe nach DPS, Cleartime, Gold/Sek. & Blitzessenz/Sek.) um">▸ Vorstoß</button>
     </div>
    </div>
@@ -5173,7 +5093,7 @@ body.hide-mini-hud .floating-mini-hud{
    <div class="bars"><div class="barline"><span>LEBEN DES GEGNERS</span><span id="enemyHpText">100 / 100</span></div><div class="bar"><span id="enemyHpBar"></span></div>
    <div class="bossbar" id="bossBarWrap" style="display:none"><div class="barline"><span id="bossLabel">BOSS</span><span id="bossHpText"></span></div><div class="bar"><span id="bossHpBar"></span></div></div>
    <div class="overcharge-wrap" id="overchargeWrap" style="margin-top:10px">
-    <div class="barline"><span><span id="overchargeLabel">ϟ GÖTTLICHE ENTLADUNG</span><span class="oc-info-tooltip-icon" id="blackFocusInfoIcon" style="display:none" title="⚡ Schwarzer Fokus: Halte den Balken oder das Blitz-Symbol gedrückt, um schwarze Blitze zu bündeln (3,5x schnellere Aufladung). Tippe bei ⚡ zum Entladen!">ⓘ</span></span><div style="display:inline-flex;align-items:center;gap:5px"><button type="button" class="mini-mode-pill" id="autoOverchargeModeBtn" title="Schaltet die automatische Auslösung der Göttlichen Entladung um (Aus / Auto 1-Stack / Auto 5-Stacks)">Auto: Aus</button><span id="overchargeText">0%</span></div></div>
+    <div class="barline"><span><span id="overchargeLabel">ϟ GÖTTLICHE ENTLADUNG</span></span><div style="display:inline-flex;align-items:center;gap:5px"><button type="button" class="mini-mode-pill" id="autoOverchargeModeBtn" title="Schaltet die automatische Auslösung der Göttlichen Entladung um (Aus / Auto 1-Stack / Auto 5-Stacks)">Auto: Aus</button><span id="overchargeText">0%</span></div></div>
     <div class="bar"><span id="overchargeBar" style="background:linear-gradient(90deg,#8fe8ff,#ed8bff)"></span></div>
     <div class="oc-stacks-row" id="ocStacksRow" title="Bis zu 5x stapelbar · Jede Stapelung dauert länger · Bei 5 Stacks: Göttliche Spährenentfaltung">
      <span class="oc-stack-pip" id="ocPip1"></span>
@@ -5263,19 +5183,13 @@ body.hide-mini-hud .floating-mini-hud{
       <span id="loungeActiveBuffStatus">Kein aktiver Lounge-Segen</span>
       <div style="display:inline-flex;align-items:center;gap:6px">
        <span class="mood-aura-pill" id="loungeMoodAuraPill">🌸 Stimmung: Ruhig</span>
-       <button type="button" class="reaction-reset" id="toggleLoungeRainBtn" style="color:#bae6fd">🌧 Fensterregen: Aus</button>
        <button type="button" class="reaction-reset" id="returnToCasualBtn" style="color:var(--cyan)">🛋 Casual-Ansicht</button>
       </div>
      </div>
     </div>
    </div>
    <div class="lofi-jukebox-bar" id="lofiJukeboxBar" style="flex-wrap:wrap;gap:6px">
-    <div style="display:flex;align-items:center;gap:5px">
-     <span style="font-weight:800;color:var(--cyan)">🎧 Musik:</span>
-     <button type="button" class="jukebox-btn active" data-juke="auto">Auto</button>
-     <button type="button" class="jukebox-btn" data-juke="lounge">Lounge</button>
-     <button type="button" class="jukebox-btn" data-juke="lofi">Lofi</button>
-    </div>
+    
     <div style="display:flex;align-items:center;gap:4px">
      <span style="font-weight:800;color:var(--pink)">🌅 Licht:</span>
      <button type="button" class="jukebox-btn active" data-lounge-atmo="sunset">Abendrot</button>
@@ -5527,7 +5441,7 @@ body.hide-mini-hud .floating-mini-hud{
    <button type="button" class="settings-search-clear" id="clearSettingsSearchBtn" aria-label="Suche löschen">✕</button>
   </div>
   <div class="card creator-card" style="margin-bottom:10px">
-   <button type="button" class="creator-version-pill" id="creatorVersionBtn" title="Changelogs & Patchnotes öffnen">⚡ THUNDERBORN · VERSION 0.8.0 · CHANGELOGS ▾</button>
+   <button type="button" class="creator-version-pill" id="creatorVersionBtn" title="Patchnotes anzeigen">⚡ THUNDERBORN · VERSION 0.8.0 · PATCHNOTES ▾</button>
    <h3 class="creator-title">The Forgotten Goddess</h3>
    <p class="creator-byline">Entwickelt von <span>zTempest</span></p>
   </div>
@@ -5616,11 +5530,7 @@ body.hide-mini-hud .floating-mini-hud{
    <div class="settings-field"><label for="titleSelect">Freigeschalteter Titel (Name)</label><select id="titleSelect" aria-label="Freigeschalteten Titel auswählen"></select><div id="customTitleWrap" style="display:none;margin-top:9px"><label for="customTitleInput" style="font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:5px;display:block">Eigener Titel (Nur Textform · Alle Titel freigeschaltet)</label><input type="text" id="customTitleInput" maxlength="40" placeholder="Deinen eigenen Titel eingeben …"></div><p class="setting-note" id="titleUnlockNote">Weitere Titel werden durch Fortschritt und besondere Meilensteine freigeschaltet.</p></div>
    <div class="settings-field"><label for="titleEffectSelect">Visueller Titel-Effekt (Blitze, Aura & Reiatsu-Farbe)</label><select id="titleEffectSelect" aria-label="Visuellen Titel-Effekt auswählen"></select><div class="title-fx-explain-box" id="titleEffectDetailBox"></div></div>
    <p class="setting-note">Farbschema, Titel und visuelle Effekte werden beim Auswählen sofort live übernommen und gespeichert.</p>
-   <div class="settings-field" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-    <label for="seasonalEventSelect">Saisonales Event (Welt-Effekt &amp; Event-Buffs)</label>
-    <select id="seasonalEventSelect" aria-label="Saisonales Event auswählen"></select>
-    <p class="setting-note" id="seasonalEventSettingsNote">Steuert die saisonalen Effekte und Buffs (auch jederzeit über die Pillen im Kampf-Tab einsehbar).</p>
-   </div>
+   
    <div class="settings-field" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
     <label for="cycleColossusBtn">Kampfbühnen-Vorschau (Koloss-Skins)</label>
     <button class="secondary" type="button" id="cycleColossusBtn">🗿 Koloss-Skin in Kampfbühne: Auto</button>
@@ -5853,7 +5763,7 @@ body.hide-mini-hud .floating-mini-hud{
      </select>
     </div>
     <div class="settings-field" style="margin:10px 0 8px">
-     <label for="portraitParticlesSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">✨ Porträt-Partikel-Effekt</label>
+     <label for="portraitParticlesSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">✨ Porträt-Styling · Partikel &amp; Rahmen</label>
      <select id="portraitParticlesSelect" aria-label="Porträt-Partikel-Effekt auswählen">
       <option value="auto">✦ Auto (Passend zum Gebiet / Event)</option>
       <option value="embers">🔥 Sternenasche-Funken</option>
@@ -9351,7 +9261,7 @@ function doPrestige(){
  if(!confirm(msg))return;
  state.echoes+=gain;
  if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;
- state.reincarnations=(state.reincarnations||0)+1;
+ state.reincarnations=(state.reincarnations||0)+1;state.claimedWishes=[];
  if(isNgAscension){
   state.ngPlusCount=nextNg;
   state.transcendencePts=(Number(state.transcendencePts)||0)+3;
@@ -10002,29 +9912,6 @@ function getNgPlusMult(){
  const n=Math.max(0,Number(state.ngPlusCount)||0);
  return Math.pow(2,n); // Verdoppelt die Basis-Werte pro Neues Spiel+ Durchlauf!
 }
-function triggerNewGamePlus(){
- const hs=getHighestStage();
- if(hs<150){toast('🔒 Zyklus-Ascension wird erst ab Stufe 150 freigeschaltet!');return;}
- const nextNg=(Number(state.ngPlusCount)||0)+1;
- if(!confirm(`⚡ ZEITALTERZYKLUS (ASCENSION ${nextNg}) STARTEN?\n\nDu beginnst einen neuen Zyklus mit dauerhaftem URGÖTTIN-EMBLEM und DOPPELTEN Basis-Werten (${Math.pow(2,nextNg)}x Grundmacht)! Deine Statistik & dein Emblem bleiben erhalten.`))return;
- state.ngPlusCount=nextNg;state.transcendencePts=(Number(state.transcendencePts)||0)+3;
- state.gold=0;state.essence=0;state.echoes=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;
- state.kills=0;state.bossKills=0;
- state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};
- state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};
- state.talents={memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0};
- state.constellations={twilightBlade:0,brokenThrone:0,primalHeart:0};
- state.overcharge=0;state.overchargeStacks=0;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;
- state.attack=8*getNgPlusMult();
- state.attackSpeed=0.8;
- playSound('boss');
- triggerCyberExplosion();
- resetEnemy();
- say(`👑 ZEITALTERZYKLUS (ASCENSION ${nextNg}) BEGONNEN! Vaelith trägt das Urgöttin-Emblem mit ${getNgPlusMult()}x Basis-Macht!`);
- toast(`👑 Zeitalterzyklus (Ascension ${nextNg}) aktiv (${getNgPlusMult()}x Basis-Werte)!`);
- render();
- save();
-}
 
 // === #248 TRANSZENDENZ-PUNKTE SHOP, #266 URGÖTTIN-PRÜFUNG & #300 THUNDERBORN LEGENDEN-ZERTIFIKAT ===
 function getTranscendenceMults(){
@@ -10415,7 +10302,7 @@ function render(){
  }
  if($('stageHoldToggleBtn')){
   $('stageHoldToggleBtn').classList.toggle('hold-active',Boolean(state.holdStage));
-  $('stageHoldToggleBtn').textContent=state.holdStage?'🌾 Smart-Farm':'▸ Vorstoß';
+  $('stageHoldToggleBtn').textContent=state.holdStage?'🌾 Smart-Farm':(state.autoFallbackEnabled?'↻ Auto-Fallback':'▸ Vorstoß');
  }
  const ocActive=isOvercharged();
  if(wasOverchargeActiveForSSJ2&&!ocActive){
@@ -10726,7 +10613,7 @@ function render(){
  const cMapWrap=document.querySelector('.constellation-map-wrap');
  if(cMapWrap)cMapWrap.classList.toggle('all-maxed-gold',totalConstStars>=15);
  renderGodTournamentCard();
- if($('collectAllReadyBtn'))$('collectAllReadyBtn').classList.toggle('ready',hasAnythingToCollect());
+ const anyReady=hasAnythingToCollect();if($('collectAllReadyBtn'))$('collectAllReadyBtn').classList.toggle('ready',anyReady);if($('dailyLoginBtn'))$('dailyLoginBtn').style.display=(anyReady&&canClaimDailyToday())?'none':'inline-flex';
  renderNgPlusCard();
  setText('vaelithMoodBar',getVaelithMoodQuote());
  if($('arenaWeatherToggleBtn')){
@@ -12190,7 +12077,15 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{doc
 $('prestigeBtn').onclick=doPrestige;
 if($('stageHoldToggleBtn'))$('stageHoldToggleBtn').onclick=()=>{
  state.maxStageReached=Math.max(state.maxStageReached||1,state.stage||1);
- state.holdStage=!state.holdStage;
+ if(!state.holdStage&&!state.autoFallbackEnabled){
+  state.holdStage=true;state.autoFallbackEnabled=false;
+ }else if(state.holdStage&&!state.autoFallbackEnabled){
+  state.holdStage=false;state.autoFallbackEnabled=true;
+ }else{
+  state.holdStage=false;state.autoFallbackEnabled=false;
+ }
+ window._bossFightStartAt=0;
+ window._autoFallbackRetryAt=0;
  if(state.holdStage){
   // Wechsel in den Smart Farm-Modus: Berechne sofort die effizienteste Stufe nach DPS, Cleartime, Gold/s & Essenz/s
   const best=findOptimalFarmStage();
@@ -13154,7 +13049,10 @@ function renderLoungeWishlistBox(){
  box.innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
    <strong style="font-size:11.5px;color:#ffd166">💫 Vaeliths Wunschliste</strong>
-   <span class="small" style="color:var(--cyan)">${state.claimedWishes.length}/${vaelithWishlistItems.length} erfüllt</span>
+   <div style="display:inline-flex;align-items:center;gap:6px">
+    <span class="small" style="color:var(--cyan)">${state.claimedWishes.length}/${vaelithWishlistItems.length} erfüllt</span>
+    ${state.claimedWishes.length>=vaelithWishlistItems.length?`<button type="button" class="reaction-reset" id="refreshWishlistBtn" style="color:#ffd166">↻ Neue Wünsche</button>`:''}
+   </div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
    ${vaelithWishlistItems.map(w=>{
@@ -13170,6 +13068,7 @@ function renderLoungeWishlistBox(){
    }).join('')}
   </div>
  `;
+ if($('refreshWishlistBtn'))$('refreshWishlistBtn').onclick=()=>{state.claimedWishes=[];toast('💫 Vaeliths Wunschliste wurde erneuert!');renderLoungePage(true);save();};
  box.querySelectorAll('[data-claim-wish]').forEach(btn=>{
   btn.onclick=()=>{
    const id=btn.dataset.claimWish;
@@ -13191,19 +13090,41 @@ const gemachDeskNotesData=[
   id:'desk_lysera',
   from:'⚔ Geheime Notiz von Lysera (auf dem Schreibtisch)',
   reqActions:1,
+  cond:()=>true,
+  condLabel:'Ab 1 Gemach-Aktion',
   text:'„Falls du das hier liest, Vae: Ich habe dir eine Kanne Honigwein vor die Tür gestellt. Selbst die gefürchtete Sturmgeborene darf abends die Rüstung ablegen – und wenn dich jemand stört, sag mir Bescheid.“'
  },
  {
   id:'desk_seraphina',
   from:'✦ Sternenbrief von Seraphina (unter dem Spiegel)',
   reqActions:3,
+  cond:()=>true,
+  condLabel:'Ab 3 Gemach-Aktionen',
   text:'„Ich habe deine Aura durch meine Sternenfäden beobachtet, Vaelith. So ruhig und warm habe ich dein Licht seit tausend Jahren nicht mehr leuchten sehen. Genieße diese Stunden – du hast sie dir verdient.“'
  },
  {
   id:'desk_vaelith_vow',
   from:'🕯 Vaeliths eigene Notiz im Kerzenschein',
   reqActions:5,
+  cond:()=>true,
+  condLabel:'Ab 5 Gemach-Aktionen',
   text:'„Früher dachte ich, nur der Donner mache mich unbesiegbar. Jetzt weiß ich: Erst in der Stille meines Gemachs finde ich die Kraft, jeden Himmel neu zu entfachen.“'
+ },
+ {
+  id:'desk_morality_letter',
+  from:'⚖ Siegelbrief über dein Urteil in der Welt',
+  reqActions:2,
+  cond:()=>((state.mercyCount||0)+(state.wrathCount||0))>=3,
+  condLabel:'Ab 3 Moral-Urteilen',
+  text:'„Ob Gnade oder Donnergericht – die Sterblichen flüstern meinen Namen wieder in jedem Winkel des Reiches. Diesmal wird keine Chronik mehr verbrennen.“'
+ },
+ {
+  id:'desk_high_stage',
+  from:'👑 Geheime Notiz aus den oberen Zitadellen (Stufe 25+)',
+  reqActions:2,
+  cond:()=>getHighestStage()>=25,
+  condLabel:'Ab Stufe 25',
+  text:'„Selbst hinter Aureons goldenen Mauern spüren sie jetzt mein Reiatsu. Wenn die Nacht hereinbricht, gehört dieses Gemach allein mir.“'
  }
 ];
 
@@ -13218,7 +13139,7 @@ function renderGemachDeskNotesBox(){
    <span class="small" style="color:var(--cyan)">Aktivitäten: ${totalActs}</span>
   </div>
   ${gemachDeskNotesData.map(n=>{
-   const unl=totalActs>=n.reqActions;
+   const unl=(totalActs>=n.reqActions)&&(!n.cond||n.cond());
    const opened=state.readDeskNotes.includes(n.id);
    return `
     <div class="desk-note-envelope">
@@ -13243,17 +13164,8 @@ function renderGemachDeskNotesBox(){
  });
 }
 
-if($('toggleLoungeRainBtn'))$('toggleLoungeRainBtn').onclick=()=>{
- state.loungeRain=!state.loungeRain;
- syncLoungeRainAndMoodUI();
- save();
- toast(state.loungeRain?'🌧 Sanfter Regen am Zufluchts-Fenster aktiv':'☀️ Fensterregen deaktiviert');
-};
 
 function syncLoungeRainAndMoodUI(){
- const frame=$('loungeStageFrame');
- if(frame)frame.classList.toggle('rain-active',Boolean(state.loungeRain));
- if($('toggleLoungeRainBtn'))$('toggleLoungeRainBtn').textContent=state.loungeRain?'🌧 Fensterregen: An':'🌧 Fensterregen: Aus';
  const h=Math.round(Number(state.lounge&&state.lounge.hygiene)||50);
  const heroCard=document.querySelector('.lounge-hero-card');
  const moodPill=$('loungeMoodAuraPill');
@@ -13356,11 +13268,11 @@ function updateFloatingMiniHud(){
  if(!hud)return;
  const page=getActivePageName();
  const scrolled=window.scrollY>150;
- if(page==='settings'||!scrolled){
-  hud.classList.remove('visible');
+ const resBar=document.querySelector('.resources');if(page==='settings'||!scrolled){
+  hud.classList.remove('visible');if(resBar)resBar.style.opacity='1';
   return;
  }
- hud.classList.add('visible');
+ hud.classList.add('visible');if(resBar)resBar.style.opacity='0.18';
  const hpPct=Math.max(0,Math.min(100,((state.enemyHp||0)/Math.max(1,state.enemyMax||1))*100));
  const curStacks=Math.min(5,Math.max(0,state.overchargeStacks||0));
  const ocActive=isOvercharged();
@@ -17310,22 +17222,44 @@ const vaelithAudienceTopics={
  first_era:{
   title:'⚡ Die Erste Ära',
   vaelith:'„Damals vor tausend Jahren war der Himmel noch nicht in goldenes Schweigen gehüllt. Wenn wir über den Wolken trainierten, spürte jede Provinz das Knistern unseres Donners – frei und ungezähmt.“',
-  bonus:'Vertrauen & Klarheit (+10 % Entladungs-Tempo für 10 Min.)'
+  followUp:'„Und weißt du was? Dieses freie Gewitter kehrt jetzt mit jedem meiner Schritte zurück.“',
+  bonus:'Vertrauen & Klarheit (+15 % Entladungs-Tempo für 10 Min.)',
+  applyBuff:()=>{
+   ensureLoungeState();
+   state.lounge.buff={id:'aud_first_era',label:'⚡ Audienz: Erste Ära (+15% Entladung)',dmgMult:1,critDmgBonus:0,ocMult:1.15,essMult:1,compMult:1,until:Date.now()+600000};
+  }
  },
  aureon_betrayal:{
   title:'🗡 Aureons Verrat',
   vaelith:'„Aureon fürchtete nicht meine Klinge – er fürchtete, dass die Menschen erkennen könnten, dass sein Licht nur geborgt ist. Dieses Siegel im Grabgletscher war sein Eingeständnis.“',
-  bonus:'Kampfeswille (+15 % Gesamtschaden für 10 Min.)'
+  followUp:'„Diesmal wird keine Maske und kein Thron ihn vor meinem Urteil schützen.“',
+  bonus:'Kampfeswille (+20 % Gesamtschaden für 10 Min.)',
+  applyBuff:()=>{
+   ensureLoungeState();
+   state.lounge.buff={id:'aud_betrayal',label:'🗡 Audienz: Kampfeswille (+20% DMG)',dmgMult:1.20,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:Date.now()+600000};
+  }
  },
  future_world:{
   title:'🌌 Zukunft der Welt',
   vaelith:'„Wenn die letzten Säulen des Allerheiligsten fallen, wird es keinen falschen Thron mehr geben. Nur den Sturm, die Sterne – und dich an meiner Seite.“',
-  bonus:'Welten-Harmonie (+15 % Gold & Blitzessenz für 10 Min.)'
+  followUp:'„Eine Welt ohne Lügen – dafür lohnt es sich, den gesamten Himmel neu zu ordnen.“',
+  bonus:'Welten-Harmonie (+20 % Blitzessenz & +10 % DMG für 10 Min.)',
+  applyBuff:()=>{
+   ensureLoungeState();
+   state.lounge.buff={id:'aud_future',label:'🌌 Audienz: Welten-Harmonie (+20% Ess.)',dmgMult:1.10,critDmgBonus:0,ocMult:1,essMult:1.20,compMult:1,until:Date.now()+600000};
+  }
  },
  personal_wish:{
   title:'💜 Persönliche Wünsche',
   vaelith:'„Manchmal … wenn der Lärm der Schlachten verstummt, wünsche ich mir einfach nur genau solche ruhigen Abende hier in der Zuflucht, an denen ich keine Göttin sein muss.“',
-  bonus:'Seelen-Ruhe (+5 % Hygiene & +1 Vertrauen)'
+  followUp:'„Danke, dass du hier bleibst, wenn der Donner draußen leiser wird.“',
+  bonus:'Seelen-Ruhe (+8 % Hygiene, +1 Vertrauen & +15 % Krit-DMG für 10 Min.)',
+  applyBuff:()=>{
+   ensureLoungeState();
+   state.lounge.hygiene=Math.min(100,(Number(state.lounge.hygiene)||50)+8);
+   state.lounge.dailyActions=(Number(state.lounge.dailyActions)||0)+1;
+   state.lounge.buff={id:'aud_wish',label:'💜 Audienz: Seelen-Ruhe (+15% Krit-DMG)',dmgMult:1,critDmgBonus:0.15,ocMult:1,essMult:1,compMult:1,until:Date.now()+600000};
+  }
  }
 };
 function renderLoungeAudienceBox(){
@@ -17336,27 +17270,29 @@ function renderLoungeAudienceBox(){
  box.innerHTML=`
   <div style="display:flex;justify-content:space-between;align-items:center">
    <strong style="font-size:12px;color:#ffd166">💬 Vaeliths Privat-Audienz</strong>
-   <span class="small" style="color:var(--cyan)">0 AP · Gesprächs-Pfade</span>
+   <span class="small" style="color:var(--cyan)">0 AP · Gesprächs-Segen aktiv</span>
   </div>
   <div class="audience-topic-grid">
    ${Object.entries(vaelithAudienceTopics).map(([k,v])=>`<button type="button" class="audience-topic-btn ${cur===k?'active':''}" data-aud-topic="${k}">${v.title}</button>`).join('')}
   </div>
   <div class="visitor-scene-box" style="margin-top:8px">
    <div style="font-style:italic;color:var(--text)">${data.vaelith}</div>
-   <div style="margin-top:6px;font-size:9.5px;color:#9ff0c2;font-weight:750">✦ Resonanz: ${data.bonus}</div>
+   <div style="font-style:italic;color:var(--pink);margin-top:5px">${data.followUp}</div>
+   <div style="margin-top:6px;font-size:9.5px;color:#9ff0c2;font-weight:750">✦ Aktiver Audienz-Segen: ${data.bonus}</div>
   </div>
  `;
  box.querySelectorAll('[data-aud-topic]').forEach(b=>{
   b.onclick=()=>{
    const k=b.dataset.audTopic;
    state.activeAudienceTopic=k;
-   if(k==='personal_wish'&&state.lounge){
-    state.lounge.hygiene=Math.min(100,(Number(state.lounge.hygiene)||50)+5);
-   }
-   playSound('tap');
+   const topicObj=vaelithAudienceTopics[k];
+   if(topicObj&&typeof topicObj.applyBuff==='function')topicObj.applyBuff();
+   playSound('upgrade');
+   toast(`💬 Audienz-Segen aktiviert: ${topicObj?topicObj.title:k}`);
    renderLoungeWishlistBox();
- syncLoungeRainAndMoodUI();
- renderLoungeAudienceBox();
+   syncLoungeRainAndMoodUI();
+   renderLoungeAudienceBox();
+   render();
    save();
   };
  });
