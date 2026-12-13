@@ -1,0 +1,16 @@
+{
+  "name": "thunderborn-android",
+  "version": "0.8.0",
+  "private": true,
+  "description": "THUNDERBORN \u2014 The Forgotten Goddess (Android Offline Build)",
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
