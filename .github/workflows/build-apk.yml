@@ -34,6 +34,16 @@ jobs:
             fi
           done
 
+      - name: version.json für Update-Prüfung erzeugen
+        run: |
+          cat << EOF > www/version.json
+          {
+            "version": "0.8.0-b${{ github.run_number }}",
+            "apkUrl": "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}",
+            "notes": "Neuer automatischer Build #${{ github.run_number }} von Thunderborn."
+          }
+          EOF
+
       - name: Capacitor & Android-Projekt initialisieren
         run: |
           npm install
