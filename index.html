@@ -4702,6 +4702,13 @@ body.hide-mini-hud .floating-mini-hud{
  vertical-align:middle;
 }
 
+
+/* === SCHLANKE THUNDERBORN-SCROLLLEISTE (WEBVIEW & DESKTOP) === */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb, var(--violet) 65%, #2b2c43) rgba(8, 7, 16, 0.35);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:rgba(8, 7, 16, 0.35);border-radius:99px;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg, var(--violet), var(--pink));border-radius:99px;box-shadow:0 0 8px color-mix(in srgb, var(--violet) 45%, transparent);}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg, var(--cyan), var(--violet));}
 </style>
 </head>
 <body>
