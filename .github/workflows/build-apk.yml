@@ -98,6 +98,11 @@ jobs:
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
                   enableImmersiveFullscreen();
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      android.webkit.WebView wv = getBridge().getWebView();
+                      wv.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null);
+                      wv.getSettings().setDomStorageEnabled(true);
+                  }
               }
 
               @Override
