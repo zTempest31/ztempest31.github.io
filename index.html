@@ -4411,7 +4411,8 @@ body.urblitz-avatar-active .portrait-rim{
 }
 body.urblitz-avatar-active .character.default-png-active .vaelith-eye-sword-fx{
  opacity:1!important;
- filter:drop-shadow(0 0 8px #ff1e42) drop-shadow(0 0 18px #dc2626)!important;
+ mix-blend-mode:normal!important;
+ filter:drop-shadow(0 0 5px rgba(220, 38, 38, 0.65))!important;
 }
 body.urblitz-avatar-active .vaelith-eye-group{
  display:none!important;
@@ -4542,6 +4543,239 @@ body.astral-shadow-event .hero{
  font-size:10.5px!important;
 }
 
+
+/* === V0.8.1 FEATURES (#16, #19, #42, #49, #55, #57, #60, #91, #95, #98 & NG+-ZYKLUS) === */
+/* #98: Animierter Erwachens-Bildschirm beim Starten */
+@keyframes wakeScreenFadeOut{
+ 0%{opacity:1;transform:scale(1)}
+ 78%{opacity:1;transform:scale(1)}
+ 100%{opacity:0;transform:scale(1.03);pointer-events:none}
+}
+@keyframes wakeBoltPulse{
+ 0%,100%{transform:scale(0.95);filter:drop-shadow(0 0 12px var(--violet))}
+ 50%{transform:scale(1.08);filter:drop-shadow(0 0 26px #ffffff) drop-shadow(0 0 42px var(--violet))}
+}
+.awakening-splash{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:radial-gradient(ellipse at 50% 38%, #281545 0%, #090611 65%, #040308 100%);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:24px;
+ text-align:center;
+ cursor:pointer;
+ animation:wakeScreenFadeOut 2.35s cubic-bezier(.22,.68,.35,1) forwards;
+}
+.awakening-splash.dismissed{
+ display:none!important;
+}
+.awakening-sigil{
+ font-size:56px;
+ color:#ffffff;
+ animation:wakeBoltPulse 1.1s ease-in-out infinite;
+ margin-bottom:14px;
+}
+.awakening-title{
+ font-family:Georgia,serif;
+ font-size:26px;
+ letter-spacing:.26em;
+ font-weight:800;
+ color:#ffffff;
+ text-shadow:0 0 18px var(--violet);
+}
+.awakening-sub{
+ font-size:11px;
+ letter-spacing:.18em;
+ text-transform:uppercase;
+ color:var(--cyan);
+ margin-top:6px;
+}
+.awakening-quote{
+ margin-top:18px;
+ max-width:320px;
+ font-size:11.5px;
+ font-style:italic;
+ color:#e9d5ff;
+ line-height:1.5;
+}
+
+/* #95: Schwebende Mini-HUD beim Scrollen (auf allen Tabs außer Einstellungen) */
+.floating-mini-hud{
+ position:fixed;
+ top:max(8px, env(safe-area-inset-top));
+ left:50%;
+ transform:translate(-50%, -18px);
+ width:min(508px, calc(100% - 20px));
+ padding:7px 11px;
+ border-radius:14px;
+ border:1px solid color-mix(in srgb, var(--violet) 65%, var(--line));
+ background:color-mix(in srgb, var(--panel) 92%, #05030a);
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+ box-shadow:0 8px 24px rgba(0,0,0,0.82), 0 0 16px color-mix(in srgb, var(--violet) 22%, transparent);
+ z-index:42;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .22s ease, transform .22s ease;
+ font-size:10px;
+}
+.floating-mini-hud.visible{
+ opacity:1;
+ transform:translate(-50%, 0);
+ pointer-events:auto;
+}
+body.hide-mini-hud .floating-mini-hud{
+ display:none!important;
+}
+.mini-hud-info{
+ min-width:0;
+ flex:1;
+}
+.mini-hud-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:6px;
+ font-weight:800;
+ color:#ffffff;
+ white-space:nowrap;
+}
+.mini-hud-bars{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:5px;
+ margin-top:4px;
+}
+.mini-hud-bar{
+ height:4px;
+ border-radius:99px;
+ background:rgba(255,255,255,0.12);
+ overflow:hidden;
+}
+.mini-hud-bar>span{
+ display:block;
+ height:100%;
+ width:0%;
+ transition:width .2s;
+}
+.mini-hud-actions{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ flex-shrink:0;
+}
+.mini-hud-btn{
+ border:1px solid var(--btn-border);
+ background:var(--panel2);
+ color:var(--cyan);
+ border-radius:9px;
+ padding:5px 8px;
+ font-size:9.5px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.mini-hud-btn.oc-ready{
+ border-color:#ffd166;
+ color:#120618;
+ background:linear-gradient(90deg, #ffd166, var(--fx-main));
+ box-shadow:0 0 12px var(--fx-main);
+ animation:sigilHeartbeat 1s ease-in-out infinite;
+}
+
+/* #91: Porträt-Partikel-Effekte */
+#portraitParticleCanvas{
+ position:absolute;
+ width:196px;
+ height:196px;
+ max-width:72vw;
+ max-height:72vw;
+ border-radius:50%;
+ pointer-events:none;
+ z-index:6;
+}
+
+/* #55: Regen am Zufluchts-Fenster */
+@keyframes loungeRainFall{
+ 0%{background-position:0 0, 14px 20px}
+ 100%{background-position:-18px 90px, -4px 110px}
+}
+.lounge-stage-frame.rain-active::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:2;
+ opacity:.45;
+ background-image:
+  repeating-linear-gradient(102deg, transparent 0 16px, rgba(186, 230, 253, 0.28) 16px 17px, transparent 17px 34px),
+  repeating-linear-gradient(102deg, transparent 0 23px, rgba(255, 255, 255, 0.16) 23px 24px, transparent 24px 47px);
+ background-size:90px 90px, 110px 110px;
+ animation:loungeRainFall .85s linear infinite;
+}
+
+/* #60: Stimmungs-Indikator mit Aura-Farbe auf der Lounge-Karte */
+.lounge-hero-card[data-mood-aura="radiant"]{
+ border-color:#ffd166!important;
+ box-shadow:0 8px 28px rgba(20, 8, 14, 0.55), 0 0 26px rgba(255, 209, 102, 0.28)!important;
+}
+.lounge-hero-card[data-mood-aura="calm"]{
+ border-color:#72efdd!important;
+ box-shadow:0 8px 28px rgba(20, 8, 14, 0.55), 0 0 24px rgba(114, 239, 221, 0.22)!important;
+}
+.lounge-hero-card[data-mood-aura="tired"]{
+ border-color:#fb7185!important;
+ box-shadow:0 8px 28px rgba(20, 8, 14, 0.65), 0 0 22px rgba(244, 63, 94, 0.24)!important;
+}
+.mood-aura-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ padding:2px 8px;
+ border-radius:99px;
+ font-size:8.8px;
+ font-weight:800;
+ border:1px solid var(--line);
+ background:rgba(12, 8, 22, 0.78);
+ color:var(--cyan);
+}
+
+/* #49: Vaeliths Wunschliste & #57: Geheime Notizen auf dem Schreibtisch */
+.wishlist-card,.desk-notes-card{
+ margin-top:10px;
+ padding:11px 12px;
+ border-radius:13px;
+ border:1px solid color-mix(in srgb, var(--gold) 48%, var(--line));
+ background:linear-gradient(145deg, var(--panel2), var(--panel));
+}
+.desk-note-envelope{
+ border:1px solid color-mix(in srgb, #fb7185 45%, var(--line));
+ background:rgba(16, 7, 16, 0.72);
+ border-radius:10px;
+ padding:8px 10px;
+ margin-top:6px;
+}
+
+/* #19: Aureons Siegel-Barriere Badge alle 25 Stufen */
+.seal-barrier-tag{
+ display:inline-block;
+ font-size:8.5px;
+ font-weight:900;
+ letter-spacing:.06em;
+ padding:1px 7px;
+ border-radius:99px;
+ background:linear-gradient(90deg, #f59e0b, #dc2626);
+ color:#ffffff;
+ margin-left:5px;
+ vertical-align:middle;
+}
+
 </style>
 </head>
 <body>
@@ -4549,12 +4783,34 @@ body.astral-shadow-event .hero{
 <canvas id="reiatsuCanvas" aria-hidden="true"></canvas>
 <div class="reiatsu-screen-vignette" id="reiatsuScreenVignette" aria-hidden="true"></div>
 <div class="app">
+<div class="awakening-splash" id="awakeningSplash" title="Antippen zum Überspringen">
+ <div class="awakening-sigil">⚡</div>
+ <div class="awakening-title">THUNDERBORN</div>
+ <div class="awakening-sub">The Forgotten Goddess · 0.8.1</div>
+ <div class="awakening-quote" id="awakeningQuoteText">„Tausend Jahre Eis konnten den Urblitz nicht ersticken …“</div>
+</div>
+<div class="floating-mini-hud" id="floatingMiniHud" aria-label="Schnell-Übersicht">
+ <div class="mini-hud-info">
+  <div class="mini-hud-top">
+   <span id="miniHudStageText">Stufe 1</span>
+   <span id="miniHudHpText" style="color:var(--pink)">100% HP</span>
+  </div>
+  <div class="mini-hud-bars">
+   <div class="mini-hud-bar" title="Gegner-Leben"><span id="miniHudHpBar" style="background:linear-gradient(90deg,#8f263e,#ff719b)"></span></div>
+   <div class="mini-hud-bar" title="Göttliche Entladung"><span id="miniHudOcBar" style="background:linear-gradient(90deg,#8fe8ff,#ffd166)"></span></div>
+  </div>
+ </div>
+ <div class="mini-hud-actions">
+  <button type="button" class="mini-hud-btn" id="miniHudSealBtn" title="Siegel umschalten">⚡ Siegel</button>
+  <button type="button" class="mini-hud-btn" id="miniHudOcBtn" title="Göttliche Entladung / Top">⚡ 0%</button>
+ </div>
+</div>
 <header>
  <div><div class="logo">THUNDERBORN</div><div class="subtitle">THE FORGOTTEN GODDESS</div></div>
  <div class="header-actions">
   <button class="collect-all-btn" id="collectAllReadyBtn" type="button" title="Alle fälligen Belohnungen (Tribut, Expedition, Dividende) auf einmal einsammeln"><span>🎁</span><span>Alles</span></button>
   <button class="daily-btn" id="dailyLoginBtn" type="button" title="Täglicher Tribut (Lokale Zeit)"><span>📅</span><span id="dailyBtnLabel">Login</span><i class="daily-dot"></i></button>
-  <button class="iconbtn" id="soundBtn" aria-label="Soundeffekte umschalten">♫</button>
+  <button class="iconbtn" id="soundBtn" title="Soundeffekte (SFX) ein-/ausschalten" aria-label="Soundeffekte umschalten">🔊</button>
  </div>
 </header>
 <div class="resources">
@@ -4628,7 +4884,7 @@ body.astral-shadow-event .hero{
    <path class="ssj2-bolt-glow" id="ssj2CrossGlow2" d=""/>
    <path class="ssj2-bolt-branch" id="ssj2CrossBranch2" d=""/>
    <path class="ssj2-bolt-core" id="ssj2CrossCore2" d=""/>
-  </svg><div class="ring"></div><div class="portrait-rim" aria-hidden="true"></div>
+  </svg><div class="ring"></div><div class="portrait-rim" aria-hidden="true"></div><canvas id="portraitParticleCanvas" width="220" height="220" aria-hidden="true"></canvas>
   <button class="portrait-hitbox"  id="portraitHitbox" type="button" aria-label="Charakterbild auswählen"><img class="character-image" id="characterImage" src="ARTS/Vaelith.png" alt="Dein Charakterbild">
    <!-- Präzises Leuchteffekt-Overlay exakt auf den Augen & der diagonalen Klinge des Standard-Porträts (nur aktiv, wenn das PNG-Standardbild genutzt wird) -->
    <svg class="vaelith-eye-sword-fx" id="vaelithEyeSwordFx" viewBox="0 0 160 160" aria-hidden="true">
@@ -4682,8 +4938,8 @@ body.astral-shadow-event .hero{
       </g>
 
       <!-- Ghoul-Augen Overlay (#767 Urblitz-Avatar) -->
-      <g class="ghoul-eye-group" transform="rotate(-4 60.5 77.2)"><ellipse cx="60.5" cy="77.2" rx="6.6" ry="3.5" fill="#020103" stroke="#991b1b" stroke-width="0.65"/><circle cx="60.5" cy="77.06" r="2.2" fill="#7f1d1d"/><circle cx="60.5" cy="77.06" r="0.95" fill="#dc2626"/><path class="ghoul-vein-path" d="M58.2,80.4 Q56.9,83.7 54.9,86.8 M56.4,84.4 L54.0,85.1 M55.6,85.7 L57.3,86.5 M61.5,80.5 Q61.0,83.3 62.6,86.1 M61.7,84.7 L64.1,85.3 M54.7,78.4 Q50.9,80.2 49.0,82.3" fill="none" stroke="#991b1b" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
-      <g class="ghoul-eye-group" transform="rotate(-17 99.8 67.1)"><ellipse cx="99.8" cy="67.1" rx="6.9" ry="3.7" fill="#020103" stroke="#991b1b" stroke-width="0.68"/><circle cx="99.8" cy="66.95" r="2.3" fill="#7f1d1d"/><circle cx="99.8" cy="66.95" r="1.0" fill="#dc2626"/><path class="ghoul-vein-path" d="M97.4,70.5 Q96.0,73.9 93.9,77.3 M95.5,74.7 L93.0,75.4 M94.7,76.1 L96.5,76.9 M100.8,70.6 Q100.4,73.6 102.0,76.5 M101.0,75.1 L103.6,75.7 M93.7,68.4 Q89.8,70.2 87.7,72.5" fill="none" stroke="#991b1b" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-4 60.5 77.2)"><ellipse cx="60.5" cy="77.2" rx="6.6" ry="3.5" fill="#141215" stroke="#050406" stroke-width="0.55"/><ellipse cx="60.5" cy="77.2" rx="5.54" ry="2.87" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M58.43,76.92 Q55.55,76.57 51.39,75.52 L49.15,75.38 M58.50,77.55 Q55.09,78.78 51.59,81.33 L48.75,82.73 M56.41,78.11 Q53.57,80.17 50.73,83.33 L48.49,83.92 M59.28,75.37 Q57.53,73.28 55.75,71.42 M57.73,73.17 L56.87,71.67 M61.63,75.27 Q62.81,73.07 63.47,71.53 M62.35,73.28 L62.61,71.78 M59.84,79.27 Q58.85,82.62 57.99,85.78 M59.05,82.28 L59.97,84.83 M61.11,79.27 Q61.95,82.28 62.48,84.38 M62.43,78.19 Q65.65,79.48 68.75,81.23" fill="none" stroke="#991b1b" stroke-width="0.42" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="60.5" cy="77.2" r="2.35" fill="#881313" stroke="#450a0a" stroke-width="0.35"/><circle cx="60.5" cy="77.2" r="1.83" fill="#dc2626"/><circle cx="60.5" cy="77.2" r="1.36" fill="none" stroke="#f87171" stroke-width="0.38" stroke-dasharray="0.42 0.35" opacity="0.88"/><circle cx="60.5" cy="77.2" r="0.89" fill="#090406"/><circle cx="60.5" cy="77.2" r="0.42" fill="#ef4444"/><circle cx="59.65" cy="78.00" r="0.47" fill="#ffffff" opacity="0.95"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-17 99.8 67.1)"><ellipse cx="99.8" cy="67.1" rx="6.9" ry="3.7" fill="#141215" stroke="#050406" stroke-width="0.58"/><ellipse cx="99.8" cy="67.1" rx="5.80" ry="3.03" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M97.64,66.80 Q94.62,66.43 90.28,65.32 L87.93,65.18 M97.72,67.47 Q94.14,68.77 90.48,71.47 L87.52,72.95 M95.52,68.06 Q92.55,70.24 89.59,73.57 L87.24,74.20 M98.53,65.19 Q96.69,62.96 94.83,60.99 M96.90,62.84 L96.00,61.25 M100.98,65.09 Q102.22,62.73 102.91,61.11 M101.73,62.96 L102.01,61.36 M99.11,69.26 Q98.08,72.83 97.18,76.16 M98.28,72.46 L99.25,75.17 M100.44,69.26 Q101.32,72.46 101.87,74.68 M101.81,68.13 Q105.18,69.50 108.42,71.35" fill="none" stroke="#991b1b" stroke-width="0.44" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="99.8" cy="67.1" r="2.45" fill="#881313" stroke="#450a0a" stroke-width="0.37"/><circle cx="99.8" cy="67.1" r="1.91" fill="#dc2626"/><circle cx="99.8" cy="67.1" r="1.42" fill="none" stroke="#f87171" stroke-width="0.40" stroke-dasharray="0.44 0.37" opacity="0.88"/><circle cx="99.8" cy="67.1" r="0.93" fill="#090406"/><circle cx="99.8" cy="67.1" r="0.44" fill="#ef4444"/><circle cx="98.92" cy="67.93" r="0.49" fill="#ffffff" opacity="0.95"/></g>
       <!-- 3. DIAGONALES SCHWERT LINKS UNTEN (verläuft exakt entlang der violetten Klingenkante von (7, 56) nach (67, 157)) -->
       <polygon points="5,55 15,59 73,157 59,157" fill="url(#vSwordBevelGlow)"/>
       <path d="M7.5 57.5 L24.5 88 L39.2 112 L54.2 136 L66.8 157" fill="none" stroke="url(#vSwordEdgeGrad)" stroke-width="4.2" stroke-linecap="round" opacity="0.62"/>
@@ -4704,8 +4960,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="107.2" cy="60.7" rx="1.55" ry="0.85" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="107.2" cy="60.7" rx="0.58" ry="1.1" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(9 69.8 57.3)"><ellipse cx="69.8" cy="57.3" rx="4.2" ry="2.1" fill="#020103" stroke="#991b1b" stroke-width="0.41"/><circle cx="69.8" cy="57.22" r="1.45" fill="#7f1d1d"/><circle cx="69.8" cy="57.22" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M68.3,59.2 Q67.5,61.2 66.2,63.1 M67.2,61.6 L65.7,62.0 M66.7,62.4 L67.8,62.9 M70.4,59.3 Q70.1,61.0 71.1,62.7 M70.6,61.8 L72.1,62.2 M66.1,58.0 Q63.7,59.1 62.4,60.3" fill="none" stroke="#991b1b" stroke-width="0.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
-      <g class="ghoul-eye-group" transform="rotate(-6 107.2 60.8)"><ellipse cx="107.2" cy="60.8" rx="3.6" ry="1.9" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="107.2" cy="60.72" r="1.3" fill="#7f1d1d"/><circle cx="107.2" cy="60.72" r="0.6" fill="#dc2626"/><path class="ghoul-vein-path" d="M105.9,62.5 Q105.2,64.3 104.1,66.0 M105.0,64.7 L103.7,65.1 M104.5,65.4 L105.5,65.8 M107.7,62.6 Q107.5,64.1 108.4,65.6 M107.8,64.9 L109.2,65.2 M104.0,61.5 Q102.0,62.4 100.9,63.6" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(9 69.8 57.3)"><ellipse cx="69.8" cy="57.3" rx="4.2" ry="2.1" fill="#141215" stroke="#050406" stroke-width="0.35"/><ellipse cx="69.8" cy="57.3" rx="3.53" ry="1.72" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M68.44,57.13 Q66.65,56.92 64.00,56.29 L62.58,56.21 M68.48,57.51 Q66.36,58.24 64.13,59.78 L62.32,60.62 M67.20,57.85 Q65.39,59.08 63.58,60.97 L62.16,61.33 M68.99,56.09 Q67.91,54.95 66.78,53.83 M68.04,54.88 L67.49,53.98 M70.54,56.03 Q71.27,54.82 71.69,53.90 M70.98,54.95 L71.14,54.04 M69.37,58.66 Q68.75,60.55 68.20,62.45 M68.88,60.34 L69.46,61.88 M70.20,58.66 Q70.72,60.34 71.06,61.60 M71.07,57.95 Q73.08,58.66 75.05,59.71" fill="none" stroke="#991b1b" stroke-width="0.27" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="69.8" cy="57.3" r="1.55" fill="#881313" stroke="#450a0a" stroke-width="0.22"/><circle cx="69.8" cy="57.3" r="1.21" fill="#dc2626"/><circle cx="69.8" cy="57.3" r="0.90" fill="none" stroke="#f87171" stroke-width="0.24" stroke-dasharray="0.27 0.22" opacity="0.88"/><circle cx="69.8" cy="57.3" r="0.59" fill="#090406"/><circle cx="69.8" cy="57.3" r="0.28" fill="#ef4444"/><circle cx="69.24" cy="57.83" r="0.31" fill="#ffffff" opacity="0.95"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-6 107.2 60.8)"><ellipse cx="107.2" cy="60.8" rx="3.6" ry="1.9" fill="#141215" stroke="#050406" stroke-width="0.30"/><ellipse cx="107.2" cy="60.8" rx="3.02" ry="1.56" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M105.97,60.65 Q104.50,60.46 102.23,59.89 L101.01,59.81 M106.01,60.99 Q104.25,61.65 102.34,63.04 L100.79,63.80 M104.97,61.29 Q103.42,62.41 101.87,64.12 L100.65,64.45 M106.47,59.71 Q105.58,58.67 104.61,57.66 M105.69,58.61 L105.22,57.80 M107.87,59.65 Q108.46,58.56 108.82,57.72 M108.21,58.67 L108.35,57.85 M106.81,62.03 Q106.30,63.74 105.83,65.45 M106.41,63.55 L106.91,64.94 M107.56,62.03 Q107.99,63.55 108.28,64.69 M108.35,61.39 Q110.01,62.03 111.70,62.98" fill="none" stroke="#991b1b" stroke-width="0.23" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="107.2" cy="60.8" r="1.40" fill="#881313" stroke="#450a0a" stroke-width="0.19"/><circle cx="107.2" cy="60.8" r="1.09" fill="#dc2626"/><circle cx="107.2" cy="60.8" r="0.81" fill="none" stroke="#f87171" stroke-width="0.21" stroke-dasharray="0.23 0.19" opacity="0.88"/><circle cx="107.2" cy="60.8" r="0.53" fill="#090406"/><circle cx="107.2" cy="60.8" r="0.25" fill="#ef4444"/><circle cx="106.70" cy="61.28" r="0.28" fill="#ffffff" opacity="0.95"/></g>
       <!-- Diagonales Schwert links (exakt entlang der Klinge von VaelithAlt4) -->
       <polygon points="0,20 14,0 24,0 66,160 42,160" fill="url(#vSwordBevelGlow)" opacity="0.85"/>
       <path d="M1.5 22 L13.5 60 L25.5 98 L35.5 132 L43.5 160" fill="none" stroke="url(#vSwordEdgeGrad)" stroke-width="4.4" stroke-linecap="round" opacity="0.72"/>
@@ -4727,8 +4983,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="76.5" cy="50.9" rx="1.9" ry="1.15" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="76.5" cy="50.9" rx="0.68" ry="1.45" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(6 31.8 64.5)"><ellipse cx="31.8" cy="64.5" rx="3.9" ry="2.2" fill="#020103" stroke="#991b1b" stroke-width="0.38"/><circle cx="31.8" cy="64.41" r="1.45" fill="#7f1d1d"/><circle cx="31.8" cy="64.41" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M30.4,66.5 Q29.7,68.6 28.5,70.5 M29.4,69.0 L28.0,69.5 M28.9,69.8 L29.9,70.3 M32.4,66.6 Q32.1,68.3 33.0,70.1 M32.5,69.2 L33.9,69.6 M28.4,65.3 Q26.1,66.4 25.0,67.7" fill="none" stroke="#991b1b" stroke-width="0.31" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
-      <g class="ghoul-eye-group" transform="rotate(-14 76.5 51.0)"><ellipse cx="76.5" cy="51.0" rx="4.5" ry="2.6" fill="#020103" stroke="#991b1b" stroke-width="0.44"/><circle cx="76.5" cy="50.90" r="1.7" fill="#7f1d1d"/><circle cx="76.5" cy="50.90" r="0.72" fill="#dc2626"/><path class="ghoul-vein-path" d="M74.9,53.4 Q74.0,55.8 72.7,58.1 M73.7,56.3 L72.1,56.9 M73.2,57.3 L74.3,57.9 M77.2,53.5 Q76.9,55.5 77.9,57.6 M77.3,56.6 L79.0,57.0 M72.5,51.9 Q70.0,53.2 68.6,54.8" fill="none" stroke="#991b1b" stroke-width="0.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(6 31.8 64.5)"><ellipse cx="31.8" cy="64.5" rx="3.9" ry="2.2" fill="#141215" stroke="#050406" stroke-width="0.33"/><ellipse cx="31.8" cy="64.5" rx="3.28" ry="1.80" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M30.44,64.32 Q28.88,64.10 26.42,63.44 L25.09,63.36 M30.48,64.72 Q28.60,65.49 26.54,67.10 L24.86,67.98 M29.38,65.07 Q27.71,66.37 26.03,68.35 L24.70,68.72 M30.99,63.29 Q30.05,62.04 28.99,60.87 M30.16,61.97 L29.66,61.02 M32.54,63.23 Q33.16,61.90 33.55,60.94 M32.89,62.04 L33.05,61.09 M31.37,65.86 Q30.82,67.91 30.32,69.89 M30.94,67.69 L31.49,69.30 M32.20,65.86 Q32.66,67.69 32.97,69.01 M33.07,65.15 Q34.84,65.93 36.67,67.03" fill="none" stroke="#991b1b" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="31.8" cy="64.5" r="1.55" fill="#881313" stroke="#450a0a" stroke-width="0.21"/><circle cx="31.8" cy="64.5" r="1.21" fill="#dc2626"/><circle cx="31.8" cy="64.5" r="0.90" fill="none" stroke="#f87171" stroke-width="0.22" stroke-dasharray="0.25 0.21" opacity="0.88"/><circle cx="31.8" cy="64.5" r="0.59" fill="#090406"/><circle cx="31.8" cy="64.5" r="0.28" fill="#ef4444"/><circle cx="31.24" cy="65.03" r="0.31" fill="#ffffff" opacity="0.95"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-14 76.5 51.0)"><ellipse cx="76.5" cy="51.0" rx="4.5" ry="2.6" fill="#141215" stroke="#050406" stroke-width="0.38"/><ellipse cx="76.5" cy="51.0" rx="3.78" ry="2.13" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M74.92,50.79 Q73.12,50.53 70.29,49.75 L68.76,49.65 M74.97,51.26 Q72.81,52.17 70.42,54.07 L68.49,55.11 M73.71,51.68 Q71.78,53.21 69.84,55.55 L68.31,55.99 M75.56,49.60 Q74.47,48.09 73.26,46.71 M74.61,48.01 L74.03,46.89 M77.36,49.52 Q78.08,47.93 78.53,46.79 M77.76,48.09 L77.94,46.97 M76.00,52.58 Q75.38,55.03 74.79,57.37 M75.51,54.77 L76.14,56.67 M76.97,52.58 Q77.49,54.77 77.85,56.33 M77.98,51.76 Q80.01,52.69 82.12,53.99" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="76.5" cy="51.0" r="1.80" fill="#881313" stroke="#450a0a" stroke-width="0.24"/><circle cx="76.5" cy="51.0" r="1.40" fill="#dc2626"/><circle cx="76.5" cy="51.0" r="1.04" fill="none" stroke="#f87171" stroke-width="0.26" stroke-dasharray="0.29 0.24" opacity="0.88"/><circle cx="76.5" cy="51.0" r="0.68" fill="#090406"/><circle cx="76.5" cy="51.0" r="0.32" fill="#ef4444"/><circle cx="75.85" cy="51.61" r="0.36" fill="#ffffff" opacity="0.95"/></g>
       <!-- Diagonales Schwert von oben-rechts (146,0 .. 160,12) nach unten-links (31,148 .. 45,156) -->
       <polygon points="146,0 160,0 160,12 45,156 31,148" fill="url(#vSwordBevelGlowRight)" opacity="0.84"/>
       <path d="M156 2 L128 37 L98 74 L68 112 L42 146" fill="none" stroke="url(#vSwordEdgeGradRight)" stroke-width="4.4" stroke-linecap="round" opacity="0.72"/>
@@ -4750,8 +5006,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="84.3" cy="63.4" rx="1.45" ry="1.0" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="84.3" cy="63.4" rx="0.58" ry="1.25" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(4 47.2 72.3)"><ellipse cx="47.2" cy="72.3" rx="4.0" ry="2.1" fill="#020103" stroke="#991b1b" stroke-width="0.39"/><circle cx="47.2" cy="72.22" r="1.45" fill="#7f1d1d"/><circle cx="47.2" cy="72.22" r="0.65" fill="#dc2626"/><path class="ghoul-vein-path" d="M45.8,74.2 Q45.0,76.2 43.8,78.1 M44.7,76.6 L43.3,77.0 M44.2,77.4 L45.3,77.9 M47.8,74.3 Q47.5,76.0 48.5,77.7 M47.9,76.8 L49.4,77.2 M43.7,73.0 Q41.4,74.1 40.2,75.3" fill="none" stroke="#991b1b" stroke-width="0.32" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
-      <g class="ghoul-eye-group" transform="rotate(-18 84.3 63.5)"><ellipse cx="84.3" cy="63.5" rx="3.3" ry="2.2" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="84.3" cy="63.41" r="1.3" fill="#7f1d1d"/><circle cx="84.3" cy="63.41" r="0.6" fill="#dc2626"/><path class="ghoul-vein-path" d="M83.1,65.5 Q82.5,67.6 81.5,69.5 M82.3,68.0 L81.1,68.5 M81.9,68.8 L82.7,69.3 M84.8,65.6 Q84.6,67.3 85.4,69.1 M84.9,68.2 L86.1,68.6 M81.4,64.3 Q79.5,65.4 78.5,66.7" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(4 47.2 72.3)"><ellipse cx="47.2" cy="72.3" rx="4.0" ry="2.1" fill="#141215" stroke="#050406" stroke-width="0.33"/><ellipse cx="47.2" cy="72.3" rx="3.36" ry="1.72" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M45.84,72.13 Q44.20,71.92 41.68,71.29 L40.32,71.21 M45.88,72.51 Q43.92,73.24 41.80,74.78 L40.08,75.62 M44.72,72.85 Q43.00,74.08 41.28,75.97 L39.92,76.33 M46.39,71.09 Q45.40,69.95 44.32,68.83 M45.52,69.88 L45.00,68.98 M47.94,71.03 Q48.60,69.82 49.00,68.90 M48.32,69.95 L48.48,69.05 M46.77,73.66 Q46.20,75.55 45.68,77.44 M46.32,75.34 L46.88,76.88 M47.60,73.66 Q48.08,75.34 48.40,76.60 M48.47,72.95 Q50.32,73.66 52.20,74.72" fill="none" stroke="#991b1b" stroke-width="0.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="47.2" cy="72.3" r="1.55" fill="#881313" stroke="#450a0a" stroke-width="0.21"/><circle cx="47.2" cy="72.3" r="1.21" fill="#dc2626"/><circle cx="47.2" cy="72.3" r="0.90" fill="none" stroke="#f87171" stroke-width="0.23" stroke-dasharray="0.25 0.21" opacity="0.88"/><circle cx="47.2" cy="72.3" r="0.59" fill="#090406"/><circle cx="47.2" cy="72.3" r="0.28" fill="#ef4444"/><circle cx="46.64" cy="72.83" r="0.31" fill="#ffffff" opacity="0.95"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-18 84.3 63.5)"><ellipse cx="84.3" cy="63.5" rx="3.3" ry="2.2" fill="#141215" stroke="#050406" stroke-width="0.30"/><ellipse cx="84.3" cy="63.5" rx="2.77" ry="1.80" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M83.07,63.32 Q81.83,63.10 79.75,62.44 L78.62,62.36 M83.11,63.72 Q81.59,64.49 79.84,66.10 L78.43,66.98 M82.25,64.07 Q80.83,65.37 79.42,67.35 L78.29,67.72 M83.57,62.41 Q82.81,61.04 81.92,59.87 M82.91,60.97 L82.48,60.02 M84.97,62.35 Q85.45,60.90 85.78,59.94 M85.22,61.04 L85.36,60.09 M83.91,64.73 Q83.47,66.91 83.05,68.89 M83.57,66.69 L84.04,68.30 M84.66,64.73 Q85.03,66.69 85.29,68.01 M85.45,64.09 Q86.87,64.93 88.42,66.03" fill="none" stroke="#991b1b" stroke-width="0.23" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="84.3" cy="63.5" r="1.40" fill="#881313" stroke="#450a0a" stroke-width="0.19"/><circle cx="84.3" cy="63.5" r="1.09" fill="#dc2626"/><circle cx="84.3" cy="63.5" r="0.81" fill="none" stroke="#f87171" stroke-width="0.21" stroke-dasharray="0.23 0.19" opacity="0.88"/><circle cx="84.3" cy="63.5" r="0.53" fill="#090406"/><circle cx="84.3" cy="63.5" r="0.25" fill="#ef4444"/><circle cx="83.80" cy="63.98" r="0.28" fill="#ffffff" opacity="0.95"/></g>
       <!-- Breites Runenschwert exakt innerhalb der beiden äußeren Klingenkanten: Oberkante (150,28)->(64,127), Unterkante (159,64)->(88,148) -->
       <polygon points="150,28 160,64 88,148 85,147 80,114 65,131 64,127" fill="url(#vSwordBevelGlowRight)" opacity="0.72"/>
       <!-- Obere linke Klingenschneide (strikt außen am Klingenrand von 150,28 bis 66,125 und etwas kürzer) -->
@@ -4777,8 +5033,8 @@ body.astral-shadow-event .hero{
        <ellipse cx="102.5" cy="58.0" rx="1.45" ry="0.78" fill="#ffffff" opacity="0.86"/>
        <ellipse cx="102.5" cy="58.0" rx="0.54" ry="1.05" style="fill:var(--fx-core,#ffffff)" opacity="0.98"/>
       </g>
-      <g class="ghoul-eye-group" transform="rotate(8 67.3 61.0)"><ellipse cx="67.3" cy="61.0" rx="3.3" ry="1.6" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="67.3" cy="60.94" r="1.15" fill="#7f1d1d"/><circle cx="67.3" cy="60.94" r="0.55" fill="#dc2626"/><path class="ghoul-vein-path" d="M66.1,62.5 Q65.5,64.0 64.5,65.4 M65.3,64.3 L64.1,64.6 M64.9,64.9 L65.7,65.2 M67.8,62.5 Q67.6,63.8 68.4,65.1 M67.9,64.4 L69.1,64.7 M64.4,61.6 Q62.5,62.4 61.5,63.3" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
-      <g class="ghoul-eye-group" transform="rotate(-11 102.5 58.1)"><ellipse cx="102.5" cy="58.1" rx="3.4" ry="1.7" fill="#020103" stroke="#991b1b" stroke-width="0.36"/><circle cx="102.5" cy="58.03" r="1.2" fill="#7f1d1d"/><circle cx="102.5" cy="58.03" r="0.55" fill="#dc2626"/><path class="ghoul-vein-path" d="M101.3,59.7 Q100.6,61.2 99.6,62.8 M100.4,61.6 L99.2,61.9 M100.0,62.2 L100.9,62.6 M103.0,59.7 Q102.8,61.1 103.6,62.4 M103.1,61.8 L104.4,62.0 M99.5,58.7 Q97.6,59.5 96.5,60.6" fill="none" stroke="#991b1b" stroke-width="0.29" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/></g>
+      <g class="ghoul-eye-group" transform="rotate(8 67.3 61.0)"><ellipse cx="67.3" cy="61.0" rx="3.3" ry="1.6" fill="#141215" stroke="#050406" stroke-width="0.30"/><ellipse cx="67.3" cy="61.0" rx="2.77" ry="1.31" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M66.20,60.87 Q64.83,60.71 62.75,60.23 L61.62,60.17 M66.24,61.16 Q64.59,61.72 62.84,62.89 L61.43,63.53 M65.25,61.42 Q63.83,62.36 62.42,63.80 L61.29,64.07 M66.65,60.02 Q65.81,59.21 64.92,58.36 M65.91,59.16 L65.48,58.47 M67.90,59.98 Q68.45,59.11 68.78,58.41 M68.22,59.21 L68.36,58.52 M66.95,62.10 Q66.47,63.48 66.05,64.92 M66.57,63.32 L67.04,64.49 M67.62,62.10 Q68.03,63.32 68.29,64.28 M68.33,61.52 Q69.87,62.04 71.42,62.84" fill="none" stroke="#991b1b" stroke-width="0.23" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="67.3" cy="61.0" r="1.25" fill="#881313" stroke="#450a0a" stroke-width="0.19"/><circle cx="67.3" cy="61.0" r="0.98" fill="#dc2626"/><circle cx="67.3" cy="61.0" r="0.72" fill="none" stroke="#f87171" stroke-width="0.21" stroke-dasharray="0.23 0.19" opacity="0.88"/><circle cx="67.3" cy="61.0" r="0.47" fill="#090406"/><circle cx="67.3" cy="61.0" r="0.22" fill="#ef4444"/><circle cx="66.85" cy="61.42" r="0.25" fill="#ffffff" opacity="0.95"/></g>
+      <g class="ghoul-eye-group" transform="rotate(-11 102.5 58.1)"><ellipse cx="102.5" cy="58.1" rx="3.4" ry="1.7" fill="#141215" stroke="#050406" stroke-width="0.30"/><ellipse cx="102.5" cy="58.1" rx="2.86" ry="1.39" fill="#1d1a1e"/><path class="ghoul-vein-path" d="M101.36,57.96 Q99.95,57.79 97.81,57.28 L96.65,57.22 M101.39,58.27 Q99.71,58.87 97.91,60.11 L96.45,60.79 M100.39,58.54 Q98.93,59.55 97.47,61.08 L96.31,61.36 M101.82,57.09 Q100.97,56.20 100.05,55.30 M101.07,56.15 L100.63,55.41 M103.12,57.03 Q103.69,56.09 104.03,55.35 M103.45,56.20 L103.59,55.47 M102.14,59.24 Q101.65,60.73 101.21,62.27 M101.75,60.56 L102.23,61.81 M102.84,59.24 Q103.25,60.56 103.52,61.59 M103.57,58.65 Q105.15,59.20 106.75,60.05" fill="none" stroke="#991b1b" stroke-width="0.23" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/><circle cx="102.5" cy="58.1" r="1.30" fill="#881313" stroke="#450a0a" stroke-width="0.19"/><circle cx="102.5" cy="58.1" r="1.01" fill="#dc2626"/><circle cx="102.5" cy="58.1" r="0.75" fill="none" stroke="#f87171" stroke-width="0.21" stroke-dasharray="0.23 0.19" opacity="0.88"/><circle cx="102.5" cy="58.1" r="0.49" fill="#090406"/><circle cx="102.5" cy="58.1" r="0.23" fill="#ef4444"/><circle cx="102.03" cy="58.54" r="0.26" fill="#ffffff" opacity="0.95"/></g>
       <!-- Diagonales Schwert rechts unten von (160,54 .. 160,104) zum Heft bei (102,120 .. 120,144) -->
       <polygon points="160,54 160,104 120,144 102,120" fill="url(#vSwordBevelGlowRight)" opacity="0.85"/>
       <path d="M159 56 L144 73 L129 90 L115 106 L104 119" fill="none" stroke="url(#vSwordEdgeGradRight)" stroke-width="4.2" stroke-linecap="round" opacity="0.74"/>
@@ -5003,9 +5259,13 @@ body.astral-shadow-event .hero{
       <span id="loungeHygieneText" style="color:var(--pink);font-weight:800">50% · Ausgeglichen</span>
      </div>
      <div class="bar"><span id="loungeHygieneBar" style="width:50%;background:linear-gradient(90deg,#f472b6,#ffd166)"></span></div>
-     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:9.5px;color:var(--muted)">
+     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:9.5px;color:var(--muted)">
       <span id="loungeActiveBuffStatus">Kein aktiver Lounge-Segen</span>
-      <button type="button" class="reaction-reset" id="returnToCasualBtn" style="color:var(--cyan)">🛋 Casual-Ansicht</button>
+      <div style="display:inline-flex;align-items:center;gap:6px">
+       <span class="mood-aura-pill" id="loungeMoodAuraPill">🌸 Stimmung: Ruhig</span>
+       <button type="button" class="reaction-reset" id="toggleLoungeRainBtn" style="color:#bae6fd">🌧 Fensterregen: Aus</button>
+       <button type="button" class="reaction-reset" id="returnToCasualBtn" style="color:var(--cyan)">🛋 Casual-Ansicht</button>
+      </div>
      </div>
     </div>
    </div>
@@ -5027,6 +5287,7 @@ body.astral-shadow-event .hero{
    <div class="ap-status-bar" id="loungeApBar"></div>
    <div style="display:flex;justify-content:center;margin-bottom:8px"><span class="harmony-pill" id="loungeHarmonyPill">⚖ Innere Harmonie: Inaktiv</span></div>
    <div class="lounge-activity-grid" id="loungeActivityGrid"></div>
+   <div class="wishlist-card" id="loungeWishlistBox"></div>
    <div class="lounge-visitor-card" id="loungeAudienceBox"></div>
    <div class="lounge-visitor-card" id="loungeVisitorBox"></div>
    <div class="lounge-visitor-card" id="loungeCompanionGamesBox" style="border-color:color-mix(in srgb, var(--gold) 45%, var(--line))"></div>
@@ -5068,6 +5329,7 @@ body.astral-shadow-event .hero{
    <div class="nsfw-activity-grid" id="nsfwActivityGrid"></div>
    <div class="gemach-haunting-card" id="gemachHauntingBox" style="display:none"></div>
    <div class="lounge-visitor-card" id="gemachVisitorBox" style="border-color:color-mix(in srgb, #fb7185 50%, var(--line))"></div>
+   <div class="desk-notes-card" id="gemachDeskNotesBox"></div>
    <div class="diary-notes-card" id="gemachDiaryBox"></div>
   </div>
  </div>
@@ -5113,7 +5375,7 @@ body.astral-shadow-event .hero{
 <section class="page" id="page-prestige">
  <div class="section">
   <div class="sectionhead"><h2>Echo der Ewigkeit</h2><span class="small">Prestige</span></div>
-  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zyklus #<span id="reincarnationCountDisplay">0</span></span></h3><p>Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub.</p><div style="font-size:12px;margin-bottom:12px">Voraussichtliche Belohnung: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div id="integratedNgPlusSlot" style="margin-top:10px"></div><div class="notice">Erfordert mindestens Gebiet 10. Gold, Blitzessenz und Stufenfortschritt werden zurückgesetzt.</div></div>
+  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zeitalterzyklus #<span id="reincarnationCountDisplay">0</span> · Ascension <span id="ngPlusCycleInline">0</span></span></h3><p id="prestigeHeroDesc">Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub – und ab Stufe 150 steigt dein <strong>Zeitalterzyklus</strong> automatisch eine Ascension-Stufe auf (doppelte Basis-Werte &amp; +3 Transzendenz-Punkte)!</p><div style="font-size:12px;margin-bottom:12px">Zyklus-Ertrag: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong> <span id="ngPlusInlineBonus" style="color:#ffd166;font-weight:800"></span></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div id="integratedNgPlusSlot" style="margin-top:8px"></div><div class="notice">Erfordert mindestens Gebiet 10. Ab Stufe 150 gewährt ein neuer Zeitalterzyklus zusätzlich eine Ascension-Stufe (2x Basis-Macht + 3 Transzendenz-Punkte).</div></div>
  </div>
  <div class="section">
   <div class="sectionhead"><h2>Erinnerungsbaum</h2><span class="small">Dauerhafte Verbesserungen</span></div>
@@ -5591,6 +5853,17 @@ body.astral-shadow-event .hero{
      </select>
     </div>
     <div class="settings-field" style="margin:10px 0 8px">
+     <label for="portraitParticlesSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">✨ Porträt-Partikel-Effekt</label>
+     <select id="portraitParticlesSelect" aria-label="Porträt-Partikel-Effekt auswählen">
+      <option value="auto">✦ Auto (Passend zum Gebiet / Event)</option>
+      <option value="embers">🔥 Sternenasche-Funken</option>
+      <option value="snow">❄️ Eiskristall-Schneeflocken</option>
+      <option value="sakura">🌸 Äther-Kirschblüten</option>
+      <option value="void">🌑 Schwarze Reiatsu-Funken</option>
+      <option value="off">○ Deaktiviert</option>
+     </select>
+    </div>
+    <div class="settings-field" style="margin:10px 0 8px">
      <label for="portraitFrameSelect" style="font-size:11px;color:var(--cyan);margin-bottom:5px">Porträt-Rahmen-Stil (7 Designs)</label>
      <select id="portraitFrameSelect" aria-label="Porträt-Rahmen-Stil auswählen">
       <option value="standard">✦ Standard-Energie-Ring</option>
@@ -5712,7 +5985,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',portraitParticles:'auto',loungeRain:false,claimedWishes:[],readDeskNotes:[],compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -5736,7 +6009,7 @@ const titleData=[
  {id:'wrathful',name:'Zorniges Donnergericht',fxName:'Blutrot & Goldener Blitzkern (#ff1e42 / #ffd166)',colors:{main:'#ff1e42',mainName:'Gerichts-Blutrot',sub:'#590d22',subName:'Schwarzkarmesin',core:'#ffd166',coreName:'Gold-Blitzkern'},desc:'Besonderheit: Außen blutrote Zorn-Blitze, während das Innere jedes Blitzes (Blitz-Kern) in reinem Gold (#ffd166) statt Weiß aufleuchtet!',unlock:()=>(state.wrathCount||0)>=3||state.unlockedTitles.includes('wrathful'),condition:'Chroniken: 3x zornig auf Sterbliche reagieren'},
  {id:'tribut7',name:'Hüterin des Siebten Tributs',fxName:'Sonnen-Gold & Purpur-Magenta (#ffd166 / #b5179e)',colors:{main:'#ffd166',mainName:'Tribut-Gold',sub:'#b5179e',subName:'Purpur-Magenta',core:'#ffffff',coreName:'Reinweiß'},desc:'Zweifarbige 7-Tage-Aura: Goldene Hauptblitze und Ringe, unterlegt mit einem königlichen Purpur-Magenta-Schatten.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=7||state.dailyLogin.totalDays>=7))||state.unlockedTitles.includes('tribut7')),condition:'Tribut-Gewölbe: 7 Login-Tage erreichen'},
  {id:'tribut30',name:'Ewige Tribut-Souveränin',fxName:'Prisma-Türkis, Violett & Gold (#00f5d4 / #9b5de5)',colors:{main:'#00f5d4',mainName:'Prisma-Türkis',sub:'#9b5de5',subName:'Astral-Violett',core:'#ffffff',coreName:'Reinweiß'},desc:'Dreifarbige 30-Tage-Meisteraura: Prisma-Türkis für Aura & Ringe, Astral-Violett als Tiefen-Glow und gold-weiße Blitze.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=30||state.dailyLogin.totalDays>=30))||state.unlockedTitles.includes('tribut30')),condition:'Tribut-Gewölbe: 30 Login-Tage erreichen'},
- {id:'sovereign_oath',name:'Urgöttin von Himmel & Unterwelt',fxName:'Kaiser-Gold, Purpur & Cyan (#ffd166 / #38bdf8)',colors:{main:'#ffd166',mainName:'Souverän-Gold',sub:'#7e22ce',subName:'Imperiums-Purpur',core:'#e0faff',coreName:'Himmels-Weiß'},desc:'Vaeliths Souveränitäts-Schwur: Vereint göttliche Harmonie und die Herrschaft über die Unterwelt in golden-purpurnen Blitzen.',unlock:()=>((typeof getVaelithTrustInfo==='function'&&getVaelithTrustInfo().pts>=100)&&Array.isArray(state.conqueredDistricts)&&state.conqueredDistricts.length>=4&&(Number(state.ngPlusCount)||0)>=1)||state.unlockedTitles.includes('sovereign_oath'),condition:'100 % Vertrauen, 4 Bezirke & Neues Spiel+ #1'}
+ {id:'sovereign_oath',name:'Urgöttin von Himmel & Unterwelt',fxName:'Kaiser-Gold, Purpur & Cyan (#ffd166 / #38bdf8)',colors:{main:'#ffd166',mainName:'Souverän-Gold',sub:'#7e22ce',subName:'Imperiums-Purpur',core:'#e0faff',coreName:'Himmels-Weiß'},desc:'Vaeliths Souveränitäts-Schwur: Vereint göttliche Harmonie und die Herrschaft über die Unterwelt in golden-purpurnen Blitzen.',unlock:()=>((typeof getVaelithTrustInfo==='function'&&getVaelithTrustInfo().pts>=100)&&Array.isArray(state.conqueredDistricts)&&state.conqueredDistricts.length>=4&&(Number(state.ngPlusCount)||0)>=1)||state.unlockedTitles.includes('sovereign_oath'),condition:'100 % Vertrauen, 4 Bezirke & Ascension 1'}
 ];
 function allTitlesUnlocked(){
  return Array.isArray(state.unlockedTitles)&&titleData.every(t=>state.unlockedTitles.includes(t.id));
@@ -8250,6 +8523,7 @@ function renderNsfwPage(force=false){
 
  // Geheime Gedanken & Tagebuch-Notizen
  checkGemachDiaryUnlocks();
+ renderGemachDeskNotesBox();
  const diaryBox=$('gemachDiaryBox');
  if(diaryBox){
   const unlList=state.nsfw.unlockedDiaryIds||[];
@@ -8444,7 +8718,8 @@ function enemyMaxForStage(st,isInvasion=false,isInq=false){
  const isSeraphWave=Boolean(isEyeWave&&state.aureonEyeWave.type==='seraph');
  // Invasionen & Aureons-Auge-Exekutionswellen skalieren IMMER mit der Vorstoß-Stufe (getHighestStage)!
  const effSt=(isInvasion||isEyeWave)?getHighestStage():st;
- const mult=isInvasion?8.5:(isSeraphWave?9.2:(isEyeWave?3.8:((effSt%10===0)?7:(isInq?3.6:1))));
+ const isSealBarrier=(!isInvasion&&!isEyeWave&&!isInq&&effSt>=25&&effSt%25===0);
+ const mult=isInvasion?8.5:(isSeraphWave?9.2:(isEyeWave?3.8:(isSealBarrier?11.5:((effSt%10===0)?7:(isInq?3.6:1)))));
  return Math.max(10,Math.floor(35*Math.pow(1.19,Math.max(1,effSt)-1)*mult*(moral.hpMult||1)));
 }
 function enemyMax(){
@@ -9064,8 +9339,31 @@ function prestigeGain(){
  const deepMult=deepBosses>0?Math.pow(1.22,deepBosses):1;
  return Math.max(1,Math.floor(Math.sqrt(hs-8)*deepMult*(1+state.talents.truth*.1)*mirrorMult*(anom.echoMult||1))+(seas?seas.bonusEcho||0:0));
 }
-function doPrestige(){let gain=prestigeGain();if(gain<1)return; if(!confirm('Ein neues Zeitalter beginnen? Du erhältst '+gain+' Echos. Gold, Essenz, Stufen und die Offline-Ertragshistorie werden zurückgesetzt.'))return;
- state.echoes+=gain;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;state.reincarnations=(state.reincarnations||0)+1;state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8;state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');save()}
+function doPrestige(){
+ let gain=prestigeGain();
+ const hs=getHighestStage();
+ const isNgAscension=hs>=150;
+ if(gain<1&&!isNgAscension)return;
+ const nextNg=(Number(state.ngPlusCount)||0)+1;
+ const msg=isNgAscension
+  ? `👑 ZEITALTERZYKLUS #${(state.reincarnations||0)+1} (ASCENSION ${nextNg}) BEGINNEN?\n\nDu hast Stufe ${hs} erreicht! Dein neuer Zeitalterzyklus steigt auf Ascension ${nextNg} auf:\n• +${gain} Ewigkeitsechos & +3 Transzendenz-Punkte\n• Dauerhaft DOPPELTE Basis-Werte (${Math.pow(2,nextNg)}x Grundmacht) & Urgöttin-Emblem!`
+  : `Ein neues Zeitalter beginnen? Du erhältst ${gain} Echos. Gold, Essenz, Stufen und die Offline-Ertragshistorie werden zurückgesetzt.`;
+ if(!confirm(msg))return;
+ state.echoes+=gain;
+ if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+gain;
+ state.reincarnations=(state.reincarnations||0)+1;
+ if(isNgAscension){
+  state.ngPlusCount=nextNg;
+  state.transcendencePts=(Number(state.transcendencePts)||0)+3;
+ }
+ state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8*getNgPlusMult();state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();
+ if(isNgAscension){
+  say(`👑 ZEITALTERZYKLUS #${state.reincarnations} (ASCENSION ${nextNg})! Vaelith erwacht mit ${getNgPlusMult()}x Basis-Macht!`);
+  toast(`👑 Zeitalterzyklus (Ascension ${nextNg}): +${gain} Echos & ${getNgPlusMult()}x Basis!`);
+ }else{
+  say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');
+  toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');
+ };save()}
 let domBuilt=false;
 function buildInteractiveLists(){
  $('upgradeGrid').innerHTML=upgradeData.map(u=>`<div class="card" id="up-card-${u.id}"><div class="cardhead"><div class="cardicon">${u.icon}</div><div><div class="cardtitle">${u.name}</div><div class="level" id="up-lvl-${u.id}">Rang 0</div></div></div><div class="carddesc">${u.desc}<span class="stat-val-line"><br>${u.stat}</span></div><button class="buy" type="button" id="up-btn-${u.id}" data-up="${u.id}">⬡ 0 Gold</button><button class="refine-btn" type="button" id="up-ref-${u.id}" title="Mit Spiegelscherben dauerhaft veredeln (+20 % Grundwert pro Stufe, bleibt nach Prestige)">🪞 Veredeln ✦0/10 (1 Scherbe)</button></div>`).join('');
@@ -9706,9 +10004,9 @@ function getNgPlusMult(){
 }
 function triggerNewGamePlus(){
  const hs=getHighestStage();
- if(hs<150){toast('🔒 Neues Spiel+ wird erst ab Stufe 150 freigeschaltet!');return;}
+ if(hs<150){toast('🔒 Zyklus-Ascension wird erst ab Stufe 150 freigeschaltet!');return;}
  const nextNg=(Number(state.ngPlusCount)||0)+1;
- if(!confirm(`⚡ NEUES SPIEL+ #${nextNg} STARTEN?\n\nDu beginnst einen neuen Aufstieg mit dauerhaftem URGÖTTIN-EMBLEM und DOPPELTEN Basis-Werten (${Math.pow(2,nextNg)}x Grundmacht)! Deine Statistik & dein Emblem bleiben erhalten.`))return;
+ if(!confirm(`⚡ ZEITALTERZYKLUS (ASCENSION ${nextNg}) STARTEN?\n\nDu beginnst einen neuen Zyklus mit dauerhaftem URGÖTTIN-EMBLEM und DOPPELTEN Basis-Werten (${Math.pow(2,nextNg)}x Grundmacht)! Deine Statistik & dein Emblem bleiben erhalten.`))return;
  state.ngPlusCount=nextNg;state.transcendencePts=(Number(state.transcendencePts)||0)+3;
  state.gold=0;state.essence=0;state.echoes=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;
  state.kills=0;state.bossKills=0;
@@ -9722,8 +10020,8 @@ function triggerNewGamePlus(){
  playSound('boss');
  triggerCyberExplosion();
  resetEnemy();
- say(`👑 NEUES SPIEL+ #${nextNg} BEGONNEN! Vaelith trägt das Urgöttin-Emblem mit ${getNgPlusMult()}x Basis-Macht!`);
- toast(`👑 Neues Spiel+ #${nextNg} aktiv (${getNgPlusMult()}x Basis-Werte)!`);
+ say(`👑 ZEITALTERZYKLUS (ASCENSION ${nextNg}) BEGONNEN! Vaelith trägt das Urgöttin-Emblem mit ${getNgPlusMult()}x Basis-Macht!`);
+ toast(`👑 Zeitalterzyklus (Ascension ${nextNg}) aktiv (${getNgPlusMult()}x Basis-Werte)!`);
  render();
  save();
 }
@@ -9751,7 +10049,7 @@ function buyTranscendenceUpgrade(key){
 }
 function challengeUrgoddessTrial(){
  const ng=Number(state.ngPlusCount)||0;
- if(ng<1){toast('🔒 Die Urgöttin-Prüfung ist exklusiv für Neues Spiel+ (ab Ascension 1)!');return;}
+ if(ng<1){toast('🔒 Die Urgöttin-Prüfung wird ab Zeitalterzyklus Ascension 1 freigeschaltet!');return;}
  const wins=Number(state.urgoddessWins)||0;
  const reqFear=50000000*Math.pow(3,wins);
  const curFear=calcFearValue();
@@ -9824,10 +10122,10 @@ function renderNgPlusAndEndgameExtras(){
  if(shopCard){
   shopCard.innerHTML=`
    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <strong style="font-size:12px;color:#ffd166">✨ Transzendenz-Shop (NG+ Währung)</strong>
+    <strong style="font-size:12px;color:#ffd166">✨ Transzendenz-Shop (Ascension-Währung)</strong>
     <span class="small" style="color:var(--cyan);font-weight:800">Punkte: ${tPts} TP</span>
    </div>
-   <p class="small" style="margin:0 0 8px">Erhalte +3 Transzendenz-Punkte bei jedem Neues Spiel+ Aufstieg und +2 TP durch die Urgöttin-Prüfung.</p>
+   <p class="small" style="margin:0 0 8px">Erhalte +3 Transzendenz-Punkte bei jedem Zeitalterzyklus ab Stufe 150 (Ascension) und +2 TP durch die Urgöttin-Prüfung.</p>
    <div style="display:flex;flex-direction:column;gap:6px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
      <div><strong style="font-size:11px">⚡ Urblitz-Transzendenz (St. ${tu.dmg||0})</strong><div class="small">+50 % Gesamtschaden pro Stufe</div></div>
@@ -9838,7 +10136,7 @@ function renderNgPlusAndEndgameExtras(){
      <button type="button" class="buy ${tPts>=(1+(tu.gold||0))?'':'locked'}" data-trans-buy="gold" style="width:auto;margin:0;padding:6px 10px;font-size:10px">${1+(tu.gold||0)} TP</button>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-     <div><strong style="font-size:11px">🚀 Zeitsprung-Start (St. ${tu.startStage||0})</strong><div class="small">Startet nach Prestige &amp; NG+ auf Stufe ${1+(tu.startStage||0)*5}</div></div>
+     <div><strong style="font-size:11px">🚀 Zeitsprung-Start (St. ${tu.startStage||0})</strong><div class="small">Startet nach jedem Zeitalterzyklus auf Stufe ${1+(tu.startStage||0)*5}</div></div>
      <button type="button" class="buy ${tPts>=(1+(tu.startStage||0))?'':'locked'}" data-trans-buy="startStage" style="width:auto;margin:0;padding:6px 10px;font-size:10px">${1+(tu.startStage||0)} TP</button>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -9859,11 +10157,11 @@ function renderNgPlusAndEndgameExtras(){
   const canFight=(ng>=1&&calcFearValue()>=reqFear);
   ugCard.innerHTML=`
    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-    <strong style="font-size:12px;color:#ff8fa3">🔥 Urgöttin-Prüfung · Stufe #${wins+1} (NG+ Exklusiv)</strong>
+    <strong style="font-size:12px;color:#ff8fa3">🔥 Urgöttin-Prüfung · Stufe #${wins+1} (Ab Ascension 1)</strong>
     <span class="small" style="color:#ffd166">Siege: ${wins}</span>
    </div>
-   <p class="small" style="margin:0 0 8px">Stelle dich in Neues Spiel+ der absoluten Prüfung (Benötigt: <strong>${fmt(reqFear)}</strong> Götterfurcht).</p>
-   <button type="button" class="primary" id="startUrgoddessTrialBtn" ${canFight?'':'disabled'}>${ng<1?'🔒 Erst ab Neues Spiel+ #1 verfügbar':`⚔ Prüfung #${wins+1} bestreiten (+2 TP & +${25*(wins+1)} Echos)`}</button>
+   <p class="small" style="margin:0 0 8px">Stelle dich ab Zyklus-Ascension 1 der absoluten Prüfung (Benötigt: <strong>${fmt(reqFear)}</strong> Götterfurcht).</p>
+   <button type="button" class="primary" id="startUrgoddessTrialBtn" ${canFight?'':'disabled'}>${ng<1?'🔒 Erst ab Zyklus-Ascension 1 verfügbar':`⚔ Prüfung #${wins+1} bestreiten (+2 TP & +${25*(wins+1)} Echos)`}</button>
   `;
   if($('startUrgoddessTrialBtn'))$('startUrgoddessTrialBtn').onclick=challengeUrgoddessTrial;
  }
@@ -9881,14 +10179,14 @@ function renderNgPlusAndEndgameExtras(){
    </div>
    <div class="legend-cert-grid">
     <div class="hof-stat-box"><div class="hof-stat-label">Höchste Stufe</div><div class="hof-stat-val">Stufe ${getHighestStage()}</div></div>
-    <div class="hof-stat-box"><div class="hof-stat-label">Neues Spiel+ / Zyklen</div><div class="hof-stat-val">NG+${ng} · #${state.reincarnations||0}</div></div>
+    <div class="hof-stat-box"><div class="hof-stat-label">Zeitalterzyklen / Ascension</div><div class="hof-stat-val">Zyklus #${state.reincarnations||0} · Asc. ${ng}</div></div>
     <div class="hof-stat-box"><div class="hof-stat-label">Turnier-Rang</div><div class="hof-stat-val" style="font-size:11px">${tRank}</div></div>
     <div class="hof-stat-box"><div class="hof-stat-label">Vertrauen &amp; Harmonie</div><div class="hof-stat-val">St. ${tr.lvl}/6 (${tr.pts}%)</div></div>
    </div>
    <button type="button" class="secondary" id="copyLegendCertBtn" style="padding:7px;font-size:10.5px">📋 Legenden-Zertifikat in Zwischenablage kopieren</button>
   `;
   if($('copyLegendCertBtn'))$('copyLegendCertBtn').onclick=()=>{
-   const txt=`⚡ THUNDERBORN 0.8.0 — LEGENDEN-ZERTIFIKAT ⚡\nGöttin: Vaelith (${resolveCharacterTitle()})\nHöchste Stufe: ${getHighestStage()} | Neues Spiel+: NG+${ng} | Zyklen: ${state.reincarnations||0}\nTurnier-Rang: ${tRank} | Vertrauen: Stufe ${tr.lvl}/6 (${tr.pts}%)\nHöchster Treffer: ${fmt(stObj.maxHit||0)} | Spielzeit: ${formatDuration(stObj.totalPlaySec||0)}`;
+   const txt=`⚡ THUNDERBORN 0.8.0 — LEGENDEN-ZERTIFIKAT ⚡\nGöttin: Vaelith (${resolveCharacterTitle()})\nHöchste Stufe: ${getHighestStage()} | Zeitalterzyklen: #${state.reincarnations||0} (Ascension ${ng})\nTurnier-Rang: ${tRank} | Vertrauen: Stufe ${tr.lvl}/6 (${tr.pts}%)\nHöchster Treffer: ${fmt(stObj.maxHit||0)} | Spielzeit: ${formatDuration(stObj.totalPlaySec||0)}`;
    if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
    toast('📋 Legenden-Zertifikat kopiert!');
   };
@@ -9900,19 +10198,23 @@ function renderNgPlusCard(){
  const ng=Number(state.ngPlusCount)||0;
  const hs=getHighestStage();
  const canNg=hs>=150;
- setText('ngPlusBadge',`NG+${ng} (${getNgPlusMult()}x Basis)`);
+ setText('ngPlusBadge',`Ascension ${ng} (${getNgPlusMult()}x Basis)`);
+ setText('ngPlusCycleInline',String(ng));
+ if($('ngPlusInlineBonus')){
+  $('ngPlusInlineBonus').textContent=canNg?`· 👑 INKL. ASCENSION ${ng+1} (${getNgPlusMult()*2}x Basis)`:`· Ascension ab St. 150 (${hs}/150)`;
+ }
+ if($('prestigeBtn')){
+  $('prestigeBtn').textContent=canNg
+   ? `👑 ZEITALTERZYKLUS #${(state.reincarnations||0)+1} (ASCENSION ${ng+1}) BEGINNEN`
+   : 'NEUEN ZEITALTERZYKLUS BEGINNEN';
+ }
  if(slot){
   slot.innerHTML=`
-   <div style="padding:9px 11px;border-radius:12px;border:1px solid color-mix(in srgb, #ffd166 55%, var(--line));background:rgba(12,7,22,0.72);text-align:left">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-     <strong style="font-size:11.5px;color:#ffd166">👑 Zyklus-Ascension (Neues Spiel+ #${ng+1})</strong>
-     <span class="small" style="color:var(--cyan)">Stufe ${hs}/150 · Aktuell ${getNgPlusMult()}x</span>
-    </div>
-    <p class="small" style="margin:0 0 7px;line-height:1.4">Ab Stufe 150 kannst du deinen Zeitalterzyklus als <strong>Neues Spiel+</strong> abschließen: Verdoppelt dauerhaft alle Basis-Werte (${getNgPlusMult()*2}x), verleiht +3 Transzendenz-Punkte &amp; das Urgöttin-Emblem.</p>
-    <button type="button" class="secondary" id="startNgPlusBtn" style="border-color:#ffd166;color:#ffd166;padding:8px;font-size:11px" ${canNg?'':'disabled'}>${canNg?`👑 Zyklus als Neues Spiel+ #${ng+1} aufsteigen (${getNgPlusMult()*2}x Basis)`:`🔒 Ascension ab Stufe 150 (noch ${150-hs} Stufen)`}</button>
+   <div style="padding:7px 10px;border-radius:10px;border:1px solid color-mix(in srgb, ${canNg?'#ffd166':'var(--line)'} 60%, var(--line));background:rgba(12,7,22,0.65);display:flex;justify-content:space-between;align-items:center;font-size:10px">
+    <span style="color:${canNg?'#ffd166':'var(--muted)'};font-weight:800">${canNg?`👑 Zyklus-Ascension ${ng+1} bereit! Wird beim Zeitalterzyklus automatisch ausgelöst.`:`👑 Nächste Zyklus-Ascension bei Stufe 150`}</span>
+    <span style="color:var(--cyan);font-weight:800">${hs}/150 (${getNgPlusMult()}x)</span>
    </div>
   `;
-  if($('startNgPlusBtn'))$('startNgPlusBtn').onclick=triggerNewGamePlus;
  }
  renderNgPlusAndEndgameExtras();
 }
@@ -9963,7 +10265,7 @@ function render(){
  state.characterTitle=resolveCharacterTitle();
  document.body.dataset.activeTitle=state.selectedTitle||'stormborn';
  if((state.ngPlusCount||0)>0){
-  $('characterTitleDisplay').innerHTML=`${state.characterTitle}<span class="urgent-emblem-pill">👑 NG+${state.ngPlusCount}</span>`;
+  $('characterTitleDisplay').innerHTML=`${state.characterTitle}<span class="urgent-emblem-pill">👑 Asc. ${state.ngPlusCount}</span>`;
  }else{
   $('characterTitleDisplay').textContent=state.characterTitle;
  }
@@ -10119,9 +10421,19 @@ function render(){
  if(wasOverchargeActiveForSSJ2&&!ocActive){
   wasOverchargeActiveForSSJ2=false;
   triggerSSJ2ExpulsionBurst();
+  if((state.activeOverchargeStacks||0)>=5){
+   const finDmg=state.attack*damageMult()*35*(1+(state.talents.overdrive||0)*0.1);
+   state.enemyHp=Math.max(0,state.enemyHp-finDmg);
+   if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();
+   playSound('boss');
+   say(`💥 GÖTTLICHER SPÄHREN-FINISHER! Die Restenergie detoniert für ${fmt(finDmg)} Schockwellen-Schaden!`);
+   toast(`💥 Spähren-Finisher: ${fmt(finDmg)} Schaden!`);
+  }
+  state.activeOverchargeStacks=0;
  }else if(ocActive){
   wasOverchargeActiveForSSJ2=true;
  }
+ updateFloatingMiniHud();
  const curStacks=Math.min(5,Math.max(0,state.overchargeStacks||0));
  const actStacks=Math.min(5,Math.max(1,state.activeOverchargeStacks||1));
  const hasAnyStack=(!ocActive&&(curStacks>=1||(state.overcharge||0)>=100));
@@ -11045,13 +11357,14 @@ function syncLowPowerModeUI(){
 function syncSoundUI(){
  const on=!state.muted;
  if($('soundBtn')){
-  $('soundBtn').textContent=on?'♬':'♫';
+  $('soundBtn').textContent=on?'🔊':'🔇';
+  $('soundBtn').title=on?'Soundeffekte (SFX): An (Antippen zum Ausschalten)':'Soundeffekte (SFX): Aus (Antippen zum Einschalten)';
   $('soundBtn').setAttribute('aria-label',on?'Soundeffekte ausschalten':'Soundeffekte einschalten');
   $('soundBtn').style.borderColor=on?'#c28aff':'';
   $('soundBtn').style.boxShadow=on?'0 0 12px #c28aff44':'none';
  }
  if($('settingsSoundToggleBtn')){
-  $('settingsSoundToggleBtn').textContent=on?'Soundeffekte: An (Aktiv)':'Soundeffekte: Aus';
+  $('settingsSoundToggleBtn').textContent=on?'🔊 Soundeffekte (SFX): An':'🔇 Soundeffekte (SFX): Aus';
  }
 }
 let lastKillSoundAt=0;
@@ -12105,10 +12418,9 @@ if($('cropApplyBtn'))$('cropApplyBtn').onclick=()=>{
 function toggleSound(){
  state.muted=!state.muted;
  syncSoundUI();
- syncOstUI();
  if(!state.muted){ensureAudio();playSound('tap');}
  save();
- toast(state.muted?'Soundeffekte aus':'Soundeffekte an');
+ toast(state.muted?'🔇 Soundeffekte (SFX) aus (Musik läuft weiter)':'🔊 Soundeffekte (SFX) an');
 }
 if($('toggleUpgradeValuesBtn'))$('toggleUpgradeValuesBtn').onclick=()=>{
  state.showUpgradeValues=(state.showUpgradeValues===false);
@@ -12818,7 +13130,284 @@ function initBleachReiatsuCanvas(){
  }
  requestAnimationFrame(renderReiatsuFrame);
 }
+
+// === V0.8.1: #42 TAGESZEIT-BEGRÜSSUNGEN, #49 WUNSCHLISTE, #55 FENSTERREGEN, #57 SCHREIBTISCH-NOTIZEN, #60 STIMMUNGS-AURA, #91 PORTRÄT-PARTIKEL, #95 SCHWEBE-MINI-HUD & #98 ERWACHENS-SPLASH ===
+function getLoungeTimeOfDayGreeting(){
+ const hr=new Date().getHours();
+ if(hr>=5&&hr<11)return '☀️ Morgen-Pose: „Die ersten Sonnenstrahlen streifen Vaeliths Schultern, während sie sich streckt und ihren Morgentee genießt.“';
+ if(hr>=11&&hr<17)return '🌤 Nachmittags-Pose: „Im warmen Tageslicht lehnt sich Vaelith entspannt zurück – fernab von jedem Schlachtfeld.“';
+ if(hr>=17&&hr<22)return '🌅 Abend-Pose: „Im goldenen Abendrot legt Vaelith ihre letzten Rüstungsteile ab und genießt die Stille.“';
+ return '🌙 Mitternachts-Pose: „Spät in der Nacht, wenn selbst die Sterne ruhen, gehört Vaeliths ungeteilte Aufmerksamkeit nur dir.“';
+}
+
+const vaelithWishlistItems=[
+ {id:'wish_tea',icon:'🍵',title:'Sternenblüten-Tee aufbrühen',cond:()=>(Number(state.lounge?.hygiene)||0)>=65,rewardText:'+1 AP & +5 % Vertrauen',apply:()=>{const ap=ensureActionPoints();ap.val=Math.min(ap.max,ap.val+1);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
+ {id:'wish_bath',icon:'🛁',title:'Erholsames Bad nach dem Kampf',cond:()=>(Number(state.lounge?.hygiene)||0)>=85,rewardText:'+120s Gold-Schub & +5 % Vertrauen',apply:()=>{state.gold+=Math.max(250,calcStageRewardsAndEfficiency(state.stage||1).goldPerSec*120);state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;}},
+ {id:'wish_boss',icon:'⚔',title:'Einen Gebiets-Koloss bezwingen',cond:()=>(state.bossKills||0)>=1,rewardText:'+1 Spiegelscherbe',apply:()=>{state.mirrorShards=(state.mirrorShards||0)+1;}},
+ {id:'wish_harmony',icon:'⚖',title:'Innere Harmonie erreichen',cond:()=>isInnerHarmonyActive(),rewardText:'+2 Ewigkeitsechos',apply:()=>{state.echoes+=2;}}
+];
+
+function renderLoungeWishlistBox(){
+ const box=$('loungeWishlistBox');
+ if(!box)return;
+ if(!Array.isArray(state.claimedWishes))state.claimedWishes=[];
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+   <strong style="font-size:11.5px;color:#ffd166">💫 Vaeliths Wunschliste</strong>
+   <span class="small" style="color:var(--cyan)">${state.claimedWishes.length}/${vaelithWishlistItems.length} erfüllt</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+   ${vaelithWishlistItems.map(w=>{
+    const done=state.claimedWishes.includes(w.id);
+    const ready=!done&&w.cond();
+    return `
+     <div style="padding:7px 8px;border-radius:9px;border:1px solid ${done?'#9ff0c266':(ready?'#ffd166':'var(--line)')};background:rgba(10,6,18,0.68);font-size:9.5px">
+      <div style="font-weight:800;color:#ffffff">${w.icon} ${w.title}</div>
+      <div style="color:var(--cyan);margin:2px 0 5px">${w.rewardText}</div>
+      <button type="button" class="buy ${done||!ready?'locked':''}" data-claim-wish="${w.id}" style="margin-top:0;padding:5px;font-size:9px" ${done||!ready?'disabled':''}>${done?'✓ Erfüllt':(ready?'🎁 Einlösen':'Offen')}</button>
+     </div>
+    `;
+   }).join('')}
+  </div>
+ `;
+ box.querySelectorAll('[data-claim-wish]').forEach(btn=>{
+  btn.onclick=()=>{
+   const id=btn.dataset.claimWish;
+   const w=vaelithWishlistItems.find(x=>x.id===id);
+   if(!w||state.claimedWishes.includes(id)||!w.cond())return;
+   state.claimedWishes.push(id);
+   w.apply();
+   playSound('upgrade');
+   toast(`💫 Wunsch erfüllt: ${w.title}!`);
+   renderLoungePage(true);
+   render();
+   save();
+  };
+ });
+}
+
+const gemachDeskNotesData=[
+ {
+  id:'desk_lysera',
+  from:'⚔ Geheime Notiz von Lysera (auf dem Schreibtisch)',
+  reqActions:1,
+  text:'„Falls du das hier liest, Vae: Ich habe dir eine Kanne Honigwein vor die Tür gestellt. Selbst die gefürchtete Sturmgeborene darf abends die Rüstung ablegen – und wenn dich jemand stört, sag mir Bescheid.“'
+ },
+ {
+  id:'desk_seraphina',
+  from:'✦ Sternenbrief von Seraphina (unter dem Spiegel)',
+  reqActions:3,
+  text:'„Ich habe deine Aura durch meine Sternenfäden beobachtet, Vaelith. So ruhig und warm habe ich dein Licht seit tausend Jahren nicht mehr leuchten sehen. Genieße diese Stunden – du hast sie dir verdient.“'
+ },
+ {
+  id:'desk_vaelith_vow',
+  from:'🕯 Vaeliths eigene Notiz im Kerzenschein',
+  reqActions:5,
+  text:'„Früher dachte ich, nur der Donner mache mich unbesiegbar. Jetzt weiß ich: Erst in der Stille meines Gemachs finde ich die Kraft, jeden Himmel neu zu entfachen.“'
+ }
+];
+
+function renderGemachDeskNotesBox(){
+ const box=$('gemachDeskNotesBox');
+ if(!box)return;
+ if(!Array.isArray(state.readDeskNotes))state.readDeskNotes=[];
+ const totalActs=Number(state.nsfw&&state.nsfw.totalActions)||0;
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+   <strong style="font-size:11.5px;color:#fda4af">✉️ Geheime Notizen auf dem Schreibtisch</strong>
+   <span class="small" style="color:var(--cyan)">Aktivitäten: ${totalActs}</span>
+  </div>
+  ${gemachDeskNotesData.map(n=>{
+   const unl=totalActs>=n.reqActions;
+   const opened=state.readDeskNotes.includes(n.id);
+   return `
+    <div class="desk-note-envelope">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <strong style="font-size:10px;color:${unl?'#ffffff':'var(--muted)'}">${unl?'💌':'🔒'} ${n.from}</strong>
+      ${unl?`<button type="button" class="reaction-reset" data-open-desk-note="${n.id}" style="color:#ffd166">${opened?'Schließen ▴':'Lesen ▾'}</button>`:`<span class="small">Ab ${n.reqActions} Aktionen</span>`}
+     </div>
+     ${unl&&opened?`<p style="margin:6px 0 0;font-size:10px;font-style:italic;color:#ffe4e6;line-height:1.45">${n.text}</p>`:''}
+    </div>
+   `;
+  }).join('')}
+ `;
+ box.querySelectorAll('[data-open-desk-note]').forEach(btn=>{
+  btn.onclick=()=>{
+   const id=btn.dataset.openDeskNote;
+   const idx=state.readDeskNotes.indexOf(id);
+   if(idx>=0)state.readDeskNotes.splice(idx,1);
+   else state.readDeskNotes.push(id);
+   renderGemachDeskNotesBox();
+   save();
+  };
+ });
+}
+
+if($('toggleLoungeRainBtn'))$('toggleLoungeRainBtn').onclick=()=>{
+ state.loungeRain=!state.loungeRain;
+ syncLoungeRainAndMoodUI();
+ save();
+ toast(state.loungeRain?'🌧 Sanfter Regen am Zufluchts-Fenster aktiv':'☀️ Fensterregen deaktiviert');
+};
+
+function syncLoungeRainAndMoodUI(){
+ const frame=$('loungeStageFrame');
+ if(frame)frame.classList.toggle('rain-active',Boolean(state.loungeRain));
+ if($('toggleLoungeRainBtn'))$('toggleLoungeRainBtn').textContent=state.loungeRain?'🌧 Fensterregen: An':'🌧 Fensterregen: Aus';
+ const h=Math.round(Number(state.lounge&&state.lounge.hygiene)||50);
+ const heroCard=document.querySelector('.lounge-hero-card');
+ const moodPill=$('loungeMoodAuraPill');
+ if(heroCard&&moodPill){
+  if(h>=80){
+   heroCard.dataset.moodAura='radiant';
+   moodPill.textContent='✨ Aura: Strahlend';
+   moodPill.style.color='#ffd166';
+  }else if(h>=40){
+   heroCard.dataset.moodAura='calm';
+   moodPill.textContent='🌸 Aura: Ausgeglichen';
+   moodPill.style.color='#72efdd';
+  }else{
+   heroCard.dataset.moodAura='tired';
+   moodPill.textContent='💧 Aura: Erschöpft';
+   moodPill.style.color='#fb7185';
+  }
+ }
+}
+
+// #91 Porträt-Partikel-System (Canvas um Vaeliths Porträt)
+function initPortraitParticles(){
+ const canvas=$('portraitParticleCanvas');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ const particles=Array.from({length:22},()=>({
+  x:Math.random()*220,
+  y:Math.random()*220,
+  r:1.2+Math.random()*2.2,
+  vx:(Math.random()-0.5)*0.45,
+  vy:-0.35-Math.random()*0.55,
+  a:0.3+Math.random()*0.7,
+  phase:Math.random()*Math.PI*2
+ }));
+ const getParticleTheme=()=>{
+  const mode=state.portraitParticles||'auto';
+  if(mode!=='auto')return mode;
+  const ev=getActiveSeasonalEvent();
+  if(ev&&ev.id==='christmas')return 'snow';
+  if(ev&&ev.id==='spring')return 'sakura';
+  if(isOvercharged())return 'void';
+  return 'embers';
+ };
+ const step=()=>{
+  requestAnimationFrame(step);
+  if(document.hidden||state.lowPowerMode||getActivePageName()!=='battle'){
+   ctx.clearRect(0,0,220,220);
+   return;
+  }
+  const theme=getParticleTheme();
+  ctx.clearRect(0,0,220,220);
+  if(theme==='off')return;
+  for(const p of particles){
+   p.phase+=0.04;
+   if(theme==='snow'||theme==='sakura'){
+    p.y-=p.vy*0.85;
+    p.x+=Math.sin(p.phase)*0.45;
+    if(p.y>220){p.y=0;p.x=Math.random()*220;}
+   }else{
+    p.y+=p.vy;
+    p.x+=p.vx+Math.sin(p.phase)*0.25;
+    if(p.y<0){p.y=220;p.x=Math.random()*220;}
+   }
+   const dx=p.x-110,dy=p.y-110,dist=Math.hypot(dx,dy);
+   if(dist<72||dist>106)continue;
+   ctx.save();
+   ctx.globalAlpha=p.a*0.85;
+   if(theme==='snow'){
+    ctx.fillStyle='#e0f2fe';
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   }else if(theme==='sakura'){
+    ctx.fillStyle='#f9a8d4';
+    ctx.beginPath();ctx.ellipse(p.x,p.y,p.r*1.4,p.r*0.8,p.phase,0,Math.PI*2);ctx.fill();
+   }else if(theme==='void'){
+    ctx.fillStyle='#09040e';
+    ctx.strokeStyle='#c28aff';
+    ctx.lineWidth=0.8;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+   }else{
+    ctx.fillStyle='#ffd166';
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+   }
+   ctx.restore();
+  }
+ };
+ requestAnimationFrame(step);
+}
+if($('portraitParticlesSelect')){
+ $('portraitParticlesSelect').value=state.portraitParticles||'auto';
+ $('portraitParticlesSelect').addEventListener('change',()=>{
+  state.portraitParticles=$('portraitParticlesSelect').value||'auto';
+  save();
+  toast('✨ Porträt-Partikel aktualisiert');
+ });
+}
+
+// #95 Schwebende Mini-HUD beim Scrollen (auf allen Tabs außer Einstellungen!)
+function updateFloatingMiniHud(){
+ const hud=$('floatingMiniHud');
+ if(!hud)return;
+ const page=getActivePageName();
+ const scrolled=window.scrollY>150;
+ if(page==='settings'||!scrolled){
+  hud.classList.remove('visible');
+  return;
+ }
+ hud.classList.add('visible');
+ const hpPct=Math.max(0,Math.min(100,((state.enemyHp||0)/Math.max(1,state.enemyMax||1))*100));
+ const curStacks=Math.min(5,Math.max(0,state.overchargeStacks||0));
+ const ocActive=isOvercharged();
+ const ocPct=ocActive?100:(curStacks>=5?100:(state.overcharge||0));
+ setText('miniHudStageText',`Stufe ${state.stage} · ${fmt(state.gold)} ◈`);
+ setText('miniHudHpText',`${Math.ceil(hpPct)}% HP`);
+ if($('miniHudHpBar'))$('miniHudHpBar').style.width=hpPct+'%';
+ if($('miniHudOcBar'))$('miniHudOcBar').style.width=ocPct+'%';
+ if($('miniHudSealBtn')){
+  $('miniHudSealBtn').textContent=state.reiatsuSuppressed?`🔒 ${Math.floor(state.reiatsuCompression||0)}%`:'⚡ Siegel';
+ }
+ if($('miniHudOcBtn')){
+  const ready=!ocActive&&(curStacks>=1||(state.overcharge||0)>=100);
+  $('miniHudOcBtn').classList.toggle('oc-ready',ready);
+  $('miniHudOcBtn').textContent=ocActive?'🔥 Aktiv':(ready?`⚡ Entladen (${Math.max(1,curStacks)}x)`:`⚡ ${Math.floor(ocPct)}%`);
+ }
+}
+window.addEventListener('scroll',updateFloatingMiniHud,{passive:true});
+if($('miniHudSealBtn'))$('miniHudSealBtn').onclick=()=>{if(typeof toggleReiatsuSuppression==='function')toggleReiatsuSuppression();updateFloatingMiniHud();};
+if($('miniHudOcBtn'))$('miniHudOcBtn').onclick=()=>{
+ const ocActive=isOvercharged();
+ const curStacks=Math.min(5,Math.max(0,state.overchargeStacks||0));
+ if(!ocActive&&(curStacks>=1||(state.overcharge||0)>=100)){
+  activateDivineDischarge();
+ }else{
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ updateFloatingMiniHud();
+};
+
+// #98 Animierter Erwachens-Bildschirm beim Start
+(function initAwakeningSplash(){
+ const splash=$('awakeningSplash');
+ if(!splash)return;
+ const quotes=[
+  '„Tausend Jahre Eis konnten den Urblitz nicht ersticken …“',
+  '„Der Himmel färbt sich wieder violett. Die Vergessene Göttin kehrt zurück.“',
+  '„Aureons Siegel bröckeln – jeder Donnerschlag gehört dir.“'
+ ];
+ setText('awakeningQuoteText',quotes[Math.floor(Math.random()*quotes.length)]);
+ const dismiss=()=>splash.classList.add('dismissed');
+ splash.addEventListener('click',dismiss);
+ setTimeout(dismiss,2350);
+})();
+
 initBleachReiatsuCanvas();
+initPortraitParticles();
 
 // === BETA: ANIMIERTE KAMPFBÜHNE (VAELITH VS. GEGNER & 8 SHADOW OF THE COLOSSUS BOSSE) ===
 const colossusBossSkins=[
@@ -15578,7 +16167,7 @@ function openOfflineWelcomeModal(calcOrSec,isTestPreview=false){
   <div class="hall-of-fame-grid" style="margin-top:8px">
    <div class="hof-stat-box"><div class="hof-stat-label">◈ Erbeutetes Gold</div><div class="hof-stat-val" style="color:#ffd166">+${fmt(data.totalGold)}</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">ϟ Blitzessenz</div><div class="hof-stat-val" style="color:var(--pink)">+${fmt(data.totalEss)}</div></div>
-   <div class="hof-stat-box ${(data.bonusEchoes>0||data.bonusShards>0)?'offline-echo-highlight':''}"><div class="hof-stat-label">⚔ Schatten &amp; NG+-Schätze</div><div class="hof-stat-val">+${fmt(data.estKills)}${data.bonusEchoes>0?` · <span style="color:#ffd166">+${data.bonusEchoes} Echo</span>`:''}${data.bonusShards>0?` · <span style="color:#ff8fa3">+${data.bonusShards} Scherbe</span>`:''}</div></div>
+   <div class="hof-stat-box ${(data.bonusEchoes>0||data.bonusShards>0)?'offline-echo-highlight':''}"><div class="hof-stat-label">⚔ Schatten &amp; Ascension-Schätze</div><div class="hof-stat-val">+${fmt(data.estKills)}${data.bonusEchoes>0?` · <span style="color:#ffd166">+${data.bonusEchoes} Echo</span>`:''}${data.bonusShards>0?` · <span style="color:#ff8fa3">+${data.bonusShards} Scherbe</span>`:''}</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">🏔 Farm-Stufe</div><div class="hof-stat-val">Stufe ${data.farmStage}</div></div>
   </div>
   <div class="daily-status-banner" style="margin-top:8px;margin-bottom:0;padding:8px 10px;border-color:${hasExt?'#ffd16688':'var(--line)'}">
@@ -16092,7 +16681,7 @@ function pauseAllOsttracks(){
 function crossfadeToTargetOst(immediate=false){
  const all=getOstElements();
  if(!all.length)return;
- const musicOn=(state.musicEnabled!==false)&&!state.muted&&!document.hidden;
+ const musicOn=(state.musicEnabled!==false)&&!document.hidden;
  if(!musicOn){
   pauseAllOsttracks();
   return;
@@ -16236,7 +16825,7 @@ function updateOstForActiveTab(pageName){
  }else{
   // Nur crossfaden, wenn der Ziel-Track noch nicht läuft
   const target=getTargetOstAudioElement();
-  const musicOn=(state.musicEnabled!==false)&&!state.muted&&!document.hidden;
+  const musicOn=(state.musicEnabled!==false)&&!document.hidden;
   if(musicOn&&target&&target.paused){
    crossfadeToTargetOst(false);
   }
@@ -16380,7 +16969,7 @@ async function initOstPlayer(){
  syncOstUI();
 }
 function syncOstUI(){
- const on=(state.musicEnabled!==false)&&!state.muted;
+ const on=(state.musicEnabled!==false);
  const mode=state.ostPlayMode||'dynamic';
  const a1=$('ostAudio'),aPhonk=$('ostAudioPhonk'),a2=$('ostAudio2'),a3=$('ostAudio3'),aPhonkCalm=$('ostAudioPhonkCalm'),aLounge=$('ostAudioLounge');
  const activeTabNow=getActivePageName();
@@ -16426,13 +17015,9 @@ if($('ostModeSelect'))$('ostModeSelect').addEventListener('change',()=>{
 });
 if($('toggleOstMusicBtn'))$('toggleOstMusicBtn').onclick=()=>{
  state.musicEnabled=(state.musicEnabled===false);
- if(state.musicEnabled&&state.muted){
-  state.muted=false;
-  syncSoundUI();
- }
  syncOstUI();
  save();
- toast(state.musicEnabled?'Hintergrundmusik aktiviert':'Hintergrundmusik pausiert');
+ toast(state.musicEnabled?'🎵 Hintergrundmusik aktiviert':'🎵 Hintergrundmusik pausiert');
 };
 if($('uploadCustomMp3Btn'))$('uploadCustomMp3Btn').onclick=()=>$('customMp3Input').click();
 if($('customMp3Input'))$('customMp3Input').addEventListener('change',async e=>{
@@ -16471,7 +17056,7 @@ if($('removeCustomMp3Btn'))$('removeCustomMp3Btn').onclick=async ()=>{
 };
 // Startet den passenden Track für den aktuellen Tab automatisch bei der ersten Interaktion, sobald Ton aktiv ist
 document.addEventListener('pointerdown',()=>{
- if(state.musicEnabled!==false&&!state.muted){
+ if(state.musicEnabled!==false){
   const target=getTargetOstAudioElement();
   if(target&&target.paused){
    crossfadeToTargetOst(true);
@@ -16629,7 +17214,7 @@ function setLoungeScene(poolName,forceDifferent=true){
   img.src=item.src;
  }
  setText('loungeCategoryBadge',item.badge);
-  setText('loungeCaptionText',item.caption);
+  setText('loungeCaptionText',poolName==='casual'?`${item.caption} · ${getLoungeTimeOfDayGreeting()}`:item.caption);
 }
 function triggerLoungeActivity(actId){
  ensureLoungeState();
@@ -16769,7 +17354,9 @@ function renderLoungeAudienceBox(){
     state.lounge.hygiene=Math.min(100,(Number(state.lounge.hygiene)||50)+5);
    }
    playSound('tap');
-   renderLoungeAudienceBox();
+   renderLoungeWishlistBox();
+ syncLoungeRainAndMoodUI();
+ renderLoungeAudienceBox();
    save();
   };
  });
@@ -16976,6 +17563,7 @@ function syncFrameAndAtmosphereUI(){
  const frame=state.portraitFrame||'standard';
  document.body.dataset.portraitFrame=frame;
  if($('portraitFrameSelect'))$('portraitFrameSelect').value=frame;
+ if($('portraitParticlesSelect'))$('portraitParticlesSelect').value=state.portraitParticles||'auto';
  const atmo=state.loungeAtmosphere||'sunset';
  document.body.dataset.loungeAtmo=atmo;
  document.querySelectorAll('[data-lounge-atmo]').forEach(b=>b.classList.toggle('active',b.dataset.loungeAtmo===atmo));
