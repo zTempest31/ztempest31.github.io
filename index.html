@@ -5459,6 +5459,7 @@ body.hide-mini-hud .floating-mini-hud{
    </div>
    <p class="setting-note">Exportiere deinen Fortschritt als JSON-Datei oder importiere einen zuvor exportierten Spielstand. Wenn dein letztes Backup länger als 7 Tage zurückliegt, erinnert dich ein roter Punkt am Einstellungs-Tab.</p>
    <div class="settings-actions" style="margin-top:12px"><button class="secondary" id="exportSaveBtn">↓ Spielstand exportieren</button><button class="secondary" id="importSaveBtn">↑ Spielstand importieren</button></div>
+   <div style="margin-top:8px"><button class="secondary" type="button" id="checkApkUpdateBtn">🔄 Automatische Update-Prüfung (APK)</button></div>
    <input id="saveImportFile" type="file" accept=".json,application/json" hidden>
   </div>
     <div class="card" style="margin-top:10px">
@@ -5888,6 +5889,21 @@ body.hide-mini-hud .floating-mini-hud{
   <button type="button" class="iconbtn" id="closeBuffSummaryBtn" style="width:28px;height:28px;font-size:12px">✕</button>
  </div>
  <div id="buffSummaryBody"></div>
+</div>
+
+
+<div class="info-modal" id="apkUpdateModal" role="dialog" aria-modal="true" aria-labelledby="apkUpdateModalTitle">
+ <div class="info-modal-card">
+  <div class="info-modal-head">
+   <h3 id="apkUpdateModalTitle">⚡ Neues Thunderborn-Update verfügbar!</h3>
+   <button class="iconbtn" type="button" id="closeApkUpdateModalBtn" aria-label="Update-Fenster schließen" style="width:32px;height:32px">✕</button>
+  </div>
+  <div class="info-modal-body" id="apkUpdateModalBody" style="font-size:12px;line-height:1.55"></div>
+  <div class="settings-actions" style="margin-top:12px">
+   <button class="secondary" type="button" id="cancelApkUpdateBtn">Später</button>
+   <button class="primary" type="button" id="confirmApkUpdateDownloadBtn">⬇ Jetzt herunterladen</button>
+  </div>
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -15170,7 +15186,7 @@ function initCombatArenaLoop(){
 
  let lastArenaMs=0;
  function stepArena(nowMs){
-  const arenaFrameInterval=state.lowPowerMode?33:16; // 60 FPS im Standardmodus, 30 FPS für Hitcounts im Akku-Sparmodus
+  const arenaFrameInterval=state.lowPowerMode?42:27; // Flüssige ~37 FPS ohne GPU-Überlastung auf der Kampfbühne
   if(isArenaVisible() && (nowMs-lastArenaMs>=arenaFrameInterval)){
    lastArenaMs=nowMs;
    const now=Date.now();
@@ -15405,6 +15421,9 @@ function initCombatArenaLoop(){
     if(b.alpha<=0)arenaState.bolts.splice(i,1);
    }
 
+   if(arenaState.bolts.length>14)arenaState.bolts.splice(0,arenaState.bolts.length-14);
+   if(arenaState.particles.length>48)arenaState.particles.splice(0,arenaState.particles.length-48);
+   if(arenaState.dmgTexts.length>24)arenaState.dmgTexts.splice(0,arenaState.dmgTexts.length-24);
    // Draw Hit & Shadow-Essence Particles
    for(let i=arenaState.particles.length-1;i>=0;i--){
     const p=arenaState.particles[i];
@@ -17792,6 +17811,96 @@ document.addEventListener('visibilitychange',()=>{
   render();
  }
 });
+
+// === APK AUTOMATISCHE UPDATE-PRÜFUNG & BESTÄTIGUNGS-DOWNLOAD ===
+const APP_CURRENT_VERSION = '0.8.0';
+let pendingApkUpdateUrl = '';
+
+function getApkUpdateEndpoint(){
+ const origin = (window.location && window.location.origin && window.location.origin !== 'null') ? window.location.origin : 'https://ztempest31.github.io';
+ const pathBase = (window.location && window.location.pathname) ? window.location.pathname.replace(/[^/]*$/, '') : '/';
+ return origin + pathBase + 'version.json?t=' + Date.now();
+}
+
+function openApkUpdatePrompt(remoteVersion, notesText, apkUrl){
+ pendingApkUpdateUrl = apkUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions';
+ const body = $('apkUpdateModalBody');
+ if(body){
+  body.innerHTML = `
+   <p style="margin:0 0 8px;color:var(--text)">Eine neue Version von <strong>Thunderborn</strong> wurde gefunden:</p>
+   <div style="padding:10px 12px;border-radius:11px;border:1px solid var(--violet);background:rgba(16,10,28,0.8);margin-bottom:8px">
+    <div>Aktuelle Version: <strong style="color:var(--muted)">${APP_CURRENT_VERSION}</strong></div>
+    <div>Neue Version: <strong style="color:#ffd166">${remoteVersion}</strong></div>
+   </div>
+   ${notesText ? `<p style="margin:0 0 8px;font-size:11px;color:var(--cyan)">${notesText}</p>` : ''}
+   <p style="margin:0;font-size:10.5px;color:var(--muted)">Möchtest du das Update jetzt herunterladen?</p>
+  `;
+ }
+ if($('apkUpdateModal')) $('apkUpdateModal').classList.add('open');
+}
+
+function closeApkUpdatePrompt(dismissVer){
+ if($('apkUpdateModal')) $('apkUpdateModal').classList.remove('open');
+ if(dismissVer) localStorage.setItem('thunderborn_dismissed_ver', String(dismissVer));
+}
+
+async function checkForApkUpdate(manualTrigger){
+ if(!navigator.onLine){
+  if(manualTrigger) toast('📴 Kein Internet – Update-Prüfung nicht möglich');
+  return;
+ }
+ try{
+  const res = await fetch(getApkUpdateEndpoint(), { cache: 'no-store' });
+  if(!res.ok){
+   if(manualTrigger) toast('ℹ️ Keine version.json gefunden (GitHub Actions / Releases prüfen)');
+   return;
+  }
+  const data = await res.json();
+  const latestVer = String(data.version || '').trim();
+  const apkUrl = String(data.apkUrl || data.downloadUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions').trim();
+  const notes = String(data.notes || data.changelog || '').trim();
+  if(!latestVer || latestVer === APP_CURRENT_VERSION){
+   if(manualTrigger) toast(`✅ Du nutzt bereits die aktuelle Version (${APP_CURRENT_VERSION})`);
+   return;
+  }
+  const dismissed = localStorage.getItem('thunderborn_dismissed_ver') || '';
+  if(!manualTrigger && dismissed === latestVer) return;
+  openApkUpdatePrompt(latestVer, notes, apkUrl);
+ }catch(err){
+  if(manualTrigger) toast('ℹ️ Update-Check derzeit nicht erreichbar');
+ }
+}
+
+if($('closeApkUpdateModalBtn')) $('closeApkUpdateModalBtn').addEventListener('click', ()=>closeApkUpdatePrompt(''));
+if($('cancelApkUpdateBtn')) $('cancelApkUpdateBtn').addEventListener('click', ()=>{
+ const modalBody = $('apkUpdateModalBody');
+ const m = modalBody && modalBody.textContent.match(/Neue Version:\s*([^\s]+)/);
+ closeApkUpdatePrompt(m ? m[1] : '');
+});
+if($('confirmApkUpdateDownloadBtn')) $('confirmApkUpdateDownloadBtn').addEventListener('click', ()=>{
+ const url = pendingApkUpdateUrl || 'https://github.com/zTempest31/ztempest31.github.io/actions';
+ if($('apkUpdateModal')) $('apkUpdateModal').classList.remove('open');
+ toast('⬇ Download wird gestartet …');
+ try{
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.download = 'Thunderborn-Update.apk';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+ }catch(e){
+  window.open(url, '_blank');
+ }
+});
+if($('checkApkUpdateBtn')) $('checkApkUpdateBtn').addEventListener('click', ()=>checkForApkUpdate(true));
+
+setTimeout(()=>checkForApkUpdate(false), 2500);
+document.addEventListener('visibilitychange', ()=>{
+ if(!document.hidden) checkForApkUpdate(false);
+});
+
 })();
 </script>
 </body>
