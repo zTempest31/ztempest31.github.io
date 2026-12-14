@@ -272,6 +272,7 @@ body[data-title-fx="merciful"]{--fx-main:#72efdd;--fx-sub:#5e60ce;--fx-core:#fff
 body[data-title-fx="wrathful"]{--fx-main:#ff1e42;--fx-sub:#590d22;--fx-core:#ffd166;--fx-bolt:#ff4d6d}
 body[data-title-fx="tribut7"]{--fx-main:#ffd166;--fx-sub:#b5179e;--fx-core:#ffffff;--fx-bolt:#fde047}
 body[data-title-fx="tribut30"]{--fx-main:#00f5d4;--fx-sub:#9b5de5;--fx-core:#ffffff;--fx-bolt:#fee440}
+body[data-title-fx="sovereign_oath"]{--fx-main:#ffd166;--fx-sub:#7e22ce;--fx-core:#e0faff;--fx-bolt:#38bdf8}
 
 /* Sehr dezenter Vollbild-Schimmer durch Titel-Effekt (nicht penetrant) */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;transition:opacity .5s ease,box-shadow .5s ease}
@@ -1476,8 +1477,9 @@ body.simplified-stats .stat-val-line{
 .daily-btn.claimable{
  border-color:var(--gold)!important;
  color:#ffd166!important;
- box-shadow:0 0 14px rgba(255, 209, 102, 0.45), inset 0 0 8px rgba(255, 209, 102, 0.2)!important;
- animation:sigilHeartbeat 1.4s ease-in-out infinite;
+ box-shadow:0 0 10px rgba(255, 209, 102, 0.28), inset 0 0 6px rgba(255, 209, 102, 0.14)!important;
+ animation:none!important;
+ transform:none!important;
 }
 .daily-dot{
  width:7px;
@@ -4465,7 +4467,7 @@ body.urblitz-avatar-active .ghoul-eye-group{
  animation:none;
 }
 
-/* #795: Spezial-Event "Sternen-Ascension: Astrale Schatten-Welten" */
+/* #795: Spezial-Event "Sternen-Erwachen: Astrale Schatten-Welten" */
 body.astral-shadow-event .hero{
  border-color:#a855f7!important;
  box-shadow:0 0 32px rgba(168, 85, 247, 0.35), inset 0 0 34px rgba(15, 5, 35, 0.92)!important;
@@ -5303,7 +5305,7 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
 <section class="page" id="page-prestige">
  <div class="section">
   <div class="sectionhead"><h2>Echo der Ewigkeit</h2><span class="small">Prestige</span></div>
-  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zeitalterzyklus #<span id="reincarnationCountDisplay">0</span> · Ascension <span id="ngPlusCycleInline">0</span></span></h3><p id="prestigeHeroDesc">Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub – und ab Stufe 150 steigt dein <strong>Zeitalterzyklus</strong> automatisch eine Ascension-Stufe auf (doppelte Basis-Werte &amp; +3 Transzendenz-Punkte)!</p><div style="font-size:12px;margin-bottom:12px">Zyklus-Ertrag: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong> <span id="ngPlusInlineBonus" style="color:#ffd166;font-weight:800"></span></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div id="integratedNgPlusSlot" style="margin-top:8px"></div><div class="notice">Erfordert mindestens Gebiet 10. Ab Stufe 150 gewährt ein neuer Zeitalterzyklus zusätzlich eine Ascension-Stufe (2x Basis-Macht + 3 Transzendenz-Punkte).</div></div>
+  <div class="prestigehero"><div class="prestigeorb">✧</div><h3>Die Zeit zurücksetzen · <span style="font-size:13px;color:var(--cyan)">Zeitalterzyklus #<span id="reincarnationCountDisplay">0</span> · Götter-Ära <span id="ngPlusCycleInline">0</span></span></h3><p id="prestigeHeroDesc">Verwandle deinen Fortschritt in Echos der Ewigkeit. Ab Stufe 80+ gewährt jeder besiegte Gebiets-Koloss einen zusätzlichen exponentiellen Echo-Schub – und ab Stufe 150 steigt dein <strong>Zeitalterzyklus</strong> automatisch eine Götter-Ära-Stufe auf (doppelte Basis-Werte &amp; +3 Transzendenz-Punkte)!</p><div style="font-size:12px;margin-bottom:12px">Zyklus-Ertrag: <strong id="prestigeGain" style="color:#d6b8ff">0 Echos</strong> <span id="ngPlusInlineBonus" style="color:#ffd166;font-weight:800"></span></div><button class="primary" id="prestigeBtn">NEUEN ZEITALTERZYKLUS BEGINNEN</button><div id="integratedNgPlusSlot" style="margin-top:8px"></div><div class="notice">Erfordert mindestens Gebiet 10. Ab Stufe 150 gewährt ein neuer Zeitalterzyklus zusätzlich eine Götter-Ära-Stufe (2x Basis-Macht + 3 Transzendenz-Punkte).</div></div>
  </div>
  <div class="section">
   <div class="sectionhead"><h2>Erinnerungsbaum</h2><span class="small">Dauerhafte Verbesserungen</span></div>
@@ -5378,7 +5380,7 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
   <div class="card" id="godTournamentCard"></div>
  </div>
  <div class="section">
-  <div class="sectionhead"><h2>Transzendenz &amp; Urgöttin-Prüfung</h2><span class="small" id="ngPlusBadge">Ascension 0</span></div>
+  <div class="sectionhead"><h2>Transzendenz &amp; Urgöttin-Prüfung</h2><span class="small" id="ngPlusBadge">Götter-Ära 0</span></div>
   <div class="card" id="transcendenceShopCard"></div>
   <div class="card" style="margin-top:10px" id="urgoddessTrialCard"></div>
  </div>
@@ -5936,7 +5938,7 @@ const titleData=[
  {id:'wrathful',name:'Zorniges Donnergericht',fxName:'Blutrot & Goldener Blitzkern (#ff1e42 / #ffd166)',colors:{main:'#ff1e42',mainName:'Gerichts-Blutrot',sub:'#590d22',subName:'Schwarzkarmesin',core:'#ffd166',coreName:'Gold-Blitzkern'},desc:'Besonderheit: Außen blutrote Zorn-Blitze, während das Innere jedes Blitzes (Blitz-Kern) in reinem Gold (#ffd166) statt Weiß aufleuchtet!',unlock:()=>(state.wrathCount||0)>=3||state.unlockedTitles.includes('wrathful'),condition:'Chroniken: 3x zornig auf Sterbliche reagieren'},
  {id:'tribut7',name:'Hüterin des Siebten Tributs',fxName:'Sonnen-Gold & Purpur-Magenta (#ffd166 / #b5179e)',colors:{main:'#ffd166',mainName:'Tribut-Gold',sub:'#b5179e',subName:'Purpur-Magenta',core:'#ffffff',coreName:'Reinweiß'},desc:'Zweifarbige 7-Tage-Aura: Goldene Hauptblitze und Ringe, unterlegt mit einem königlichen Purpur-Magenta-Schatten.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=7||state.dailyLogin.totalDays>=7))||state.unlockedTitles.includes('tribut7')),condition:'Tribut-Gewölbe: 7 Login-Tage erreichen'},
  {id:'tribut30',name:'Ewige Tribut-Souveränin',fxName:'Prisma-Türkis, Violett & Gold (#00f5d4 / #9b5de5)',colors:{main:'#00f5d4',mainName:'Prisma-Türkis',sub:'#9b5de5',subName:'Astral-Violett',core:'#ffffff',coreName:'Reinweiß'},desc:'Dreifarbige 30-Tage-Meisteraura: Prisma-Türkis für Aura & Ringe, Astral-Violett als Tiefen-Glow und gold-weiße Blitze.',unlock:()=>((state.dailyLogin&&(state.dailyLogin.maxStreak>=30||state.dailyLogin.totalDays>=30))||state.unlockedTitles.includes('tribut30')),condition:'Tribut-Gewölbe: 30 Login-Tage erreichen'},
- {id:'sovereign_oath',name:'Urgöttin von Himmel & Unterwelt',fxName:'Kaiser-Gold, Purpur & Cyan (#ffd166 / #38bdf8)',colors:{main:'#ffd166',mainName:'Souverän-Gold',sub:'#7e22ce',subName:'Imperiums-Purpur',core:'#e0faff',coreName:'Himmels-Weiß'},desc:'Vaeliths Souveränitäts-Schwur: Vereint göttliche Harmonie und die Herrschaft über die Unterwelt in golden-purpurnen Blitzen.',unlock:()=>((typeof getVaelithTrustInfo==='function'&&getVaelithTrustInfo().pts>=100)&&Array.isArray(state.conqueredDistricts)&&state.conqueredDistricts.length>=4&&(Number(state.ngPlusCount)||0)>=1)||state.unlockedTitles.includes('sovereign_oath'),condition:'100 % Vertrauen, 4 Bezirke & Ascension 1'}
+ {id:'sovereign_oath',name:'Urgöttin von Himmel & Unterwelt',fxName:'Kaiser-Gold, Purpur & Cyan (#ffd166 / #38bdf8)',colors:{main:'#ffd166',mainName:'Souverän-Gold',sub:'#7e22ce',subName:'Imperiums-Purpur',core:'#e0faff',coreName:'Himmels-Weiß'},desc:'Vaeliths Souveränitäts-Schwur: Vereint göttliche Harmonie und die Herrschaft über die Unterwelt in golden-purpurnen Blitzen.',unlock:()=>((typeof getVaelithTrustInfo==='function'&&getVaelithTrustInfo().pts>=100)&&Array.isArray(state.conqueredDistricts)&&state.conqueredDistricts.length>=4&&(Number(state.ngPlusCount)||0)>=1)||state.unlockedTitles.includes('sovereign_oath'),condition:'100 % Vertrauen, 4 Bezirke & Götter-Ära 1'}
 ];
 function allTitlesUnlocked(){
  return Array.isArray(state.unlockedTitles)&&titleData.every(t=>state.unlockedTitles.includes(t.id));
@@ -7330,8 +7332,8 @@ const seasonalEventsData=[
  },
  {
   id:'astral_ascension',
-  name:'🌌 Spezial-Event · Sternen-Ascension: Astrale Schatten-Welten',
-  shortName:'🌌 Sternen-Ascension',
+  name:'🌌 Spezial-Event · Sternen-Erwachen: Astrale Schatten-Welten',
+  shortName:'🌌 Sternen-Erwachen',
   kwLabel:'Spezial-Event (Jederzeit aktivierbar)',
   weeks:[],
   buffs:['+55 % Gesamtschaden (Astrale Schatten-Resonanz)','+40 % Blitzessenz & +25 % Gold-Tribut','+20 % schnellere Göttliche Entladung & doppelte Invasions-Chance'],
@@ -8234,6 +8236,28 @@ function applyNsfwArtFallback(imgEl,item){
  imgEl.onerror=null;
  imgEl.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><defs><radialGradient id="nbg" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#591236"/><stop offset="65%" stop-color="#1c0816"/><stop offset="100%" stop-color="#08040a"/></radialGradient></defs><rect width="640" height="440" fill="url(#nbg)"/><circle cx="320" cy="175" r="105" fill="none" stroke="#fb7185" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 6"/><text x="320" y="172" text-anchor="middle" fill="#fecdd3" font-family="Georgia,serif" font-size="20" font-weight="bold">${item.badge}</text><text x="320" y="204" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="16">Vaeliths Gemach</text></svg>`);
 }
+function swapStageImageSmooth(imgEl,newSrc,onErrFn){
+ if(!imgEl)return;
+ const currentAttr=imgEl.getAttribute('src')||'';
+ if(currentAttr===newSrc&&imgEl.complete&&imgEl.naturalWidth>0){
+  imgEl.style.opacity='1';
+  return;
+ }
+ imgEl.style.transition='none';
+ imgEl.style.opacity='0';
+ imgEl.onload=()=>{
+  requestAnimationFrame(()=>{
+   imgEl.style.transition='opacity .22s ease';
+   imgEl.style.opacity='1';
+  });
+ };
+ imgEl.onerror=()=>{
+  if(typeof onErrFn==='function')onErrFn();
+  imgEl.style.transition='opacity .22s ease';
+  imgEl.style.opacity='1';
+ };
+ imgEl.src=newSrc;
+}
 function setNsfwScene(poolName,forceDifferent=true){
  const pool=nsfwArtPools[poolName]||nsfwArtPools.private;
  currentNsfwPool=poolName;
@@ -8246,8 +8270,7 @@ function setNsfwScene(poolName,forceDifferent=true){
  const item=pool[idx]||pool[0];
  const img=$('nsfwStageImg');
  if(img){
-  img.onerror=()=>applyNsfwArtFallback(img,item);
-  img.src=item.src;
+  swapStageImageSmooth(img,item.src,()=>applyNsfwArtFallback(img,item));
  }
  setText('nsfwCategoryBadge',item.badge);
  setText('nsfwCaptionText',item.caption);
@@ -8262,7 +8285,8 @@ function triggerNsfwActivity(actId){
   return;
  }
  const now=Date.now();
- state.nsfw.tension=Math.max(5,Math.round((Number(state.nsfw.tension)||50)-act.tensionDrop));
+ const evSocN=getActiveEventSocialEffects();
+ state.nsfw.tension=Math.max(5,Math.round((Number(state.nsfw.tension)||50)-act.tensionDrop-evSocN.tensionDropBonus));
  state.nsfw.lastGrowAt=now;
  if(!state.nsfw.actionCounts||typeof state.nsfw.actionCounts!=='object')state.nsfw.actionCounts={masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0};
  state.nsfw.actionCounts[act.id]=(Number(state.nsfw.actionCounts[act.id])||0)+1;
@@ -8369,11 +8393,15 @@ function renderNsfwPage(force=false){
  setText('nsfwTensionText',`${t}% · ${tRank}`);
  if($('nsfwTensionBar'))$('nsfwTensionBar').style.width=t+'%';
  const nb=getActiveNsfwBuff();
+ const evSocG=getActiveEventSocialEffects();
+ if($('nsfwStageFrame')){
+  $('nsfwStageFrame').style.boxShadow=evSocG.accentColor?`0 10px 26px rgba(0,0,0,0.72), 0 0 24px ${evSocG.accentColor}66, inset 0 0 18px ${evSocG.accentColor}33`:'';
+ }
  if(nb){
   const remS=Math.max(1,Math.ceil((nb.until-now)/1000));
-  setText('nsfwActiveBuffStatus',`Aktiv: ${nb.label} (${Math.ceil(remS/60)}m)`);
+  setText('nsfwActiveBuffStatus',`Aktiv: ${nb.label} (${Math.ceil(remS/60)}m)${evSocG.eventLabel?` · ${evSocG.eventLabel} (-${evSocG.tensionDropBonus}% Spannung)`:''}`);
  }else{
-  setText('nsfwActiveBuffStatus','Kein aktiver Entspannungs-Segen');
+  setText('nsfwActiveBuffStatus',evSocG.eventLabel?`Event-Aura: ${evSocG.eventLabel} (-${evSocG.tensionDropBonus}% Spannung & +${Math.round((evSocG.loungeYieldMult-1)*100)}% Ertrag)`:'Kein aktiver Entspannungs-Segen');
  }
  const gCdL=Math.max(0,Math.ceil(((Number(state.lounge&&state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.lysera_gemach)||0)-now)/60000));const gCdS=Math.max(0,Math.ceil(((Number(state.lounge&&state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.seraphina_gemach)||0)-now)/60000));const sig=nsfwActivitiesData.map(a=>{
   const rem=Math.max(0,Math.ceil(((Number(state.nsfw.cooldowns[a.id])||0)-now)/60000));
@@ -8986,7 +9014,7 @@ function killEnemy(){
    }
   }
   // Im Smart Farm-Modus KEIN Vollbild-Blitz/Glitch (triggerCyberExplosion), damit es bei schnellen Boss-Kills kein Flackern gibt!
-  if(!state.holdStage && typeof triggerCyberExplosion==='function')triggerCyberExplosion();
+  if(!state.holdStage && state.stage%50===0 && typeof triggerCyberExplosion==='function')triggerCyberExplosion();
   if(!state.holdStage)say('Boss besiegt! Ein Splitter der Vergangenheit gehört dir.');
   relicData.forEach(r=>{if(state.stage>=r.unlock&&!state.relics.includes(r.id))unlockRelic(r.id)});
  }
@@ -9273,7 +9301,7 @@ function doPrestige(){
  if(gain<1&&!isNgAscension)return;
  const nextNg=(Number(state.ngPlusCount)||0)+1;
  const msg=isNgAscension
-  ? `👑 ZEITALTERZYKLUS #${(state.reincarnations||0)+1} (ASCENSION ${nextNg}) BEGINNEN?\n\nDu hast Stufe ${hs} erreicht! Dein neuer Zeitalterzyklus steigt auf Ascension ${nextNg} auf:\n• +${gain} Ewigkeitsechos & +3 Transzendenz-Punkte\n• Dauerhaft DOPPELTE Basis-Werte (${Math.pow(2,nextNg)}x Grundmacht) & Urgöttin-Emblem!`
+  ? `👑 ZEITALTERZYKLUS #${(state.reincarnations||0)+1} (GÖTTER-ÄRA ${nextNg}) BEGINNEN?\n\nDu hast Stufe ${hs} erreicht! Dein neuer Zeitalterzyklus steigt auf Götter-Ära ${nextNg} auf:\n• +${gain} Ewigkeitsechos & +3 Transzendenz-Punkte\n• Dauerhaft DOPPELTE Basis-Werte (${Math.pow(2,nextNg)}x Grundmacht) & Urgöttin-Emblem!`
   : `Ein neues Zeitalter beginnen? Du erhältst ${gain} Echos. Gold, Essenz, Stufen und die Offline-Ertragshistorie werden zurückgesetzt.`;
  if(!confirm(msg))return;
  state.echoes+=gain;
@@ -9285,8 +9313,8 @@ function doPrestige(){
  }
  state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8*getNgPlusMult();state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();
  if(isNgAscension){
-  say(`👑 ZEITALTERZYKLUS #${state.reincarnations} (ASCENSION ${nextNg})! Vaelith erwacht mit ${getNgPlusMult()}x Basis-Macht!`);
-  toast(`👑 Zeitalterzyklus (Ascension ${nextNg}): +${gain} Echos & ${getNgPlusMult()}x Basis!`);
+  say(`👑 ZEITALTERZYKLUS #${state.reincarnations} (GÖTTER-ÄRA ${nextNg})! Vaelith erwacht mit ${getNgPlusMult()}x Basis-Macht!`);
+  toast(`👑 Zeitalterzyklus (Götter-Ära ${nextNg}): +${gain} Echos & ${getNgPlusMult()}x Basis!`);
  }else{
   say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');
   toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');
@@ -9729,16 +9757,16 @@ function setLoungeSubtab(sub){
  const inLounge=Boolean($('page-lounge')&&$('page-lounge').classList.contains('active'));
  document.body.classList.toggle('lounge-chill-mode',inLounge&&target==='zuflucht');
  document.body.classList.toggle('nsfw-theme-mode',inLounge&&target==='gemach');
- if(inLounge){
-  if(typeof updateOstForActiveTab==='function')updateOstForActiveTab('lounge');
-  if(target==='gemach'){
-   setNsfwScene('private',false);
-   renderNsfwPage(true);
-  }else{
-   setLoungeScene('casual',false);
-   renderLoungePage(true);
-  }
+ if(target==='gemach'){
+  if($('nsfwStageImg'))$('nsfwStageImg').style.opacity='0';
+  setNsfwScene('private',false);
+  if(inLounge)renderNsfwPage(true);
+ }else{
+  if($('loungeStageImg'))$('loungeStageImg').style.opacity='0';
+  setLoungeScene('casual',false);
+  if(inLounge)renderLoungePage(true);
  }
+ if(inLounge&&typeof updateOstForActiveTab==='function')updateOstForActiveTab('lounge');
 }
 function syncModulesAndLayoutUI(){
  const loungeOn=isLoungeEnabled();
@@ -10027,10 +10055,10 @@ function renderNgPlusAndEndgameExtras(){
  if(shopCard){
   shopCard.innerHTML=`
    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <strong style="font-size:12px;color:#ffd166">✨ Transzendenz-Shop (Ascension-Währung)</strong>
+    <strong style="font-size:12px;color:#ffd166">✨ Transzendenz-Shop (Götter-Ära-Währung)</strong>
     <span class="small" style="color:var(--cyan);font-weight:800">Punkte: ${tPts} TP</span>
    </div>
-   <p class="small" style="margin:0 0 8px">Erhalte +3 Transzendenz-Punkte bei jedem Zeitalterzyklus ab Stufe 150 (Ascension) und +2 TP durch die Urgöttin-Prüfung.</p>
+   <p class="small" style="margin:0 0 8px">Erhalte +3 Transzendenz-Punkte bei jedem Zeitalterzyklus ab Stufe 150 (Götter-Ära) und +2 TP durch die Urgöttin-Prüfung.</p>
    <div style="display:flex;flex-direction:column;gap:6px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
      <div><strong style="font-size:11px">⚡ Urblitz-Transzendenz (St. ${tu.dmg||0})</strong><div class="small">+50 % Gesamtschaden pro Stufe</div></div>
@@ -10103,10 +10131,10 @@ function renderNgPlusCard(){
  const ng=Number(state.ngPlusCount)||0;
  const hs=getHighestStage();
  const canNg=hs>=150;
- setText('ngPlusBadge',`Ascension ${ng} (${getNgPlusMult()}x Basis)`);
+ setText('ngPlusBadge',`Götter-Ära ${ng} (${getNgPlusMult()}x Basis)`);
  setText('ngPlusCycleInline',String(ng));
  if($('ngPlusInlineBonus')){
-  $('ngPlusInlineBonus').textContent=canNg?`· 👑 INKL. ASCENSION ${ng+1} (${getNgPlusMult()*2}x Basis)`:`· Ascension ab St. 150 (${hs}/150)`;
+  $('ngPlusInlineBonus').textContent=canNg?`· 👑 INKL. GÖTTER-ÄRA ${ng+1} (${getNgPlusMult()*2}x Basis)`:`· Götter-Ära ab St. 150 (${hs}/150)`;
  }
  if($('prestigeBtn')){
   $('prestigeBtn').textContent=canNg
@@ -10116,7 +10144,7 @@ function renderNgPlusCard(){
  if(slot){
   slot.innerHTML=`
    <div style="padding:7px 10px;border-radius:10px;border:1px solid color-mix(in srgb, ${canNg?'#ffd166':'var(--line)'} 60%, var(--line));background:rgba(12,7,22,0.65);display:flex;justify-content:space-between;align-items:center;font-size:10px">
-    <span style="color:${canNg?'#ffd166':'var(--muted)'};font-weight:800">${canNg?`👑 Zyklus-Ascension ${ng+1} bereit! Wird beim Zeitalterzyklus automatisch ausgelöst.`:`👑 Nächste Zyklus-Ascension bei Stufe 150`}</span>
+    <span style="color:${canNg?'#ffd166':'var(--muted)'};font-weight:800">${canNg?`👑 Zyklus-Götter-Ära ${ng+1} bereit! Wird beim Zeitalterzyklus automatisch ausgelöst.`:`👑 Nächste Zyklus-Götter-Ära bei Stufe 150`}</span>
     <span style="color:var(--cyan);font-weight:800">${hs}/150 (${getNgPlusMult()}x)</span>
    </div>
   `;
@@ -11426,7 +11454,7 @@ state.portraitFrame=['standard','double_rune','star_crown','primal_seal','crimso
   state.nsfw.tension=5;
   state.actionPoints={val:getMaxActionPoints(),max:getMaxActionPoints(),lastRegenAt:Date.now()};
   setTimeout(()=>toast('🌙 Schlaf-Modus: Vaelith ist über Nacht voll erholt (100% Hygiene, 4/4 AP)!'),1200);
- }const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;let offEchoes=offCalc.bonusEchoes||0;let offShards=offCalc.bonusShards||0;if(rawElapsed>=10&&(offGold>0||offEss>0||offEchoes>0||offShards>0)){state.gold+=offGold;state.essence+=offEss;if(offEchoes>0){state.echoes+=offEchoes;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+offEchoes;}if(offShards>0){state.mirrorShards=(Number(state.mirrorShards)||0)+offShards;}const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
+ }const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;let offEchoes=offCalc.bonusEchoes||0;let offShards=offCalc.bonusShards||0;if(rawElapsed>=5&&(offGold>0||offEss>0||offEchoes>0||offShards>0)){state.gold+=offGold;state.essence+=offEss;if(offEchoes>0){state.echoes+=offEchoes;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+offEchoes;}if(offShards>0){state.mirrorShards=(Number(state.mirrorShards)||0)+offShards;}const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
 
 // === VAELITHS IMPERIUM / BUSINESS SYSTEM (ANZUG, DOMINANZ, ANSAGE, IMMOBILIEN & SCHWARZMARKT) ===
 const businessArtPools={
@@ -11678,6 +11706,34 @@ function hasBizMonopoly(){
  const owned=Array.isArray(state.conqueredDistricts)?state.conqueredDistricts:[];
  return owned.length>=4;
 }
+function getActiveEventSocialEffects(){
+ const seas=typeof getActiveSeasonalEvent==='function'?getActiveSeasonalEvent():null;
+ const anomObj=typeof getActiveWeeklyAnomaly==='function'?getActiveWeeklyAnomaly():{anom:null};
+ const anom=anomObj&&anomObj.anom?anomObj.anom:null;
+ let bizMult=1.0;
+ let loungeYieldMult=1.0;
+ let hygieneBonus=0;
+ let tensionDropBonus=0;
+ let eventLabel='';
+ let accentColor='';
+ if(seas){
+  eventLabel=seas.shortName||seas.name;
+  bizMult*=Math.max(1.15,((seas.goldMult||1)+(seas.essMult||1))/2);
+  loungeYieldMult*=Math.max(1.15,((seas.goldMult||1)+(seas.essMult||1))/2);
+  hygieneBonus+=5;
+  tensionDropBonus+=5;
+  const colMap={halloween:'#fb923c',christmas:'#72efdd',newyear:'#ffd166',spring:'#f472b6',solstice:'#f59e0b',astral_ascension:'#c084fc'};
+  accentColor=colMap[seas.id]||'#ffd166';
+ }else if(anom){
+  eventLabel=anom.shortName||anom.name;
+  bizMult*=Math.max(1.10,((anom.goldMult||1)+(anom.essMult||1))/2);
+  loungeYieldMult*=Math.max(1.10,((anom.goldMult||1)+(anom.essMult||1))/2);
+  hygieneBonus+=3;
+  tensionDropBonus+=3;
+  accentColor='#8fe8ff';
+ }
+ return {bizMult,loungeYieldMult,hygieneBonus,tensionDropBonus,eventLabel,accentColor};
+}
 function getTotalBizIncomePerSec(){
  if(!isBusinessEnabled())return {goldPerSec:0,essPerSec:0};
  ensureBusinessState();
@@ -11685,9 +11741,10 @@ function getTotalBizIncomePerSec(){
  const carLvl=Number(state.business.cartel)||0;
  const pen=getBizRivalPenaltyMult();
  const monoMult=hasBizMonopoly()?1.5:1.0; // #280 Imperiums-Monopol-Bonus (+50%)
+ const evSoc=getActiveEventSocialEffects();
  return {
-  goldPerSec:(calcBizEstateGoldPerSec(estLvl)+calcBizCartelGoldPerSec(carLvl))*pen*monoMult,
-  essPerSec:calcBizCartelEssPerSec(carLvl)*pen*monoMult
+  goldPerSec:(calcBizEstateGoldPerSec(estLvl)+calcBizCartelGoldPerSec(carLvl))*pen*monoMult*evSoc.bizMult,
+  essPerSec:calcBizCartelEssPerSec(carLvl)*pen*monoMult*evSoc.bizMult
  };
 }
 let currentBizPool='suit';
@@ -11709,8 +11766,7 @@ function setBusinessScene(poolName,forceDifferent=true){
  const item=pool[idx]||pool[0];
  const img=$('bizStageImg');
  if(img){
-  img.onerror=()=>applyBizArtFallback(img,item);
-  img.src=item.src;
+  swapStageImageSmooth(img,item.src,()=>applyBizArtFallback(img,item));
  }
  setText('bizCategoryBadge',item.badge);
  setText('bizCaptionText',item.caption);
@@ -11998,11 +12054,15 @@ function renderBusinessPage(force=false){
  const rankStr=totalLvl>=60?'Kaiserin der Unterwelt':totalLvl>=35?'Unantastbare Syndikats-Chefin':totalLvl>=15?'Gefürchtete Kartell-Herrin':totalLvl>=1?'Aufsteigende Souveränin':'Aufbau';
  setText('bizDominanceStatus',`Imperiums-Stufe ${totalLvl} · ${rankStr}`);
  const bb=getActiveBusinessBuff();
+ const evSocB=getActiveEventSocialEffects();
+ if($('bizStageFrame')){
+  $('bizStageFrame').style.boxShadow=evSocB.accentColor?`0 10px 26px rgba(0,0,0,0.72), 0 0 24px ${evSocB.accentColor}66, inset 0 0 18px ${evSocB.accentColor}33`:'';
+ }
  if(bb){
   const remS=Math.max(1,Math.ceil((bb.until-now)/1000));
-  setText('bizActiveBuffStatus',`Aktiv: ${bb.label} (${Math.ceil(remS/60)}m)`);
+  setText('bizActiveBuffStatus',`Aktiv: ${bb.label} (${Math.ceil(remS/60)}m)${evSocB.eventLabel?` · ${evSocB.eventLabel} (+${Math.round((evSocB.bizMult-1)*100)}% Profit)`:''}`);
  }else{
-  setText('bizActiveBuffStatus','Kein aktiver Syndikats-Segen');
+  setText('bizActiveBuffStatus',evSocB.eventLabel?`Event-Bonus: ${evSocB.eventLabel} (+${Math.round((evSocB.bizMult-1)*100)}% Profit)`:'Kein aktiver Syndikats-Segen');
  }
 
  const stressing=isBizRivalStressing();
@@ -12745,7 +12805,7 @@ function fireSingleBolt(el,idx){
 
  // Ultra-seltener, dezenter Kreis-Impuls (Abklingzeit 45s + 4% Chance)
  const now=Date.now();
- if(now-lastGlitchAt>45000&&Math.random()<.04){
+ if(now-lastGlitchAt>150000&&Math.random()<.012){
   lastGlitchAt=now;
   triggerGlitchEffect();
  }
@@ -15597,7 +15657,7 @@ const changelogHistoryData=[
    'Upgrade-Meilenstein-Glanz ab Rang 100 (#427), Nharak Waffen-Aura-Farbwahl (#430), Himmels-Belagerungs-Truhen ab Stufe 100–200 (#455), Gemach-Kamin-Knistern (#472) & täglicher AP-Notfall-Trank im Business (#486).',
    'Offline-Echo-Sammler ab NG+ #1 (#540), AP-Notfall-Trank-Vorrat 2x täglich bei Penthouse-Besitz (#576), Einstellungs-Suchfilter (#595) & Kampflog-Stil „Minimal“ (#598).',
    'Urgöttin-Upgrade-Rahmen ab Rang 500 (#626), Tempo-Aura >10 AS (#608), Transzendenter Sternen-Hieb NG+ #4+ (#625), 15/15 Sternbild-Gold-Resonanz (#634), Ewige AP im NG+ Shop (#638), 24h Offline-Spiegelscherbe (#640), Nharak Leeren-Schatten-Aura (#643), Sternennacht-Laternen & Samt-Vorhang (#667/#668), Kirschblüten-Licht (#669), Gold-Logo bei Souveränitäts-Schwur (#686) sowie Such-Löschen, Drop-Filter, Auto-Kompakt, Meisterwerk-Porträtwechsel & Kampflog-Farbakzente (#689–#698).',
-   '3 neue OSTs (TG1–3.mp3) + individuelle OST-Auswahl pro Tab, Urblitz-Avatar mit Tokyo-Ghoul-roten Augen (#767), Spezial-Event „Sternen-Ascension: Astrale Schatten-Welten“ (#795), Kritische Überladung mit Tier-2 & Tier-3 Krits (#779), Imperiale Handelsrouten (#745), Vaeliths Privat-Audienz (#787), erweitertes Stimmungssystem (#794) & Chronik-Graphen in der Ruhmeshalle (#758).'
+   '3 neue OSTs (TG1–3.mp3) + individuelle OST-Auswahl pro Tab, Urblitz-Avatar mit Tokyo-Ghoul-roten Augen (#767), Spezial-Event „Sternen-Erwachen: Astrale Schatten-Welten“ (#795), Kritische Überladung mit Tier-2 & Tier-3 Krits (#779), Imperiale Handelsrouten (#745), Vaeliths Privat-Audienz (#787), erweitertes Stimmungssystem (#794) & Chronik-Graphen in der Ruhmeshalle (#758).'
   ]
  },
  {
@@ -15934,8 +15994,12 @@ if($('changelogModal'))$('changelogModal').addEventListener('click',e=>{if(e.tar
 
 // === V0.5.0: CYBER-GLITCH, INSTABILE ENTLADUNG, PRÜFUNG DER VERGANGENHEIT, TRIBUT-GEWÖLBE & DYNAMISCHE MUSIK-EVOLUTION ===
 
-function triggerCyberExplosion(){
+let lastCyberExplosionAt=0;
+function triggerCyberExplosion(force=false){
  if(document.hidden)return;
+ const now=Date.now();
+ if(!force&&now-lastCyberExplosionAt<45000)return;
+ lastCyberExplosionAt=now;
  document.body.classList.remove('cyber-explosion');
  void document.body.offsetWidth;
  document.body.classList.add('cyber-explosion');
@@ -17207,8 +17271,7 @@ function setLoungeScene(poolName,forceDifferent=true){
  const item=pool[idx]||pool[0];
  const img=$('loungeStageImg');
  if(img){
-  img.onerror=()=>applyLoungeArtFallback(img,item);
-  img.src=item.src;
+  swapStageImageSmooth(img,item.src,()=>applyLoungeArtFallback(img,item));
  }
  setText('loungeCategoryBadge',item.badge);
   setText('loungeCaptionText',item.caption);
@@ -17222,7 +17285,8 @@ function triggerLoungeActivity(actId){
   toast('⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen');
   return;
  }
- state.lounge.hygiene=Math.min(100,Math.round((Number(state.lounge.hygiene)||50)+act.hygieneGain));
+ const evSocL=getActiveEventSocialEffects();
+ state.lounge.hygiene=Math.min(100,Math.round((Number(state.lounge.hygiene)||50)+act.hygieneGain+evSocL.hygieneBonus));
  state.lounge.dailyActions=(state.lounge.dailyActions||0)+1;
  setLoungeScene(act.pool,true);
  act.apply();
@@ -17421,11 +17485,15 @@ function renderLoungePage(force=false){
  setText('loungeHygieneText',`${h}% · ${hRank}`);
  if($('loungeHygieneBar'))$('loungeHygieneBar').style.width=h+'%';
  const lb=getActiveLoungeBuff();
+ const evSoc=getActiveEventSocialEffects();
+ if($('loungeStageFrame')){
+  $('loungeStageFrame').style.boxShadow=evSoc.accentColor?`0 10px 26px rgba(18,6,12,0.65), 0 0 22px ${evSoc.accentColor}66, inset 0 0 18px ${evSoc.accentColor}33`:'';
+ }
  if(lb){
   const remS=Math.max(1,Math.ceil((lb.until-now)/1000));
-  setText('loungeActiveBuffStatus',`Aktiv: ${lb.label} (${Math.ceil(remS/60)}m)`);
+  setText('loungeActiveBuffStatus',`Aktiv: ${lb.label} (${Math.ceil(remS/60)}m)${evSoc.eventLabel?` · ${evSoc.eventLabel} (+${evSoc.hygieneBonus}% Pflege)`:''}`);
  }else{
-  setText('loungeActiveBuffStatus','Kein aktiver Lounge-Segen');
+  setText('loungeActiveBuffStatus',evSoc.eventLabel?`Event-Aura: ${evSoc.eventLabel} (+${evSoc.hygieneBonus}% Pflege & +${Math.round((evSoc.loungeYieldMult-1)*100)}% Ertrag)`:'Kein aktiver Lounge-Segen');
  }
   const vCdL=Math.max(0,Math.ceil(((Number(state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.lysera_zuflucht)||0)-now)/60000));const vCdS=Math.max(0,Math.ceil(((Number(state.lounge.visitorCooldowns&&state.lounge.visitorCooldowns.seraphina_zuflucht)||0)-now)/60000));const sig=loungeActivitiesData.map(a=>{
   const rem=Math.max(0,Math.ceil(((Number(state.lounge.cooldowns[a.id])||0)-now)/60000));
@@ -17460,6 +17528,7 @@ function renderLoungePage(force=false){
  grid.querySelectorAll('[data-lounge-act]').forEach(btn=>{
   btn.onclick=()=>triggerLoungeActivity(btn.dataset.loungeAct);
  });
+ renderLoungeWishlistBox();
  renderLoungeCompanionGames();
  renderLoungeAudienceBox();
  const lVisBox=$('loungeVisitorBox');
@@ -17842,7 +17911,7 @@ setInterval(()=>{
   window._uiTick++;
   if(window._uiTick%2===0||steps>0)render();
  }
- saveTimer+=dt;if(saveTimer>5){saveTimer=0;save()}
+ saveTimer+=dt;if(saveTimer>=1.5){saveTimer=0;save()}
 },120);
 const handleGoOffline=()=>{
  enableAutoSmartFarmForOffline();
@@ -17850,6 +17919,8 @@ const handleGoOffline=()=>{
 };
 window.addEventListener('beforeunload',handleGoOffline);
 window.addEventListener('pagehide',handleGoOffline);
+window.addEventListener('blur',handleGoOffline);
+document.addEventListener('freeze',handleGoOffline);
 window.addEventListener('offline',()=>{
  enableAutoSmartFarmForOffline();
  render();
