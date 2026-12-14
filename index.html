@@ -4718,6 +4718,128 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar,.info-modal
 html::-webkit-scrollbar-track,body::-webkit-scrollbar-track,*::-webkit-scrollbar-track,.info-modal-body::-webkit-scrollbar-track{background:#120e20!important;border-radius:99px!important;}
 html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb,*::-webkit-scrollbar-thumb,.info-modal-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet,#c28aff),var(--pink,#f0a0d8))!important;border-radius:99px!important;border:1px solid #ffffff44!important;}
 html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:hover,.info-modal-body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cyan,#8fe8ff),var(--violet,#c28aff))!important;}
+
+/* === NEUER GÖTTERFURCHT-RANG AB 10.000T (1e16): HORROR-ENTITÄT ???????????? === */
+@keyframes horrorEntityGlitch{
+ 0%,100%{
+  color:#ff1e42;
+  text-shadow:0 0 7px #ff0033, 0 0 16px #581c87, 0 0 26px #000000;
+  letter-spacing:.14em;
+  transform:translate(0,0) skewX(0deg);
+ }
+ 18%{
+  color:#ffffff;
+  text-shadow:-2px 0 #ff0033, 2px 0 #38bdf8, 0 0 18px #ff1e42;
+  letter-spacing:.17em;
+  transform:translate(-1.2px,0.5px) skewX(-6deg);
+ }
+ 36%{
+  color:#ff8fa3;
+  text-shadow:0 0 10px #dc2626, 0 0 22px #3b0764, 0 0 32px #000000;
+  letter-spacing:.13em;
+  transform:translate(1px,-0.4px) skewX(4deg);
+ }
+ 52%{
+  color:#09040a;
+  background:#ff1e42;
+  border-radius:4px;
+  padding:0 4px;
+  text-shadow:0 0 4px #ffffff;
+  letter-spacing:.19em;
+  transform:translate(-1.5px,0) skewX(9deg);
+ }
+ 56%{
+  color:#ffd166;
+  background:transparent;
+  padding:0;
+  text-shadow:2px 0 #ff0033, -2px 0 #7e22ce, 0 0 16px #ff0033;
+  letter-spacing:.14em;
+  transform:translate(0.6px,0.3px) skewX(-3deg);
+ }
+ 78%{
+  color:#ff2a55;
+  text-shadow:0 0 9px #ff0033, 0 0 20px #000000;
+  letter-spacing:.15em;
+  transform:translate(0,0) skewX(0deg);
+ }
+}
+.fear-rank.unknown-entity-10000t{
+ font-weight:900;
+ text-transform:uppercase;
+ letter-spacing:.14em!important;
+ animation:horrorEntityGlitch 1.65s steps(2,end) infinite!important;
+}
+
+/* === REALITÄTS-GLITCH BEI UNTERDRÜCKTEM SIEGEL AB RANG ???????????? (1e16) === */
+@keyframes sealRealityFullGlitch{
+ 0%{transform:translate(0,0) scale(1);filter:contrast(1.35) saturate(1.4) hue-rotate(-25deg)}
+ 25%{transform:translate(-3.5px,1.5px) skewX(5deg) scale(1.03);filter:invert(0.85) contrast(1.8) hue-rotate(90deg)}
+ 50%{transform:translate(3.5px,-2px) skewX(-6deg) scale(0.98);filter:contrast(2.1) brightness(0.65) drop-shadow(-3px 0 #ff0033) drop-shadow(3px 0 #00f5d4)}
+ 75%{transform:translate(-2px,-1px) skewX(3deg);filter:saturate(2.2) hue-rotate(-55deg)}
+ 100%{transform:translate(0,0) scale(1);filter:none}
+}
+@keyframes sealRealityPartialGlitch{
+ 0%{transform:translate(0,0);clip-path:inset(18% 0 46% 0);filter:invert(0.9) hue-rotate(120deg) contrast(1.9)}
+ 33%{transform:translate(5px,-1px) skewX(-8deg);clip-path:inset(54% 0 16% 0);filter:contrast(2.2) drop-shadow(-3px 0 #ff1e42)}
+ 66%{transform:translate(-5px,2px) skewX(7deg);clip-path:inset(32% 0 34% 0);filter:brightness(1.4) hue-rotate(-70deg) drop-shadow(3px 0 #38bdf8)}
+ 100%{transform:translate(0,0);clip-path:inset(0 0 0 0);filter:none}
+}
+.portrait-hitbox.seal-glitch-whole .character-image{
+ animation:sealRealityFullGlitch .24s steps(2,end) 1!important;
+}
+.portrait-hitbox.seal-glitch-whole::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:50%;
+ z-index:9;
+ pointer-events:none;
+ background:repeating-linear-gradient(0deg, rgba(255,30,66,0.28) 0 3px, transparent 3px 9px, rgba(56,189,248,0.24) 9px 11px, transparent 11px 18px);
+ mix-blend-mode:screen;
+}
+.portrait-seal-partial-clone{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ border-radius:50%;
+ z-index:8;
+ pointer-events:none;
+ opacity:0;
+}
+.portrait-hitbox.seal-glitch-part .portrait-seal-partial-clone{
+ opacity:.92;
+ animation:sealRealityPartialGlitch .26s steps(2,end) 1 forwards;
+}
+
+/* === PORTRAIT BREAKOUT WÄHREND GÖTTLICHER SPÄHRENENTFALTUNG (5 STACKS AKTIV) === */
+body.spaehren-active .portrait-hitbox{
+ overflow:visible!important;
+ clip-path:none!important;
+ -webkit-clip-path:none!important;
+ border-color:#ffd166!important;
+ box-shadow:0 0 34px var(--fx-main), 0 0 58px #ff1e4288, inset 0 0 22px rgba(0,0,0,0.9)!important;
+}
+body.spaehren-active .portrait-hitbox .character-image{
+ transform:scale(1.13) translateY(-8px);
+ transition:transform .38s cubic-bezier(.16,.84,.44,1), filter .35s ease;
+ box-shadow:0 10px 28px rgba(0,0,0,0.85), 0 0 24px var(--fx-main);
+}
+body.spaehren-active .portrait-hitbox .vaelith-eye-sword-fx{
+ transform:scale(1.13) translateY(-8px);
+ transition:transform .38s cubic-bezier(.16,.84,.44,1);
+}
+body.spaehren-active .portrait-hitbox .dimension-shatter-lens{
+ transform:scale(1.06);
+ transition:transform .38s ease;
+}
+.portrait-hitbox .character-image,
+.portrait-hitbox .vaelith-eye-sword-fx{
+ transition:transform .35s cubic-bezier(.22,.68,.35,1);
+}
+
 </style>
 </head>
 <body>
@@ -4821,7 +4943,7 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
    <path class="ssj2-bolt-branch" id="ssj2CrossBranch2" d=""/>
    <path class="ssj2-bolt-core" id="ssj2CrossCore2" d=""/>
   </svg><div class="ring"></div><div class="portrait-rim" aria-hidden="true"></div><canvas id="portraitParticleCanvas" width="220" height="220" aria-hidden="true"></canvas>
-  <button class="portrait-hitbox"  id="portraitHitbox" type="button" aria-label="Charakterbild auswählen"><img class="character-image" id="characterImage" src="ARTS/Vaelith.png" alt="Dein Charakterbild">
+  <button class="portrait-hitbox"  id="portraitHitbox" type="button" aria-label="Charakterbild auswählen"><img class="character-image" id="characterImage" src="ARTS/Vaelith.png" alt="Dein Charakterbild"><img class="portrait-seal-partial-clone" id="characterImageGlitchClone" src="ARTS/Vaelith.png" alt="" aria-hidden="true">
    <!-- Präzises Leuchteffekt-Overlay exakt auf den Augen & der diagonalen Klinge des Standard-Porträts (nur aktiv, wenn das PNG-Standardbild genutzt wird) -->
    <svg class="vaelith-eye-sword-fx" id="vaelithEyeSwordFx" viewBox="0 0 160 160" aria-hidden="true">
     <defs>
@@ -5914,7 +6036,20 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const fmt=n=>{if(n>=1e12)return (n/1e12).toFixed(2)+'T';if(n>=1e9)return (n/1e9).toFixed(2)+'B';if(n>=1e6)return (n/1e6).toFixed(2)+'M';if(n>=1e4)return (n/1e3).toFixed(1)+'K';return Math.floor(n).toLocaleString('de-DE')};
+const fmt=n=>{
+ if(!Number.isFinite(n))return '∞';
+ const units=[
+  [1e63,'Vg'],[1e60,'Nd'],[1e57,'Od'],[1e54,'Spd'],[1e51,'Sxd'],
+  [1e48,'Qid'],[1e45,'Qad'],[1e42,'Td'],[1e39,'Dd'],[1e36,'Ud'],
+  [1e33,'Dc'],[1e30,'No'],[1e27,'Oc'],[1e24,'Sp'],[1e21,'Sx'],
+  [1e18,'Qi'],[1e15,'Qa'],[1e12,'T'],[1e9,'B'],[1e6,'M']
+ ];
+ for(let i=0;i<units.length;i++){
+  if(n>=units[i][0])return (n/units[i][0]).toFixed(2)+units[i][1];
+ }
+ if(n>=1e4)return (n/1e3).toFixed(1)+'K';
+ return Math.floor(n).toLocaleString('de-DE');
+};
 const state={
  gold:0,essence:0,echoes:0,stage:1,enemyHp:0,enemyMax:0,attack:8,attackSpeed:0.8,
  upgrades:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},skills:{chain:0,storm:0,wrath:0,nova:0,timefracture:0},
@@ -7412,7 +7547,8 @@ function getFearRank(val){
  if(val<300000000)return 'Sternenabgrund-Kaiserin · MAX DRUCK';
  // Ab 300M steht nur noch der Götterfurcht-Rangname ohne "MAX DRUCK"-Zusatz (Effekte bleiben voll aktiv)
  if(val<1000000000000)return '☠ TRANSZENDENTE URGÖTTIN ☠';
- return '⚡ WELTENSPALT-GOTTHEIT ⚡';
+ if(val<1e16)return '⚡ WELTENSPALT-GOTTHEIT ⚡';
+ return '????????????';
 }
 function getReiatsuLevel(val){
  if(val<5000)return 1;
@@ -10296,6 +10432,8 @@ function render(){
  if($('fearRankDisplay')){
   $('fearRankDisplay').textContent=fearRank;
   $('fearRankDisplay').classList.toggle('menacing-300m',fearVal>=300000000);
+  $('fearRankDisplay').classList.toggle('unknown-entity-10000t',fearVal>=1e16);
+  $('fearRankDisplay').title=fearVal>=1e16?'[DATENFEHLER · SKALA GESPRENGT] Die himmlischen Siegel können Vaeliths Existenz keiner bekannten Götter- oder Dämonenklasse mehr zuordnen.':'';
  }
  const supActive=Boolean(state.reiatsuSuppressed);
  const unlActive=isReiatsuUnleashed();
@@ -10358,12 +10496,27 @@ function render(){
   $('stageHoldToggleBtn').textContent=state.holdStage?'🌾 Smart-Farm':(state.autoFallbackEnabled?'↻ Auto-Fallback':'▸ Vorstoß');
  }
  const ocActive=isOvercharged();
+ const spaehrenNow=isSpaehrenActive();
+ document.body.classList.toggle('spaehren-active',spaehrenNow);
  if(wasOverchargeActiveForSSJ2&&!ocActive){
   wasOverchargeActiveForSSJ2=false;
   triggerSSJ2ExpulsionBurst();
   if((state.activeOverchargeStacks||0)>=5){
    const finDmg=state.attack*damageMult()*35*(1+(state.talents.overdrive||0)*0.1);
    state.enemyHp=Math.max(0,state.enemyHp-finDmg);
+   if(!document.hidden){
+    document.body.classList.remove('glitch-full');
+    void document.body.offsetWidth;
+    document.body.classList.add('glitch-full');
+    const chStage=$('characterStage');
+    if(chStage){
+     chStage.classList.remove('glitch-local');
+     void chStage.offsetWidth;
+     chStage.classList.add('glitch-local');
+     setTimeout(()=>chStage.classList.remove('glitch-local'),240);
+    }
+    setTimeout(()=>document.body.classList.remove('glitch-full'),320);
+   }
    if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();
    playSound('boss');
    say(`💥 GÖTTLICHER SPÄHREN-FINISHER! Die Restenergie detoniert für ${fmt(finDmg)} Schockwellen-Schaden!`);
@@ -15806,6 +15959,23 @@ function startOrganicLightning(){
   };
   setTimeout(loop,200+i*380+Math.random()*600);
  });
+ // Realitäts-Glitch bei unterdrücktem Siegel ab Rang ???????????? (10.000T / 1e16 Götterfurcht)
+ const triggerSealRealityGlitch=()=>{
+  const hb=$('portraitHitbox');
+  if(hb&&!document.hidden&&isArenaVisible()&&state.reiatsuSuppressed&&!isOvercharged()&&calcFearValue()>=1e16){
+   const mainImg=$('characterImage');
+   const cloneImg=$('characterImageGlitchClone');
+   if(mainImg&&cloneImg&&cloneImg.src!==mainImg.src)cloneImg.src=mainImg.src;
+   const fullMode=Math.random()<0.42;
+   const cls=fullMode?'seal-glitch-whole':'seal-glitch-part';
+   hb.classList.remove('seal-glitch-whole','seal-glitch-part');
+   void hb.offsetWidth;
+   hb.classList.add(cls);
+   setTimeout(()=>hb.classList.remove(cls),270);
+  }
+  setTimeout(triggerSealRealityGlitch,1700+Math.random()*3400);
+ };
+ setTimeout(triggerSealRealityGlitch,1400);
 }
 
 // === V0.4.7: CHANGELOG-SYSTEM (WIRD BEI JEDEM NEUEN PATCH AUTOMATISCH ERWEITERT) ===
