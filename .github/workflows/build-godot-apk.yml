@@ -8,6 +8,8 @@ on:
 env:
   GODOT_VERSION: 4.3
   EXPORT_NAME: Thunderborn-Godot-0.8.0
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
 jobs:
   build-godot-apk:
@@ -24,39 +26,52 @@ jobs:
           java-version: '17'
 
       - name: Android SDK & Build-Tools einrichten
-        uses: android-actions/setup-android@v3
-
-      - name: Android SDK Pakete installieren
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;23.2.8568313" "cmake;3.22.1"
+          SDK_DIR="/usr/local/lib/android/sdk"
+          mkdir -p "$SDK_DIR" ~/.android ~/.config/godot
+
+          # Falls cmdline-tools noch nicht im SDK-Ordner liegen, aktuellste Command-Line Tools laden
+          if [ ! -d "$SDK_DIR/cmdline-tools/latest" ]; then
+            TMP_ZIP="/tmp/cmdlinetools.zip"
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip" -o "$TMP_ZIP"
+            mkdir -p "$SDK_DIR/cmdline-tools/tmp"
+            unzip -q -o "$TMP_ZIP" -d "$SDK_DIR/cmdline-tools/tmp"
+            if [ -d "$SDK_DIR/cmdline-tools/tmp/cmdline-tools" ]; then
+              mv "$SDK_DIR/cmdline-tools/tmp/cmdline-tools" "$SDK_DIR/cmdline-tools/latest"
+            else
+              mv "$SDK_DIR/cmdline-tools/tmp" "$SDK_DIR/cmdline-tools/latest"
+            fi
+            rm -rf "$SDK_DIR/cmdline-tools/tmp" "$TMP_ZIP"
+          fi
+
+          SDKMANAGER="$SDK_DIR/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkey -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          cat << EOF > "$HOME/.config/godot/editor_settings-4.3.tres"
+          [gd_resource type="EditorSettings" format=3]
+          [resource]
+          export/android/android_sdk_path = "$SDK_DIR"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
 
       - name: Godot 4.3 Headless & Export-Templates herunterladen
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
-          unzip -q Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip -q -o Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
           mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
           chmod +x /usr/local/bin/godot
 
           mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
           wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
-          unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q -o Godot_v${GODOT_VERSION}-stable_export_templates.tpz
           mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
-
-      - name: Debug Keystore & Godot Editor-Einstellungen vorbereiten
-        run: |
-          mkdir -p ~/.android ~/.config/godot
-          if [ ! -f ~/.android/debug.keystore ]; then
-            keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          fi
-          cat << EOF > ~/.config/godot/editor_settings-4.3.tres
-          [gd_resource type="EditorSettings" format=3]
-          [resource]
-          export/android/android_sdk_path = "$ANDROID_HOME"
-          export/android/debug_keystore = "$HOME/.android/debug.keystore"
-          export/android/debug_keystore_user = "androiddebugkey"
-          export/android/debug_keystore_pass = "android"
-          EOF
 
       - name: Godot Projekt importieren & Android APK exportieren
         run: |
