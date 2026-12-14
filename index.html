@@ -273,6 +273,7 @@ body[data-title-fx="wrathful"]{--fx-main:#ff1e42;--fx-sub:#590d22;--fx-core:#ffd
 body[data-title-fx="tribut7"]{--fx-main:#ffd166;--fx-sub:#b5179e;--fx-core:#ffffff;--fx-bolt:#fde047}
 body[data-title-fx="tribut30"]{--fx-main:#00f5d4;--fx-sub:#9b5de5;--fx-core:#ffffff;--fx-bolt:#fee440}
 body[data-title-fx="sovereign_oath"]{--fx-main:#ffd166;--fx-sub:#7e22ce;--fx-core:#e0faff;--fx-bolt:#38bdf8}
+body[data-title-fx="unknown_entity"]{--fx-main:#ff1e42;--fx-sub:#3b0764;--fx-core:#38bdf8;--fx-bolt:#ff1e42}
 
 /* Sehr dezenter Vollbild-Schimmer durch Titel-Effekt (nicht penetrant) */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;opacity:0;transition:opacity .5s ease,box-shadow .5s ease}
@@ -4740,11 +4741,11 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
   transform:translate(1px,-0.4px) skewX(4deg);
  }
  52%{
-  color:#09040a;
-  background:#ff1e42;
-  border-radius:4px;
-  padding:0 4px;
-  text-shadow:0 0 4px #ffffff;
+  color:#38bdf8;
+  background:transparent;
+  border-radius:0;
+  padding:0;
+  text-shadow:-1.5px 0 #ff1e42, 1.5px 0 #ffffff, 0 0 18px #ff1e42;
   letter-spacing:.19em;
   transform:translate(-1.5px,0) skewX(9deg);
  }
@@ -5635,6 +5636,8 @@ body.arena-disabled-mode .hero{
    <div class="card rival-card" id="friend2DialogueCard" style="margin-top:10px"></div>
    <div class="sectionhead" style="margin-top:18px"><h2>Stimme vom Ewigen Thron</h2><span class="small" id="aureonStatusBadge">Ab 30,00M Götterfurcht</span></div>
    <div class="card rival-card aureon-card" id="aureonDialogueCard"></div>
+   <div class="sectionhead" style="margin-top:18px"><h2>Das zitternde Pantheon</h2><span class="small" id="pantheonStatusBadge">Ab 10,00Qa Götterfurcht</span></div>
+   <div class="card rival-card aureon-card" id="pantheonDialogueCard" style="border-color:#ff1e42!important"></div>
   </div>
 
   <!-- SUB-TAB 2: WELT & STERBLICHE -->
@@ -9984,6 +9987,236 @@ function selectAureonChapter(chapIdx){
  render();
  save();
 }
+const pantheonDialoguesData=[
+ {
+  id:'pan_1',
+  title:'I · Pyros, Hochfürst der Sonne',
+  subtitle:'Der Sonnen-Gott erkennt Vaeliths Urblitz wieder',
+  godName:'☀ Pyros · Gott der Sonnenflamme',
+  godPrompt:'„Bei den zerrissenen Sonnen …! Deine Präsenz lässt meine Flammenschalen erlöschen, noch bevor sie entzünden! Selbst als ich vor tausend Jahren im Licht von Aureons Thron stand, war dein Donner nicht so … abgrundtief!“',
+  choices:[
+   {
+    label:'„Deine Sonnenglut ist nur ein Funken vor meinem Gewitter, Pyros.“',
+    vaelithText:'„Deine Sonnenglut ist nur ein flackernder Funken, Pyros. Wenn mein Urblitz fällt, verdampft selbst deine Krone.“',
+    godReply:'„Verzeih … ich wollte dein Reich nicht beleidigen! Mein Altar brennt ab heute nur noch für das Licht, das du erlaubst!“'
+   },
+   {
+    label:'„Verneig dich vor der Sturmgeborenen, oder dein Himmel verglüht.“',
+    vaelithText:'„Knie nieder, Sonnengott – oder ich reiße deinen Stern aus dem Firmament.“',
+    godReply:'„Ich beuge mein Haupt! Niemand im Pantheon hat je eine Aura wie diese überlebt – dein Name steht jenseits jedes Maßes!“'
+   }
+  ]
+ },
+ {
+  id:'pan_2',
+  title:'II · Thalassa, Herrin der Tiefsee',
+  subtitle:'Die Ozeane erstarren unter Vaeliths Reiatsu',
+  godName:'🌊 Thalassa · Göttin der Abgrundflut',
+  godPrompt:'„Die Gezeiten gehorchen mir seit Anbeginn der Welt … doch gerade eben sind tausend Meilen Meereswasser im Takt deines Herzschlags erstarrt! Was bist du geworden, Vaelith?!“',
+  choices:[
+   {
+    label:'„Die Strömung hat einen neuen Herrn gefunden, Thalassa.“',
+    vaelithText:'„Die Gezeiten haben ihren Kurs gewechselt, Thalassa. Kein Wasser hält meinen Sturm auf.“',
+    godReply:'„Dann lenke ich jede Flut in deinen Dienst! Die Tiefsee fürchtet deinen Namen mehr als jeden Leviathan!“'
+   },
+   {
+    label:'„Selbst die tiefste See ist flach vor meinem Blick.“',
+    vaelithText:'„Für mich ist selbst der tiefste Ozean nur ein Spiegel, in dem mein Donner sich zeigt.“',
+    godReply:'„Ich … ich habe nichts mehr zu erwidern. Deine Macht sprengt jede göttliche Ordnung!“'
+   }
+  ]
+ },
+ {
+  id:'pan_3',
+  title:'III · Moros, Wächter des Schattenreichs',
+  subtitle:'Selbst der Tod weicht vor Vaeliths Aura zurück',
+  godName:'🕯 Moros · Fürst der letzten Schatten',
+  godPrompt:'„Meine Schatten weichen vor dir zurück, als fürchteten sie, selbst verschlungen zu werden! Selbst die Seelen der Gefallenen flüstern deinen Namen mit bebender Stimme …“',
+  choices:[
+   {
+    label:'„Der Tod ist nur ein Schatten meines Donners, Moros.“',
+    vaelithText:'„Du hütest nur die Schatten, Moros – ich aber bin der Blitz, der sie zerreißt.“',
+    godReply:'„Dann öffne ich dir die Tore des Schattenreichs ohne Widerstand! Möge dein Urblitz ewig herrschen!“'
+   },
+   {
+    label:'„Behalte deine Seelen, doch fürchte meinen Zorn.“',
+    vaelithText:'„Bewahre deine Toten gut, Moros – und wage es nicht, meinen Weg zu kreuzen.“',
+    godReply:'„Niemals, Sturmgeborene! Selbst mein Sense-Griff zittert in deiner Gegenwart!“'
+   }
+  ]
+ },
+ {
+  id:'pan_4',
+  title:'IV · Astraea, Hüterin der Sternenbahnen',
+  subtitle:'Die Sterne selbst verschieben sich aus Ehrfurcht',
+  godName:'✦ Astraea · Göttin des Himmelsgewölbes',
+  godPrompt:'„Meine Sternenkonstellationen zittern! Ein einziger Impuls deines Reiatsu lässt selbst alte Himmelskörper aus der Bahn geraten, als hätten sie ihr eigenes Urteil erkannt!“',
+  choices:[
+   {
+    label:'„Die Sterne folgen ab heute meinem Blitz, Astraea.“',
+    vaelithText:'„Lass die Sterne ihren Lauf ändern, Astraea – sie alle kreisen nun um mein Gewitter.“',
+    godReply:'„Ich zeichne deinen Namen in die höchste Himmelskarte ein! Kein Gott wagt es, diesen Pfad zu kreuzen!“'
+   },
+   {
+    label:'„Selbst das Firmament ist nur ein Dach über meinem Thron.“',
+    vaelithText:'„Der Himmel gehört mir, Astraea – nicht deinen Sternen.“',
+    godReply:'„Verstanden, erhabene Vaelith … das Gewölbe beugt sich deinem Willen!“'
+   }
+  ]
+ },
+ {
+  id:'pan_5',
+  title:'V · Kratos, Schmied der Götterketten',
+  subtitle:'Die Ketten der Ersten Ära zerspringen',
+  godName:'⛓ Kratos · Meister der Eisenketten',
+  godPrompt:'„Die Ketten, die einst Götter hielten, zerfallen zu Staub, sobald sie dein Reiatsu berühren! Mein Hammer zerspringt in meiner Hand – deine Macht ist unbegreiflich!“',
+  choices:[
+   {
+    label:'„Keine Kette hält einen Sturm, Kratos.“',
+    vaelithText:'„Kein Metall dieser Welt kann einen Urblitz fesseln, Kratos.“',
+    godReply:'„Ich werde nie wieder eine Kette für dich schmieden – nur noch Klingen, die dir würdig sind!“'
+   },
+   {
+    label:'„Leg deinen Hammer nieder und sieh zu.“',
+    vaelithText:'„Lege den Hammer ab, Schmied. Diese Welt wird durch Donner geformt, nicht durch Eisen.“',
+    godReply:'„Ich senke meinen Hammer in tiefer Ehrfurcht vor dir, Sturmgeborene!“'
+   }
+  ]
+ },
+ {
+  id:'pan_6',
+  title:'VI · Nyxara, Weberin der Träume',
+  subtitle:'Kein Traum verbirgt sich mehr vor Vaelith',
+  godName:'🌙 Nyxara · Herrin der Traumwelten',
+  godPrompt:'„In jedem Traum aller Sterblichen und Götter brennt jetzt ein violetter Blitz! Ich kann keine Illusion mehr weben, ohne dass deine Präsenz darin widerhallt!“',
+  choices:[
+   {
+    label:'„Illusionen zerbrechen, wo die Wahrheit des Donners einschlägt.“',
+    vaelithText:'„Trugbilder haben keinen Bestand, Nyxara – nur mein Sturm ist real.“',
+    godReply:'„Dann spinne ich meine Träume nur noch um deinen Sieg, unantastbare Göttin!“'
+   },
+   {
+    label:'„Lass sie von meinem Gewitter träumen.“',
+    vaelithText:'„Lass sie träumen, wie der Himmel für Vaelith aufreißt.“',
+    godReply:'„Es geschieht, wie du befiehlst – deine Legende durchdringt selbst den Schlaf der Götter!“'
+   }
+  ]
+ },
+ {
+  id:'pan_7',
+  title:'VII · Zephyrus, Gebieter der Winde',
+  subtitle:'Der Sturmwind selbst erkennt Vaelith als Königin',
+  godName:'🌪 Zephyrus · Gott der Stürme',
+  godPrompt:'„Alle Winde des Kontinents haben sich gegen mich gewandt und folgen dir! Du bist nicht bloß eine Göttin – du bist der Sturm, aus dem selbst der Wind geboren wurde!“',
+  choices:[
+   {
+    label:'„Der Wind war schon immer nur der Bote meines Donners.“',
+    vaelithText:'„Du hast den Sturm nur verwaltet, Zephyrus – ich bin sein Ursprung.“',
+    godReply:'„Ich übergebe dir die Herrschaft über jeden Sturmwind! Wehe dem, der dir trotzt!“'
+   },
+   {
+    label:'„Dann blas mein Feuer bis zum Horizont.“',
+    vaelithText:'„Trag meinen Donner über jedes Meer, Zephyrus.“',
+    godReply:'„Mit jedem Atemzug meines Sturms, erhabene Vaelith!“'
+   }
+  ]
+ },
+ {
+  id:'pan_8',
+  title:'VIII · Chronos, Hüter der Sanduhr',
+  subtitle:'Die Zeit selbst stockt bei Vaeliths Anblick',
+  godName:'⏳ Chronos · Wächter der Zeitalter',
+  godPrompt:'„Mein Sand rinnt unregelmäßig, sobald dein Blick auf den Rissen ruht! Du hast die Grenzen der Zeit durchbrochen, als wäre sie nur ein dünner Schleier!“',
+  choices:[
+   {
+    label:'„Die Zeit dient meinem Willen, nicht umgekehrt.“',
+    vaelithText:'„Die Ewigkeit wartet auf mein Wort, Chronos – nicht ich auf das Ende der Sanduhr.“',
+    godReply:'„Ich beuge die Zeitalter nach deinem Schritt … deine Macht übersteigt jedes göttliche Gesetz!“'
+   },
+   {
+    label:'„Zähl die Sekunden bis zum Fall des Throns.“',
+    vaelithText:'„Miss die Zeit, die Aureon noch bleibt, Chronos.“',
+    godReply:'„Jedes Korn der Zeit zittert vor deiner Rückkehr, Sturmgeborene!“'
+   }
+  ]
+ },
+ {
+  id:'pan_9',
+  title:'IX · Solis, Richter des Lichts',
+  subtitle:'Selbst das höchste Licht wirkt blass neben ihr',
+  godName:'✨ Solis · Gott des reinen Lichts',
+  godPrompt:'„Mein Licht galt einst als unantastbar … doch neben deinem Urblitz wirkt selbst die Mittagssonne wie eine flackernde Kerze im Sturm!“',
+  choices:[
+   {
+    label:'„Dein Licht blendet nur Schwache – mein Blitz zerschmettert alles.“',
+    vaelithText:'„Licht erhellt nur den Weg, Solis – mein Donner entscheidet, wer ihn geht.“',
+    godReply:'„Ich dimme mein Licht in Ehrfurcht vor deiner überragenden Macht!“'
+   },
+   {
+    label:'„Dann erleuchte den Weg zu meinem Sieg.“',
+    vaelithText:'„Leuchte voran, Solis – hinter dir folgt der Sturm.“',
+    godReply:'„Sofort, Herrin des Urblitzes! Kein Schatten wagt es, dich aufzuhalten!“'
+   }
+  ]
+ },
+ {
+  id:'pan_10',
+  title:'X · Erebus, Fürst der Leere',
+  subtitle:'Der Abgrund selbst erkennt eine größere Leere',
+  godName:'🕳 Erebus · Hüter des Abgrunds',
+  godPrompt:'„Selbst im tiefsten Abgrund spüre ich deinen Druck wie ein Gewicht aus purem Donner! Du hast das Unfassbare in dir vereint …“',
+  choices:[
+   {
+    label:'„Der Abgrund ist nur mein Sprungbrett, Erebus.“',
+    vaelithText:'„Keine Tiefe ist zu dunkel für meinen Blitz, Erebus.“',
+    godReply:'„Der Abgrund schweigt ehrfürchtig, wenn dein Name fällt, Vaelith!“'
+   },
+   {
+    label:'„Hüte die Leere gut, bis ich sie rufe.“',
+    vaelithText:'„Halte den Abgrund bereit, Erebus – bald wird er gebraucht.“',
+    godReply:'„Wie du befiehlst, erhabene Sturmgeborene!“'
+   }
+  ]
+ },
+ {
+  id:'pan_11',
+  title:'XI · Themis, Richterin der Eide',
+  subtitle:'Alle alten Eide des Pantheons brechen zusammen',
+  godName:'⚖ Themis · Göttin der Schwüre',
+  godPrompt:'„Die alten Eide des Pantheons zerbrechen unter der Wucht deiner Furcht! Niemand wagt es mehr, ein Urteil gegen dich zu sprechen – selbst das Gesetz zittert!“',
+  choices:[
+   {
+    label:'„Mein Wort ist jetzt das einzige Gesetz, Themis.“',
+    vaelithText:'„Alte Schwüre sind verjährt, Themis – mein Donner schreibt das neue Gesetz.“',
+    godReply:'„Dein Wort wiegt schwerer als jeder Eid der Ersten Ära! Das Pantheon schweigt!“'
+   },
+   {
+    label:'„Richte gerecht über jeden, der sich mir widersetzt.“',
+    vaelithText:'„Fälle dein Urteil über jeden Verräter, Themis.“',
+    godReply:'„Mit zitternder Hand und voller Ehrfurcht – dein Wille geschehe!“'
+   }
+  ]
+ },
+ {
+  id:'pan_12',
+  title:'XII · Aetherion, Ältester der Götter',
+  subtitle:'Der älteste Gott verneigt sich vor Vaeliths unbeschreiblicher Macht',
+  godName:'👑 Aetherion · Ältester der Ersten Ära',
+  godPrompt:'„Ich habe Äonen überdauert, Vaelith … doch eine Macht wie deine habe ich nie gesehen. Du stehst jenseits aller Ränge, jenseits aller Götter – selbst Aureon fürchtet deinen Namen im Innersten!“',
+  choices:[
+   {
+    label:'„Dann verkünde es dem gesamten Pantheon: Vaelith ist zurück.“',
+    vaelithText:'„Verkünde es jedem Gott in den Himmeln: Die Sturmgeborene ist zurückgekehrt, um ihre Krone zu holen.“',
+    godReply:'„Es ist verkündet, unbeschreibliche Vaelith! Das gesamte Pantheon beugt sich deinem Sturm!“'
+   },
+   {
+    label:'„Das Zeitalter der falschen Götter endet heute.“',
+    vaelithText:'„Heute endet die Lüge der alten Götter – mein Zeitalter beginnt.“',
+    godReply:'„Wir verneigen uns vor deinem Urblitz … möge deine Macht ewig währen!“'
+   }
+  ]
+ }
+];
 let pantheonExpanded=true;
 function togglePantheonChronicle(){
  pantheonExpanded=!pantheonExpanded;
@@ -10622,7 +10855,7 @@ function render(){
  setText('gold',fmt(displayedGold));setText('essence',fmt(displayedEssence));setText('echoes',fmt(state.echoes));checkTitleUnlocks();
  state.characterTitle=resolveCharacterTitle();
  document.body.dataset.activeTitle=state.selectedTitle||'stormborn';
- $('characterTitleDisplay').classList.toggle('horror-title-active',state.selectedTitle==='unknown_entity'||state.characterTitle==='????????????');
+ $('characterTitleDisplay').classList.toggle('horror-title-active',state.selectedTitle==='unknown_entity'||state.selectedTitleEffect==='unknown_entity'||state.characterTitle==='????????????');
  if((state.ngPlusCount||0)>0){
   $('characterTitleDisplay').innerHTML=`${state.characterTitle}<span class="urgent-emblem-pill">👑 Asc. ${state.ngPlusCount}</span>`;
  }else{
@@ -11152,7 +11385,7 @@ function render(){
  const rivalSig=(state.rivalAwakened?'1':'0')+'|'+(rivalExpanded?'1':'0')+'|'+(state.activeRivalChapter||0)+'|'+JSON.stringify(state.rivalDialogues||{})+'|'+(state.friend2Awakened?'1':'0')+'|'+(friend2Expanded?'1':'0')+'|'+(state.activeFriend2Chapter||0)+'|'+JSON.stringify(state.friend2Dialogues||{})+'|'+(state.aureonAwakened?'1':'0')+'|'+(aureonExpanded?'1':'0')+'|'+(state.activeAureonChapter||0)+'|'+JSON.stringify(state.aureonDialogues||{})+'|'+JSON.stringify(expandedRelics)+'|'+((state.rivalAwakened&&state.friend2Awakened&&state.aureonAwakened)?0:Math.floor(fearVal/50000));
  const encSig=(state.activeEncounter||'')+'|'+JSON.stringify(state.lastEncounterOutcome||null)+'|'+(state.seenEncounterIds||[]).length;
  const fmSig=fearMilestonesData.filter(f=>fearVal>=f.fearReq).map(f=>f.id).join(',')+'|'+JSON.stringify(state.fearMilestoneChoices||{});
- const expStateKey=(state.expedition&&state.expedition.endsAt)?(Date.now()>=state.expedition.endsAt?'done':'run'):'idle';const loreSig=(state.loreFilterUnread?'1':'0')+'|'+expStateKey+'|'+(state.completedFlashbacks||[]).join(',')+'|'+state.relics.join(',')+'|'+JSON.stringify(state.relicStars||{})+'|'+Math.floor(state.essence/50)+'|'+state.echoes+'|'+state.memories.join(',')+'|'+msUnlocked+'|'+reactSig+'|'+rivalSig+'|'+encSig+'|'+(state.seenFollowupIds||[]).length+'|'+(state.seenInquisitorIds||[]).length+'|'+allRelicsOwned+'|'+(state.activeCompanion||'')+'|'+(state.mercyCount||0)+'|'+(state.wrathCount||0)+'|'+fmSig;
+ const expStateKey=(state.expedition&&state.expedition.endsAt)?(Date.now()>=state.expedition.endsAt?'done':'run'):'idle';const loreSig=(state.loreFilterUnread?'1':'0')+'|'+expStateKey+'|'+(state.completedFlashbacks||[]).join(',')+'|'+state.relics.join(',')+'|'+JSON.stringify(state.relicStars||{})+'|'+Math.floor(state.essence/50)+'|'+state.echoes+'|'+state.memories.join(',')+'|'+msUnlocked+'|'+reactSig+'|'+rivalSig+'|'+encSig+'|'+(state.seenFollowupIds||[]).length+'|'+(state.seenInquisitorIds||[]).length+'|'+allRelicsOwned+'|'+(state.activeCompanion||'')+'|'+(state.mercyCount||0)+'|'+(state.wrathCount||0)+'|'+fmSig+'|'+(fearVal>=1e16?'1':'0')+'|'+JSON.stringify(state.pantheonDialogues||{})+'|'+(state.activePantheonChapter||0);
  if(loreSig!==lastLoreSig){
   lastLoreSig=loreSig;
   $('relicCount').textContent=state.relics.length+' / '+relicData.length;
@@ -12054,7 +12287,9 @@ function refreshCachedThemeColors(){
 }
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
 function save(){try{state.lastTime=Date.now();const serialized=JSON.stringify(state);localStorage.setItem('thunderborn-save-v1',serialized);if(window.ThunderbornNative&&typeof window.ThunderbornNative.saveBackupJson==='function'){window.ThunderbornNative.saveBackupJson(serialized);}}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
-function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw&&window.ThunderbornNative&&typeof window.ThunderbornNative.loadBackupJson==='function'){raw=window.ThunderbornNative.loadBackupJson()||'';if(raw)localStorage.setItem('thunderborn-save-v1',raw);}if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);
+function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw&&window.ThunderbornNative&&typeof window.ThunderbornNative.loadBackupJson==='function'){raw=window.ThunderbornNative.loadBackupJson()||'';if(raw)localStorage.setItem('thunderborn-save-v1',raw);}if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;
+state.pantheonDialogues=(s.pantheonDialogues&&typeof s.pantheonDialogues==='object')?s.pantheonDialogues:{};
+state.activePantheonChapter=Number(s.activePantheonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);
 state.arenaDisabled=Boolean(s.arenaDisabled);
 state.realityRifts=Math.max(0,Math.min(5,Number(s.realityRifts)||0));
 state.cosmicCollapseUntil=Number(s.cosmicCollapseUntil)||0;
