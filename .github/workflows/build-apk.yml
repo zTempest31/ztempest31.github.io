@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/
-          for dir in ARTS CASUAL BAD BUSINESS OST; do
+          for dir in ARTS CASUAL BAD BUSINESS OFFLINE OST; do
             if [ -d "$dir" ]; then
               cp -r "$dir" www/
             fi
