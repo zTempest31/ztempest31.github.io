@@ -4817,15 +4817,33 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
 /* Portrait bleibt immer sauber im runden Rahmen */
 
 
-/* === COSMIC COLLAPSE (SIEGEL-ÜBERLADUNG AB RANG ????????????) === */
-@keyframes cosmicCollapseVignette{
- 0%,100%{filter:invert(0.92) hue-rotate(155deg) contrast(1.45) saturate(1.8)}
- 50%{filter:invert(0.86) hue-rotate(195deg) contrast(1.7) saturate(2.1)}
+/* === COSMIC COLLAPSE (ABYSSAL-EKLIPSE & DIMENSIONSBRUCH AB RANG ????????????) === */
+@keyframes abyssalEclipsePulse{
+ 0%,100%{
+  box-shadow:0 0 34px rgba(139, 92, 246, 0.55), 0 0 64px rgba(56, 189, 248, 0.25), inset 0 0 42px rgba(5, 2, 14, 0.92);
+  border-color:#a855f7!important;
+ }
+ 50%{
+  box-shadow:0 0 48px rgba(192, 132, 252, 0.78), 0 0 84px rgba(255, 42, 85, 0.32), inset 0 0 56px rgba(10, 4, 24, 0.96);
+  border-color:#38bdf8!important;
+ }
 }
-body.cosmic-collapse-active .hero,
-body.cosmic-collapse-active .resources,
-body.cosmic-collapse-active .combatlog{
- animation:cosmicCollapseVignette .35s steps(2,end) infinite;
+@keyframes abyssalRimSpin{
+ 0%{transform:scale(1) rotate(0deg);box-shadow:0 0 28px #a855f7, 0 0 54px #38bdf8, inset 0 0 24px #000000}
+ 50%{transform:scale(1.04) rotate(180deg);box-shadow:0 0 38px #c084fc, 0 0 72px #ff2a55, inset 0 0 30px #090314}
+ 100%{transform:scale(1) rotate(360deg);box-shadow:0 0 28px #a855f7, 0 0 54px #38bdf8, inset 0 0 24px #000000}
+}
+body.cosmic-collapse-active .hero{
+ animation:abyssalEclipsePulse 2.2s ease-in-out infinite;
+ background:radial-gradient(ellipse at 50% 38%, #2e1065 0%, #110726 48%, #04020a 100%)!important;
+}
+body.cosmic-collapse-active .portrait-rim{
+ border:2.5px solid #c084fc!important;
+ animation:abyssalRimSpin 4s linear infinite!important;
+}
+body.cosmic-collapse-active .aura{
+ background:radial-gradient(circle, rgba(168,85,247,0.52) 0%, rgba(56,189,248,0.24) 45%, transparent 72%)!important;
+ transform:scale(1.25)!important;
 }
 body.cosmic-collapse-active::after{
  content:"";
@@ -4833,10 +4851,8 @@ body.cosmic-collapse-active::after{
  inset:0;
  z-index:997;
  pointer-events:none;
- background:
-  radial-gradient(circle at 50% 38%, rgba(255, 30, 66, 0.34) 0%, rgba(15, 3, 25, 0.45) 55%, rgba(0, 0, 0, 0.85) 100%),
-  repeating-linear-gradient(0deg, rgba(255,30,66,0.18) 0 2px, transparent 2px 10px, rgba(56,189,248,0.16) 10px 12px, transparent 12px 22px);
- mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 50% 35%, transparent 42%, rgba(28, 10, 54, 0.32) 76%, rgba(4, 2, 12, 0.68) 100%);
+ box-shadow:inset 0 0 65px rgba(139, 92, 246, 0.32);
 }
 
 /* === EXKLUSIVER PORTRÄT-RAHMEN: GEBROCHENE REALITÄT (AB RANG ????????????) === */
@@ -7702,7 +7718,8 @@ function getMemoryReactionBonusMult(){
 // #32: Sturmtempo-Überladung (berechnet effektives Tempo bis 6.0 AS und wandelt Überschuss in Schadens-Multiplikator um)
 function getRawAttackSpeed(){
  const seas=getActiveSeasonalEvent();
- return state.attackSpeed*(1+getUpgradeRefinement('speed')*0.08)*(1+(state.skills.timefracture||0)*0.08)*getRelicBonusMult('wings')*(isOvercharged()?2.2:1)*((seas&&!state.invasionActive)?seas.speedMult||1:1);
+ const ocAsMult=isSpaehrenActive()?3.5:(isOvercharged()?2.2:1);
+ return state.attackSpeed*(1+getUpgradeRefinement('speed')*0.08)*(1+(state.skills.timefracture||0)*0.08)*getRelicBonusMult('wings')*ocAsMult*((seas&&!state.invasionActive)?seas.speedMult||1:1);
 }
 function getEffectiveAttackSpeed(){
  return Math.min(6.0, getRawAttackSpeed());
@@ -7795,8 +7812,8 @@ function isMaxStacksState(){
 }
 function getOverchargeStackMult(stacks){
  const s=Math.max(1,Math.min(5,stacks||1));
- const heartBonus=1+getConstellationLevel('primalHeart')*0.15;
- return ([0,3,5,8,12,20][s]||3)*heartBonus;
+ const heartBonus=1+getConstellationLevel('primalHeart')*0.20;
+ return ([0,3,6,11,18,45][s]||3)*heartBonus;
 }
 function isLoreBuffActive(type){
  return Boolean(state.loreBuff&&state.loreBuff.until>Date.now()&&(!type||state.loreBuff.type===type));
@@ -8412,7 +8429,7 @@ function openBuffSummaryModal(){
  if(!pop||!bd||!body)return;
  const now=Date.now();
  const items=[];
- if((Number(state.cosmicCollapseUntil)||0)>now)items.push({name:'🌌 Kosmischer Kollaps (Realitätsbruch)',rem:state.cosmicCollapseUntil-now});
+ if((Number(state.cosmicCollapseUntil)||0)>now){const rLvlM=(state.voidUpgrades&&Number(state.voidUpgrades.riftPower))||0;items.push({name:`🌌 Kosmischer Kollaps (${(3.5+rLvlM*0.45).toFixed(1).replace('.0','')}x DMG & Realitätsbruch)`,rem:state.cosmicCollapseUntil-now});}
  if(isOvercharged()){
   const stAct=Math.min(5,Math.max(1,state.activeOverchargeStacks||1));
   const mOc=getOverchargeStackMult(stAct);
@@ -8901,7 +8918,10 @@ function damageMult(){
  if(isLoreBuffActive('wrath'))m*=(state.loreBuff&&state.loreBuff.mult?state.loreBuff.mult:1.35);
  if(isOvercharged())m*=getOverchargeStackMult(state.activeOverchargeStacks||1);
  else if((state.overchargeStacks||0)>=5)m*=2.5; // Passiver Macht-Schub solange 5 Max Stacks gehalten werden
- if(isReiatsuUnleashed())m*=2.2;
+ if((Number(state.cosmicCollapseUntil)||0)>Date.now()){
+  const riftLvl=(state.voidUpgrades&&Number(state.voidUpgrades.riftPower))||0;
+  m*=(3.5 + riftLvl*0.45);
+ }else if(isReiatsuUnleashed())m*=2.2;
  else if(state.reiatsuSuppressed&&(state.reiatsuCompression||0)>=100)m*=1.35;
  const lBuffDmg=getActiveLoungeBuff();
  if(lBuffDmg&&lBuffDmg.dmgMult)m*=lBuffDmg.dmgMult;
@@ -8936,7 +8956,8 @@ function getRawCritChance(){
  const seas=getActiveSeasonalEvent();
  const nb=getActiveNsfwBuff();
  const avBonus=isUrblitzAvatarActive()?0.25:0;
- return .05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0)+avBonus;
+ const sphaerenCrit=isSpaehrenActive()?0.65:0;
+ return .05+state.upgrades.crit*.03*getUpgradeRefinementMult('crit')+((seas&&!state.invasionActive)?seas.critChanceBonus||0:0)+(nb?nb.critChanceBonus||0:0)+avBonus+sphaerenCrit;
 }
 function critChance(){return Math.min(1.0,getRawCritChance());}
 function getRegionNameForStage(st){
@@ -8967,7 +8988,8 @@ function calcExpectedPlayerDps(){
  const novaFactor=(state.skills.nova||0)>0 ? (1+0.35*state.skills.nova) : 1;
  const chainChance=(state.skills.chain||0)>0 ? Math.min(0.75,0.12*state.skills.chain) : 0;
  const chainFactor=1 + chainChance*(0.6+(state.skills.chain||0)*0.15);
- const avgHit=baseHit*critFactor*wrathFactor*stormFactor*novaFactor*chainFactor;
+ const sphaerenEchoFactor=isSpaehrenActive()?1.85:1;
+ const avgHit=baseHit*sphaerenEchoFactor*critFactor*wrathFactor*stormFactor*novaFactor*chainFactor;
  const effSpeed=getEffectiveAttackSpeed();
  return {avgHit:Math.max(1,avgHit),effSpeed:Math.max(0.2,effSpeed),dps:Math.max(1,avgHit*effSpeed)};
 }
@@ -9100,6 +9122,9 @@ function attackTick(allowAnim=true){
  if(isWrath)damage*=8*(1+state.skills.wrath*.5);
  if(state.skills.storm>0)damage*=1+.08*state.skills.storm;
  if((state.skills.nova||0)>0)damage*=1+.35*state.skills.nova;
+ if(isSpaehrenActive()){
+  damage*=1.85;
+ }
  state.enemyHp-=damage;
  const isChain=state.skills.chain>0&&Math.random()<Math.min(.75,.12*state.skills.chain);
  if(isChain)state.enemyHp-=damage*(.6+state.skills.chain*.15);
@@ -10627,8 +10652,10 @@ function render(){
   const avRem=(Number(state.urblitzAvatarUntil)||0)-nowS;
   const harmOn=isInnerHarmonyActive();
   if(colRem>0){
+   const rLvlP=(state.voidUpgrades&&Number(state.voidUpgrades.riftPower))||0;
+   const colMultStr=(3.5+rLvlP*0.45).toFixed(1).replace('.0','');
    $('siegelBuffPill').classList.add('active');
-   setBuffPillWithBar($('siegelBuffPill'),`🌌 Kosmischer Kollaps · ${Math.ceil(colRem/1000)}s`,colRem,8000);
+   setBuffPillWithBar($('siegelBuffPill'),`🌌 Kosmischer Kollaps (${colMultStr}x DMG) · ${Math.ceil(colRem/1000)}s`,colRem,8000);
   }else if(unlRem>0){
    $('siegelBuffPill').classList.add('active');
    setBuffPillWithBar($('siegelBuffPill'),`⚡ Siegel entfesselt (+120% DMG) · ${Math.ceil(unlRem/1000)}s`,unlRem,16000);
