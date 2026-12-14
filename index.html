@@ -5468,7 +5468,14 @@ html::-webkit-scrollbar-thumb:hover,body::-webkit-scrollbar-thumb:hover,*::-webk
    </div>
    <p class="setting-note">Exportiere deinen Fortschritt als JSON-Datei oder importiere einen zuvor exportierten Spielstand. Wenn dein letztes Backup länger als 7 Tage zurückliegt, erinnert dich ein roter Punkt am Einstellungs-Tab.</p>
    <div class="settings-actions" style="margin-top:12px"><button class="secondary" id="exportSaveBtn">↓ Spielstand exportieren</button><button class="secondary" id="importSaveBtn">↑ Spielstand importieren</button></div>
-   <input id="saveImportFile" type="file" accept=".json,application/json" hidden>
+   <input id="saveImportFile" type="file" accept=".json,application/json,text/plain" hidden>
+   <details style="margin-top:8px">
+    <summary style="font-size:10.5px;color:var(--cyan);font-weight:700;cursor:pointer">📋 Alternativ: Spielstand-Code direkt einfügen (für APK)</summary>
+    <div style="margin-top:6px">
+     <textarea id="pasteImportJsonArea" rows="3" placeholder="Kopierten Spielstand-Code (JSON) hier einfügen …" style="width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:7px;font-family:monospace;font-size:9.5px"></textarea>
+     <button type="button" class="secondary" id="pasteImportJsonBtn" style="margin-top:5px;padding:8px;font-size:11px">↑ Eingefügten Code laden</button>
+    </div>
+   </details>
   </div>
     <div class="card" style="margin-top:10px">
    <div class="settings-acc-head" data-acc-target="accModulesLayout">
@@ -12642,10 +12649,125 @@ if($('nharakAuraSelect')){
  });
 }
 
-function downloadText(filename,text,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('exportSaveBtn').onclick=()=>{state.lastBackupAt=Date.now();save();render();downloadText('thunderborn-save-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({...state,exportedAt:new Date().toISOString(),game:'THUNDERBORN',version:'0.8.0'},null,2),'application/json');toast('✓ Spielstand exportiert & Backup-Status aktualisiert')};
+function showAndroidSaveExportBox(filename,text){
+ let box=$('androidSaveExportBox');
+ if(!box){
+  const parent=$('exportSaveBtn')&&$('exportSaveBtn').closest('.card');
+  if(!parent)return;
+  box=document.createElement('div');
+  box.id='androidSaveExportBox';
+  box.style.cssText='margin-top:10px;padding:10px;border-radius:11px;border:1px solid var(--cyan);background:rgba(10,6,20,0.85);text-align:left';
+  parent.appendChild(box);
+ }
+ box.style.display='block';
+ box.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+   <strong style="font-size:11px;color:var(--cyan)">📦 Spielstand bereit (${filename})</strong>
+   <button type="button" class="reaction-reset" id="closeAndroidExportBoxBtn" style="color:var(--muted)">✕ Schließen</button>
+  </div>
+  <p class="setting-note" style="margin:0 0 8px">Falls dein Gerät keinen automatischen Download startet, teile die Datei direkt (z. B. „In Dateien speichern“ / Google Drive) oder kopiere den Spielstand-Code:</p>
+  <div class="settings-actions" style="margin-bottom:7px">
+   <button type="button" class="secondary primary" id="shareSaveFileBtn" style="padding:8px;font-size:11px">📤 Datei teilen / speichern</button>
+   <button type="button" class="secondary" id="copySaveJsonBtn" style="padding:8px;font-size:11px">📋 Code kopieren</button>
+  </div>
+  <textarea id="exportSaveJsonArea" readonly rows="3" style="width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:7px;font-family:monospace;font-size:9.5px;resize:vertical"></textarea>
+ `;
+ const ta=$('exportSaveJsonArea');
+ if(ta)ta.value=text;
+ if($('closeAndroidExportBoxBtn'))$('closeAndroidExportBoxBtn').onclick=()=>{box.style.display='none';};
+ if($('copySaveJsonBtn'))$('copySaveJsonBtn').onclick=async()=>{
+  try{
+   if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+   else if(ta){ta.select();document.execCommand('copy');}
+   toast('📋 Spielstand-JSON in die Zwischenablage kopiert!');
+  }catch(e){
+   if(ta){ta.select();document.execCommand('copy');toast('📋 Spielstand-JSON kopiert!');}
+  }
+ };
+ if($('shareSaveFileBtn'))$('shareSaveFileBtn').onclick=async()=>{
+  try{
+   const file=new File([text],filename,{type:'application/json'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:'Thunderborn Spielstand',text:'Thunderborn Save Backup'});
+    toast('✓ Spielstand geteilt / gespeichert!');
+    return;
+   }
+   if(navigator.share){
+    await navigator.share({title:filename,text});
+    toast('✓ Spielstand geteilt!');
+    return;
+   }
+  }catch(err){
+   if(err&&err.name==='AbortError')return;
+  }
+  // Fallback: Data-URI Download anstoßen
+  const a=document.createElement('a');
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(text);
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('↓ Download gestartet – alternativ oben „Code kopieren“ nutzen');
+ };
+}
+function downloadText(filename,text,mime){
+ const isAndroidApp=Boolean(window.Capacitor)||/Android/i.test(navigator.userAgent||'');
+ try{
+  const blob=new Blob([text],{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(e){}
+ if(isAndroidApp){
+  showAndroidSaveExportBox(filename,text);
+  try{
+   const file=new File([text],filename,{type:mime});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:'Thunderborn Spielstand',text:'Thunderborn Save Backup'}).catch(()=>{});
+   }
+  }catch(e){}
+ }
+}
+$('exportSaveBtn').onclick=()=>{
+ state.lastBackupAt=Date.now();
+ save();
+ render();
+ const fname='thunderborn-save-'+new Date().toISOString().slice(0,10)+'.json';
+ const payload=JSON.stringify({...state,exportedAt:new Date().toISOString(),game:'THUNDERBORN',version:'0.8.0'},null,2);
+ downloadText(fname,payload,'application/json');
+ toast('✓ Spielstand exportiert & Backup-Status aktualisiert');
+};
 $('importSaveBtn').onclick=()=>$('saveImportFile').click();
 $('saveImportFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!imported||typeof imported!=='object'||!('stage'in imported)||!('gold'in imported)||!('upgrades'in imported))throw new Error('Ungültiges Format');if(!confirm('Importieren und den aktuellen Spielstand ersetzen?'))return;const safe={...imported};delete safe.exportedAt;delete safe.game;Object.assign(state,safe);state.stage=Math.max(1,Math.floor(Number(state.stage)||1));state.gold=Math.max(0,Number(state.gold)||0);state.essence=Math.max(0,Number(state.essence)||0);state.echoes=Math.max(0,Number(state.echoes)||0);state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(state.palette)?state.palette:'raiden';state.characterTitle=String(state.characterTitle||'Die Sturmgeborene').slice(0,40);state.selectedTitle=typeof state.selectedTitle==='string'?state.selectedTitle:'stormborn';state.selectedTitleEffect=typeof state.selectedTitleEffect==='string'?state.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(state.unlockedTitles)?state.unlockedTitles:['stormborn'];state.lastTime=Date.now();applyPalette();refreshCharacterImage();resetEnemy();render();renderTitleOptions();$('paletteSelect').value=state.palette;save();toast('Spielstand importiert')}catch(err){toast('Import fehlgeschlagen: ungültige oder beschädigte Datei')}finally{e.target.value=''}});
+if($('pasteImportJsonBtn'))$('pasteImportJsonBtn').onclick=()=>{
+ const raw=($('pasteImportJsonArea')&&$('pasteImportJsonArea').value||'').trim();
+ if(!raw){toast('Bitte zuerst einen kopierten Spielstand-Code einfügen');return;}
+ try{
+  const imported=JSON.parse(raw);
+  if(!imported||typeof imported!=='object'||!('stage'in imported)||!('gold'in imported)||!('upgrades'in imported))throw new Error('Ungültiges Format');
+  if(!confirm('Eingefügten Spielstand laden und aktuellen Fortschritt ersetzen?'))return;
+  const safe={...imported};delete safe.exportedAt;delete safe.game;
+  Object.assign(state,safe);
+  state.stage=Math.max(1,Math.floor(Number(state.stage)||1));
+  state.gold=Math.max(0,Number(state.gold)||0);
+  state.essence=Math.max(0,Number(state.essence)||0);
+  state.echoes=Math.max(0,Number(state.echoes)||0);
+  state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(state.palette)?state.palette:'raiden';
+  state.characterTitle=resolveCharacterTitle();
+  state.unlockedTitles=Array.isArray(state.unlockedTitles)?state.unlockedTitles:['stormborn'];
+  state.lastTime=Date.now();
+  applyPalette();refreshCharacterImage();resetEnemy();render();renderTitleOptions();$('paletteSelect').value=state.palette;save();
+  if($('pasteImportJsonArea'))$('pasteImportJsonArea').value='';
+  toast('✓ Spielstand erfolgreich geladen!');
+ }catch(err){
+  toast('Import fehlgeschlagen: ungültiger JSON-Code');
+ }
+};
 if($('customTitleInput'))$('customTitleInput').addEventListener('input',()=>{
  if(allTitlesUnlocked()&&$('customTitleInput').value.trim().length>0){
   $('titleSelect').value='custom';
