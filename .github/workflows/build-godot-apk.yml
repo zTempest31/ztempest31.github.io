@@ -30,7 +30,6 @@ jobs:
           SDK_DIR="/usr/local/lib/android/sdk"
           mkdir -p "$SDK_DIR" ~/.android ~/.config/godot
 
-          # Falls cmdline-tools noch nicht im SDK-Ordner liegen, aktuellste Command-Line Tools laden
           if [ ! -d "$SDK_DIR/cmdline-tools/latest" ]; then
             TMP_ZIP="/tmp/cmdlinetools.zip"
             curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip" -o "$TMP_ZIP"
