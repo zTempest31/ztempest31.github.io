@@ -11451,9 +11451,19 @@ function refreshCachedThemeColors(){
  }catch(e){}
 }
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
-function save(){try{state.lastTime=Date.now();localStorage.setItem('thunderborn-save-v1',JSON.stringify(state))}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
-function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000);if(rawElapsed>=5){enableAutoSmartFarmForOffline();}
+function save(){try{state.lastTime=Date.now();const serialized=JSON.stringify(state);localStorage.setItem('thunderborn-save-v1',serialized);if(window.ThunderbornNative&&typeof window.ThunderbornNative.saveBackupJson==='function'){window.ThunderbornNative.saveBackupJson(serialized);}}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
+function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw&&window.ThunderbornNative&&typeof window.ThunderbornNative.loadBackupJson==='function'){raw=window.ThunderbornNative.loadBackupJson()||'';if(raw)localStorage.setItem('thunderborn-save-v1',raw);}if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);state.completedFlashbacks=Array.isArray(s.completedFlashbacks)?s.completedFlashbacks:[];state.lastBackupAt=Math.max(0,Number(s.lastBackupAt)||0);state.blackFocusUses=Math.max(0,Number(s.blackFocusUses)||0);const defStats={totalPlaySec:0,maxHit:0,totalKills:state.kills||0,totalBossKills:state.bossKills||0,totalEchoesEarned:state.echoes||0,spaehrenCount:0};state.stats=(s.stats&&typeof s.stats==='object')?{totalPlaySec:Math.max(0,Number(s.stats.totalPlaySec)||0),maxHit:Math.max(0,Number(s.stats.maxHit)||0),totalKills:Math.max(state.kills||0,Number(s.stats.totalKills)||0),totalBossKills:Math.max(state.bossKills||0,Number(s.stats.totalBossKills)||0),totalEchoesEarned:Math.max(state.echoes||0,Number(s.stats.totalEchoesEarned)||0),spaehrenCount:Math.max(0,Number(s.stats.spaehrenCount)||0)}:defStats;state.overchargeStacks=Math.min(5,Math.max(0,Number(s.overchargeStacks)||0));if(state.overcharge>=100&&state.overchargeStacks===0){state.overchargeStacks=1;state.overcharge=0;}if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};let nativeBootMs=0;
+if(window.ThunderbornNative&&typeof window.ThunderbornNative.consumeOfflineElapsedMs==='function'){
+ nativeBootMs=Math.max(0,Number(window.ThunderbornNative.consumeOfflineElapsedMs())||0);
+}
+let rawElapsed=Math.max(0,(Date.now()-(s.lastTime||Date.now()))/1000,nativeBootMs/1000);
 state.portraitFrame=['standard','double_rune','star_crown','primal_seal','crimson_sun','aether_prism','minimal'].includes(s.portraitFrame)?s.portraitFrame:'standard';if(typeof syncFrameAndAtmosphereUI==='function')syncFrameAndAtmosphereUI();
+applyOfflineProgressIfNeeded(rawElapsed,true);
+renderOfflineHistory();resetEnemy()}catch(e){}}
+function applyOfflineProgressIfNeeded(rawElapsedSec,fromColdStart=false){
+ const rawElapsed=Math.max(0,Number(rawElapsedSec)||0);
+ if(rawElapsed<5)return false;
+ enableAutoSmartFarmForOffline();
  if(rawElapsed>=18000&&isLoungeEnabled()){
   ensureLoungeState();
   ensureNsfwState();
@@ -11461,7 +11471,43 @@ state.portraitFrame=['standard','double_rune','star_crown','primal_seal','crimso
   state.nsfw.tension=5;
   state.actionPoints={val:getMaxActionPoints(),max:getMaxActionPoints(),lastRegenAt:Date.now()};
   setTimeout(()=>toast('🌙 Schlaf-Modus: Vaelith ist über Nacht voll erholt (100% Hygiene, 4/4 AP)!'),1200);
- }const offCalc=calculateOfflineEarnings(rawElapsed);const bestOffFarm=offCalc.farmInfo;let offGold=offCalc.totalGold;let offEss=offCalc.totalEss;let offEchoes=offCalc.bonusEchoes||0;let offShards=offCalc.bonusShards||0;if(rawElapsed>=5&&(offGold>0||offEss>0||offEchoes>0||offShards>0)){state.gold+=offGold;state.essence+=offEss;if(offEchoes>0){state.echoes+=offEchoes;if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+offEchoes;}if(offShards>0){state.mirrorShards=(Number(state.mirrorShards)||0)+offShards;}const estKills=offCalc.estKills;state.kills=(state.kills||0)+estKills;state.stats.totalKills=(state.stats.totalKills||0)+estKills;const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});state.offlineHistory=state.offlineHistory.slice(0,3);if(rawElapsed>=900){setTimeout(()=>openOfflineWelcomeModal(offCalc,false),450);}else{setTimeout(()=>toast('🌾 Offline Smart-Farm (St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),500);}}renderOfflineHistory();resetEnemy()}catch(e){}}
+ }
+ const offCalc=calculateOfflineEarnings(rawElapsed);
+ const bestOffFarm=offCalc.farmInfo;
+ const offGold=offCalc.totalGold;
+ const offEss=offCalc.totalEss;
+ const offEchoes=offCalc.bonusEchoes||0;
+ const offShards=offCalc.bonusShards||0;
+ if(rawElapsed>=5&&(offGold>0||offEss>0||offEchoes>0||offShards>0)){
+  state.gold+=offGold;
+  state.essence+=offEss;
+  if(offEchoes>0){
+   state.echoes+=offEchoes;
+   if(state.stats)state.stats.totalEchoesEarned=(state.stats.totalEchoesEarned||0)+offEchoes;
+  }
+  if(offShards>0){
+   state.mirrorShards=(Number(state.mirrorShards)||0)+offShards;
+  }
+  const estKills=offCalc.estKills;
+  state.kills=(state.kills||0)+estKills;
+  if(state.stats)state.stats.totalKills=(state.stats.totalKills||0)+estKills;
+  const nowStr=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';
+  const extTag=offCalc.extSec>0?' · inkl. 20%-Bonuszeit':'';
+  if(!Array.isArray(state.offlineHistory))state.offlineHistory=[];
+  state.offlineHistory.unshift({dateStr:nowStr+' (Smart-Farm St. '+bestOffFarm.stage+extTag+')',durationSec:Math.floor(rawElapsed),gold:offGold,essence:offEss});
+  state.offlineHistory=state.offlineHistory.slice(0,3);
+  renderOfflineHistory();
+  save();
+  if(rawElapsed>=30){
+   setTimeout(()=>openOfflineWelcomeModal(offCalc,false),fromColdStart?450:180);
+  }else{
+   setTimeout(()=>toast('🌾 Offline Smart-Farm ('+formatDuration(rawElapsed)+' · St. '+bestOffFarm.stage+'):\n+'+fmt(offGold)+' Gold & +'+fmt(offEss)+' Essenz'),fromColdStart?500:200);
+  }
+  return true;
+ }
+ return false;
+}
+
 
 // === VAELITHS IMPERIUM / BUSINESS SYSTEM (ANZUG, DOMINANZ, ANSAGE, IMMOBILIEN & SCHWARZMARKT) ===
 const businessArtPools={
@@ -17743,8 +17789,6 @@ if($('toggleTabPositionBtn'))$('toggleTabPositionBtn').onclick=()=>{
  toast(state.tabPosition==='left'?'🧭 Tabs links an die Seite verschoben':'🧭 Tabs nach unten verschoben');
 };
 
-load();document.body.classList.toggle('dev-mode-active',Boolean(state.devMode));syncAutoControlPills();
-
 function syncCompactAndOledUI(){
  const comp=Boolean(state.compactArena);
  document.body.classList.toggle('compact-arena-mode',comp);
@@ -17780,9 +17824,10 @@ function syncFrameAndAtmosphereUI(){
  document.body.dataset.loungeAtmo=atmo;
  document.querySelectorAll('[data-lounge-atmo]').forEach(b=>b.classList.toggle('active',b.dataset.loungeAtmo===atmo));
  if($('wardrobeNoteText')){
-  $('wardrobeNoteText').textContent=wardrobeComments[state.portraitMode||'vaelith_png']||wardrobeComments.vaelith_png;
+  $('wardrobeNoteText').textContent=(typeof wardrobeComments!=='undefined'&&wardrobeComments[state.portraitMode||'vaelith_png'])||wardrobeComments.vaelith_png;
  }
 }
+load();document.body.classList.toggle('dev-mode-active',Boolean(state.devMode));syncAutoControlPills();
 if($('portraitFrameSelect'))$('portraitFrameSelect').addEventListener('change',()=>{
  state.portraitFrame=$('portraitFrameSelect').value||'standard';
  syncFrameAndAtmosphereUI();
@@ -17896,10 +17941,20 @@ if($('toggleLoreChatModeBtn'))$('toggleLoreChatModeBtn').onclick=()=>{
 syncAutoControlPills();
 
 let last=Date.now(),saveTimer=0,attackAccumulator=0;
+window._offlinePausedAt=0;
 setInterval(()=>{
+ if(document.hidden||window._offlinePausedAt>0){
+  last=Date.now();
+  return;
+ }
  let now=Date.now(),rawDt=Math.max(0,(now-last)/1000);last=now;
- // Im Hintergrund-Tab drosseln Browser setInterval; wir erlauben volles dt bis 3600s, damit 100% des Fortschritts weiterläuft, aber unterdrücken gestaute Animationen!
- const dt=Math.min(3600,rawDt);
+ // Wenn der Prozess länger als 10s pausiert war (z.B. Android App-Wechsel), übernimmt applyOfflineProgressIfNeeded den Smart-Farm-Ertrag sauber!
+ if(rawDt>=10){
+  applyOfflineProgressIfNeeded(rawDt,false);
+  render();
+  return;
+ }
+ const dt=Math.min(10,rawDt);
  if(!state.stats||typeof state.stats!=='object')state.stats={totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0};
  state.stats.totalPlaySec=(state.stats.totalPlaySec||0)+dt;
  if(typeof getTotalBizIncomePerSec==='function'&&dt>0){
@@ -18036,13 +18091,36 @@ setInterval(()=>{
  saveTimer+=dt;if(saveTimer>=1.5){saveTimer=0;save()}
 },120);
 const handleGoOffline=()=>{
+ if(!window._offlinePausedAt)window._offlinePausedAt=Date.now();
  enableAutoSmartFarmForOffline();
  save();
 };
+const handleReturnOnline=(nativeElapsedMs=0)=>{
+ const pausedAt=window._offlinePausedAt||0;
+ window._offlinePausedAt=0;
+ last=Date.now();
+ saveTimer=0;
+ let bridgeMs=Number(nativeElapsedMs)||0;
+ if(bridgeMs<=0&&window.ThunderbornNative&&typeof window.ThunderbornNative.consumeOfflineElapsedMs==='function'){
+  bridgeMs=Math.max(0,Number(window.ThunderbornNative.consumeOfflineElapsedMs())||0);
+ }
+ const jsAwaySec=pausedAt>0?(Date.now()-pausedAt)/1000:0;
+ const nativeAwaySec=bridgeMs/1000;
+ const awaySec=Math.max(jsAwaySec,nativeAwaySec);
+ if(awaySec>=5){
+  applyOfflineProgressIfNeeded(awaySec,false);
+ }
+ syncOstUI();
+ render();
+};
+window._tbOnPause=handleGoOffline;
+window._tbOnResume=ms=>handleReturnOnline(ms);
+window._tbCheckNativeOffline=()=>handleReturnOnline(0);
 window.addEventListener('beforeunload',handleGoOffline);
 window.addEventListener('pagehide',handleGoOffline);
-window.addEventListener('blur',handleGoOffline);
 document.addEventListener('freeze',handleGoOffline);
+window.addEventListener('pageshow',()=>{if(!document.hidden)handleReturnOnline();});
+window.addEventListener('focus',()=>{if(!document.hidden)handleReturnOnline();});
 window.addEventListener('offline',()=>{
  enableAutoSmartFarmForOffline();
  render();
@@ -18053,11 +18131,9 @@ document.addEventListener('visibilitychange',()=>{
  if(typeof clearArenaAnimations==='function')clearArenaAnimations();
  if(document.hidden){
   pauseAllOsttracks();
-  enableAutoSmartFarmForOffline();
-  save();
+  handleGoOffline();
  }else{
-  syncOstUI();
-  render();
+  handleReturnOnline();
  }
 });
 
