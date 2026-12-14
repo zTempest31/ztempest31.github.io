@@ -81,16 +81,6 @@ const LYSERA_CHAPTERS := [
 	{"id": "ch3", "title": "III · 49 zu 49", "prompt": "Lysera: „Vergiss nicht: Zwischen uns steht es seit den Klippen von Nharak noch immer 49 zu 49!“", "reply": "Vaelith: „In meiner Erinnerung stand es 50 zu 49 für mich, Lysera.“", "followup": "Lysera: „Lügnerin! Sobald Aureons Thron in Trümmern liegt, tragen wir den entscheidenden Kampf aus!“"},
 ]
 
-const SERAPHINA_CHAPTERS := [
-	{"id": "s1", "title": "I · Die Hüterin der Sterne", "prompt": "Seraphina: „Die Sternenkarten flüstern wieder deinen Namen, Vaelith. Selbst der Zeitriss bebt unter deinem Urblitz.“", "reply": "Vaelith: „Dann haben die Sterne besser aufgepasst als Aureons Chronisten, Seraphina.“", "followup": "Seraphina: „Ich habe auf dich gewartet. Mein Astrallicht lenkt deine Entladungen direkt auf ihre Schwachstellen.“"},
-	{"id": "s2", "title": "II · Das gebrochene Siegel", "prompt": "Seraphina: „Aureon fürchtet vor allem das Erwachen der alten Sphären. Wie weit reicht dein Druck inzwischen?“", "reply": "Vaelith: „Bis an die Grundmauern seines Throns. Kein Siegel hält den Sturm auf Dauer auf.“", "followup": "Seraphina: „Dann zeig dem Himmel, was eine vergessene Göttin vermag.“"},
-]
-
-const AUREON_CHAPTERS := [
-	{"id": "a1", "title": "I · Stimme vom Ewigen Thron", "prompt": "Aureon: „Unmöglich … das Siegel der Ersten Ära sollte dich für alle Ewigkeit im Eis halten, Vaelith.“", "reply": "Vaelith: „Dein Siegel war stark, Aureon – doch mein Zorn war älter als dein Thron.“", "followup": "Aureon: „Wage es nicht, dein Schicksal ein zweites Mal herauszufordern, Sturmgeborene!“"},
-	{"id": "a2", "title": "II · Das falsche Licht", "prompt": "Aureon: „Selbst wenn du meine Statuen zerschlägst, bleibt mein Thron unantastbar.“", "reply": "Vaelith: „Jeder Koloss, der fällt, bringt mich einen Schritt näher an dein wahres Antlitz.“", "followup": "Aureon: „Wir werden sehen, ob dein Blitz den letzten Schleier zerreißt.“"},
-]
-
 const MORTAL_ENCOUNTERS := [
 	{"id": "child_frost", "title": "Ein frierendes Kind in den Ruinen", "desc": "Ein sterbliches Kind kauert im Schneesturm zwischen zerbrochenen Statuen und blickt furchtsam auf deinen violetten Schimmer.", "mercy": "Du entzündest einen warmen Funken im Holz. Das Kind wärmt sich, während du im Schatten bleibst.", "wrath": "Dein kalter Schatten zieht vorbei; Sterbliche sind nicht dein Kampf."},
 	{"id": "blind_chronicler", "title": "Der blinde Chronist", "desc": "Ein alter blinder Mann tastet über eine Steintafel: „Hier stand einst ein achter Name …“", "mercy": "Du flüsterst: „Ihr Name war Vaelith.“ Der Alte sinkt ehrfürchtig auf die Knie.", "wrath": "Du lässt ihn im Dunkeln und gehst lautlos weiter."},
@@ -143,7 +133,7 @@ func _ready() -> void:
 	load_game()
 
 func init_default_state() -> void:
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 	state = {
 		"gold": 0.0,
 		"essence": 0.0,
@@ -162,7 +152,6 @@ func init_default_state() -> void:
 		"transcendencePts": 0,
 		"transUpgrades": {"dmg": 0, "gold": 0, "startStage": 0, "ap": 0},
 		"urgoddessWins": 0,
-		"claimedSiegeStages": [],
 		"buyMult": "1",
 		"relics": [],
 		"relicStars": {},
@@ -177,7 +166,6 @@ func init_default_state() -> void:
 		"brokenEyeBuffUntil": 0,
 		"invasionActive": false,
 		"doppelgangerActive": false,
-		"activeInquisitorName": "",
 		"reiatsuSuppressed": false,
 		"reiatsuCompression": 0.0,
 		"reiatsuUnleashedUntil": 0,
@@ -202,17 +190,12 @@ func init_default_state() -> void:
 		"nsfwUnlocked": false,
 		"lounge": {"hygiene": 50.0, "dailyActions": 0, "buff": {"label": "", "dmgMult": 1.0, "essMult": 1.0, "ocMult": 1.0, "until": 0}},
 		"nsfw": {"tension": 55.0, "totalActions": 0, "buff": {"label": "", "dmgMult": 1.0, "essMult": 1.0, "ocMult": 1.0, "until": 0}},
-		"business": {"estates": 0, "cartel": 0, "nightclub": 0, "dominance": 0, "activeRival": "", "suppressedRivals": 0, "buff": {"label": "", "dmgMult": 1.0, "goldMult": 1.0, "essMult": 1.0, "until": 0}},
+		"business": {"estates": 0, "cartel": 0, "nightclub": 0, "dominance": 0, "buff": {"label": "", "dmgMult": 1.0, "goldMult": 1.0, "essMult": 1.0, "until": 0}},
 		"conqueredDistricts": [],
 		"claimedWishes": [],
 		"mercyCount": 0,
 		"wrathCount": 0,
 		"activeCompanion": "",
-		"rivalDialogues": {},
-		"friend2Dialogues": {},
-		"aureonDialogues": {},
-		"encounterChoices": {},
-		"dailyLogin": {"lastClaimDate": "", "streak": 0, "totalDays": 0},
 	}
 	state["enemyMax"] = calc_enemy_max(1)
 	state["enemyHp"] = state["enemyMax"]
@@ -223,57 +206,52 @@ func _notification(what: int) -> void:
 		save_game()
 
 func _process(delta: float) -> void:
-	var dt := minf(delta, 0.5)
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+	var dt = minf(delta, 0.5)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 
-	# AP regeneration (every 15 min)
-	var ap: Dictionary = state["actionPoints"]
-	var max_ap := 4 + int(state["transUpgrades"].get("ap", 0))
+	var ap = state["actionPoints"]
+	var max_ap = 4 + int(state["transUpgrades"].get("ap", 0))
 	ap["max"] = max_ap
-	var last_ap: int = int(ap.get("lastRegenAt", now_ms))
+	var last_ap = int(ap.get("lastRegenAt", now_ms))
 	if int(ap.get("val", max_ap)) < max_ap and now_ms - last_ap >= 900000:
-		var gained := int((now_ms - last_ap) / 900000)
+		var gained = int((now_ms - last_ap) / 900000)
 		ap["val"] = mini(max_ap, int(ap.get("val", max_ap)) + gained)
 		ap["lastRegenAt"] = last_ap + gained * 900000
 
-	# Passive Business income
 	if state.get("businessEnabled", true):
-		var biz := get_total_biz_income_per_sec()
+		var biz = get_total_biz_income_per_sec()
 		state["gold"] = float(state["gold"]) + float(biz["goldPerSec"]) * dt
 		state["essence"] = float(state["essence"]) + float(biz["essPerSec"]) * dt
 
-	# Siegel-Täuschung (Reiatsu Compression)
 	if state.get("reiatsuSuppressed", false):
-		var comp := float(state.get("reiatsuCompression", 0.0))
+		var comp = float(state.get("reiatsuCompression", 0.0))
 		if comp < 100.0:
 			state["reiatsuCompression"] = minf(100.0, comp + dt * 5.0)
 
-	# Instabile Entladung (2s reaction window)
 	if _unstable_active:
-		var rem_ms := _unstable_until_ms - now_ms
+		var rem_ms = _unstable_until_ms - now_ms
 		if rem_ms <= 0:
 			_unstable_active = false
 			unstable_event_changed.emit(false, 0.0)
 		else:
 			unstable_event_changed.emit(true, clampf(float(rem_ms) / 2000.0, 0.0, 1.0))
 
-	# Divine Overcharge charging
 	if not is_overcharged():
-		var stacks := int(state.get("overchargeStacks", 0))
+		var stacks = int(state.get("overchargeStacks", 0))
 		if stacks < 5:
-			var primal_lvl := int(state["constellations"].get("primalHeart", 0))
-			var charge_rate := (5.5 / (1.0 + stacks * 0.45)) * (1.0 + float(primal_lvl) * 0.15)
+			var primal_lvl = int(state["constellations"].get("primalHeart", 0))
+			var charge_rate = (5.5 / (1.0 + stacks * 0.45)) * (1.0 + float(primal_lvl) * 0.15)
 			charge_rate *= (1.0 + float(state["skills"].get("timefracture", 0)) * 0.14)
 			charge_rate *= get_relic_bonus_mult("wings")
-			var lb: Dictionary = state["lounge"].get("buff", {})
+			var lb = state["lounge"].get("buff", {})
 			if int(lb.get("until", 0)) > now_ms:
 				charge_rate *= float(lb.get("ocMult", 1.0))
-			var nb: Dictionary = state["nsfw"].get("buff", {})
+			var nb = state["nsfw"].get("buff", {})
 			if int(nb.get("until", 0)) > now_ms:
 				charge_rate *= float(nb.get("ocMult", 1.0))
 			if state.get("blackFocusHolding", false):
 				charge_rate *= 3.5
-			var oc := float(state.get("overcharge", 0.0)) + charge_rate * dt
+			var oc = float(state.get("overcharge", 0.0)) + charge_rate * dt
 			if oc >= 100.0:
 				stacks += 1
 				state["overchargeStacks"] = stacks
@@ -281,10 +259,9 @@ func _process(delta: float) -> void:
 			else:
 				state["overcharge"] = oc
 
-	# Auto-combat attacks
-	var eff_as := get_effective_attack_speed()
+	var eff_as = get_effective_attack_speed()
 	attack_timer += dt * eff_as
-	var steps := 0
+	var steps = 0
 	while attack_timer >= 1.0 and steps < 6:
 		attack_timer -= 1.0
 		steps += 1
@@ -355,7 +332,7 @@ func get_relic_bonus_mult(id: String) -> float:
 		return 1.0
 	for r in RELIC_DATA:
 		if r["id"] == id:
-			var scale := 1.0 + float(get_relic_star(id) - 1) * 0.25
+			var scale = 1.0 + float(get_relic_star(id) - 1) * 0.25
 			return 1.0 + (float(r["basePct"]) / 100.0) * scale
 	return 1.0
 
@@ -363,7 +340,7 @@ func get_refinement_mult(up_id: String) -> float:
 	return 1.0 + float(state["mirrorRefinements"].get(up_id, 0)) * 0.20
 
 func get_raw_attack_speed() -> float:
-	var base_as := float(state.get("attackSpeed", 0.8))
+	var base_as = float(state.get("attackSpeed", 0.8))
 	base_as *= (1.0 + float(state["mirrorRefinements"].get("speed", 0)) * 0.08)
 	base_as *= (1.0 + float(state["skills"].get("timefracture", 0)) * 0.08)
 	base_as *= get_relic_bonus_mult("wings")
@@ -378,12 +355,12 @@ func get_crit_chance() -> float:
 	return minf(0.85, 0.05 + float(state["upgrades"].get("crit", 0)) * 0.03 * get_refinement_mult("crit"))
 
 func get_crit_mult() -> float:
-	var tw := int(state["constellations"].get("twilightBlade", 0))
+	var tw = int(state["constellations"].get("twilightBlade", 0))
 	return 2.0 + float(state["upgrades"].get("penetration", 0)) * 0.25 * get_refinement_mult("penetration") + float(state["talents"].get("cataclysm", 0)) * 0.30 + float(tw) * 0.10
 
 func get_damage_mult() -> float:
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
-	var m := get_ng_plus_mult() * get_trans_dmg_mult()
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
+	var m = get_ng_plus_mult() * get_trans_dmg_mult()
 	m *= (1.0 + float(state["talents"].get("revenge", 0)) * 0.12)
 	m *= (1.0 + float(state["talents"].get("overdrive", 0)) * 0.15)
 	m *= (1.0 + float(state["skills"].get("storm", 0)) * 0.08)
@@ -392,24 +369,22 @@ func get_damage_mult() -> float:
 	m *= (1.0 + float(state["constellations"].get("twilightBlade", 0)) * 0.18)
 	m *= (1.0 + float(state.get("urgoddessWins", 0)) * 0.25)
 
-	# District & Morality bonuses
-	var dists: Array = state.get("conqueredDistricts", [])
+	var dists = state.get("conqueredDistricts", [])
 	if dists.has("cathedral_row"):
 		m *= 1.18
-	var diff := int(state.get("mercyCount", 0)) - int(state.get("wrathCount", 0))
+	var diff = int(state.get("mercyCount", 0)) - int(state.get("wrathCount", 0))
 	if diff <= -2:
 		m *= 1.15
 	elif absi(diff) < 2 and (int(state.get("mercyCount", 0)) + int(state.get("wrathCount", 0))) > 0:
 		m *= 1.10
 
-	# Active Companion bonus
-	var comp := str(state.get("activeCompanion", ""))
+	var comp = str(state.get("activeCompanion", ""))
 	if comp == "lysera" and calc_fear_value() >= 5e6:
 		m *= 1.25
 	elif comp == "seraphina" and calc_fear_value() >= 1e7:
 		m *= 1.20
 
-	var raw_as := get_raw_attack_speed()
+	var raw_as = get_raw_attack_speed()
 	if raw_as > 6.0:
 		m *= (1.0 + (raw_as - 6.0) * 0.35)
 	if int(state.get("kills", 0)) >= 50:
@@ -419,7 +394,7 @@ func get_damage_mult() -> float:
 	if int(state.get("echoes", 0)) >= 5:
 		m *= 1.3
 	if is_overcharged():
-		var st_cnt := maxi(1, int(state.get("activeOverchargeStacks", 1)))
+		var st_cnt = maxi(1, int(state.get("activeOverchargeStacks", 1)))
 		m *= (2.2 + (st_cnt - 1) * 0.75)
 	elif int(state.get("overchargeStacks", 0)) >= 5:
 		m *= 2.5
@@ -428,20 +403,20 @@ func get_damage_mult() -> float:
 	elif state.get("reiatsuSuppressed", false) and float(state.get("reiatsuCompression", 0.0)) >= 100.0:
 		m *= 1.35
 	if state.get("loungeEnabled", true):
-		var h := float(state["lounge"].get("hygiene", 50.0))
+		var h = float(state["lounge"].get("hygiene", 50.0))
 		m *= (1.12 if h >= 80.0 else (1.05 if h >= 50.0 else 1.0))
-		var lb: Dictionary = state["lounge"].get("buff", {})
+		var lb = state["lounge"].get("buff", {})
 		if int(lb.get("until", 0)) > now_ms:
 			m *= float(lb.get("dmgMult", 1.0))
 	if state.get("nsfwEnabled", false):
-		var t := float(state["nsfw"].get("tension", 55.0))
+		var t = float(state["nsfw"].get("tension", 55.0))
 		m *= (1.15 if t <= 30.0 else (1.05 if t <= 65.0 else (0.92 if t >= 85.0 else 1.0)))
-		var nb: Dictionary = state["nsfw"].get("buff", {})
+		var nb = state["nsfw"].get("buff", {})
 		if int(nb.get("until", 0)) > now_ms:
 			m *= float(nb.get("dmgMult", 1.0))
 	if state.get("businessEnabled", true):
 		m *= (1.0 + float(state["business"].get("dominance", 0)) * 0.08)
-		var bb: Dictionary = state["business"].get("buff", {})
+		var bb = state["business"].get("buff", {})
 		if int(bb.get("until", 0)) > now_ms:
 			m *= float(bb.get("dmgMult", 1.0))
 	if is_inner_harmony_active():
@@ -449,27 +424,27 @@ func get_damage_mult() -> float:
 	return m
 
 func get_dps() -> float:
-	var base_hit := float(state.get("attack", 8.0)) * get_damage_mult() * (1.0 + float(state["upgrades"].get("power", 0)) * 0.14 * get_refinement_mult("power"))
-	var cc := get_crit_chance()
-	var avg_hit := base_hit * ((1.0 - cc) + cc * get_crit_mult())
+	var base_hit = float(state.get("attack", 8.0)) * get_damage_mult() * (1.0 + float(state["upgrades"].get("power", 0)) * 0.14 * get_refinement_mult("power"))
+	var cc = get_crit_chance()
+	var avg_hit = base_hit * ((1.0 - cc) + cc * get_crit_mult())
 	return avg_hit * get_effective_attack_speed()
 
 func calc_enemy_max(st: int) -> float:
-	var is_boss := (st % 10 == 0)
-	var base_hp := 65.0 * pow(1.36, float(st - 1)) * (1.0 + float(st) * 0.18)
+	var is_boss = (st % 10 == 0)
+	var base_hp = 65.0 * pow(1.36, float(st - 1)) * (1.0 + float(st) * 0.18)
 	return floor(base_hp * (5.2 if is_boss else 1.0))
 
 func calc_stage_efficiency(st: int) -> Dictionary:
-	var hp := calc_enemy_max(st)
-	var dps := maxf(1.0, get_dps())
-	var clear_sec := maxf(0.18, hp / dps)
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
-	var throne_lvl := int(state["constellations"].get("brokenThrone", 0))
-	var res_mult := get_trans_gold_mult() * (1.0 + float(throne_lvl) * 0.22)
+	var hp = calc_enemy_max(st)
+	var dps = maxf(1.0, get_dps())
+	var clear_sec = maxf(0.18, hp / dps)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
+	var throne_lvl = int(state["constellations"].get("brokenThrone", 0))
+	var res_mult = get_trans_gold_mult() * (1.0 + float(throne_lvl) * 0.22)
 	if is_broken_eye_active():
 		res_mult *= 2.0
 
-	var gold_mult := res_mult * (1.0 + float(state["upgrades"].get("greed", 0)) * 0.18 * get_refinement_mult("greed"))
+	var gold_mult = res_mult * (1.0 + float(state["upgrades"].get("greed", 0)) * 0.18 * get_refinement_mult("greed"))
 	gold_mult *= (1.0 + float(state["talents"].get("divinity", 0)) * 0.20 + float(state["talents"].get("overdrive", 0)) * 0.10)
 	gold_mult *= get_relic_bonus_mult("crown") * get_relic_bonus_mult("chalice")
 	if state.get("conqueredDistricts", []).has("harbor"):
@@ -477,13 +452,13 @@ func calc_stage_efficiency(st: int) -> Dictionary:
 	if state.get("reiatsuSuppressed", false):
 		gold_mult *= 1.45
 	if state.get("businessEnabled", true):
-		var bb: Dictionary = state["business"].get("buff", {})
+		var bb = state["business"].get("buff", {})
 		if int(bb.get("until", 0)) > now_ms:
 			gold_mult *= float(bb.get("goldMult", 1.0))
 	if is_inner_harmony_active():
 		gold_mult *= 1.20
 
-	var ess_mult := res_mult * (1.0 + float(state["upgrades"].get("essence", 0)) * 0.20 * get_refinement_mult("essence"))
+	var ess_mult = res_mult * (1.0 + float(state["upgrades"].get("essence", 0)) * 0.20 * get_refinement_mult("essence"))
 	ess_mult *= (1.0 + float(state["talents"].get("divinity", 0)) * 0.20 + float(state["talents"].get("overdrive", 0)) * 0.10)
 	ess_mult *= get_relic_bonus_mult("heart")
 	if state.get("conqueredDistricts", []).has("foundry"):
@@ -493,8 +468,8 @@ func calc_stage_efficiency(st: int) -> Dictionary:
 	if is_inner_harmony_active():
 		ess_mult *= 1.20
 
-	var gold_kill := floor((5.0 + float(st) * 2.0) * pow(1.12, float(st - 1)) * gold_mult * (3.5 if st % 10 == 0 else 1.0))
-	var ess_kill := floor((1.0 + floor(float(st) / 4.0)) * pow(1.08, float(st - 1)) * ess_mult * (3.0 if st % 10 == 0 else 1.0))
+	var gold_kill = floor((5.0 + float(st) * 2.0) * pow(1.12, float(st - 1)) * gold_mult * (3.5 if st % 10 == 0 else 1.0))
+	var ess_kill = floor((1.0 + floor(float(st) / 4.0)) * pow(1.08, float(st - 1)) * ess_mult * (3.0 if st % 10 == 0 else 1.0))
 	return {
 		"stage": st,
 		"clearTimeSec": clear_sec,
@@ -505,12 +480,12 @@ func calc_stage_efficiency(st: int) -> Dictionary:
 	}
 
 func find_optimal_farm_stage() -> Dictionary:
-	var max_st := get_highest_stage()
-	var best := calc_stage_efficiency(1)
-	var best_score := -1.0
+	var max_st = get_highest_stage()
+	var best = calc_stage_efficiency(1)
+	var best_score = -1.0
 	for s in range(1, max_st + 1):
-		var info := calc_stage_efficiency(s)
-		var score := float(info["goldPerSec"]) + float(info["essPerSec"]) * 8.0
+		var info = calc_stage_efficiency(s)
+		var score = float(info["goldPerSec"]) + float(info["essPerSec"]) * 8.0
 		if float(info["clearTimeSec"]) <= 3.5:
 			score *= 1.25
 		if score > best_score:
@@ -519,18 +494,17 @@ func find_optimal_farm_stage() -> Dictionary:
 	return best
 
 func perform_attack() -> void:
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
-	var base_dmg := float(state.get("attack", 8.0)) * get_damage_mult() * (1.0 + float(state["upgrades"].get("power", 0)) * 0.14 * get_refinement_mult("power"))
-	var is_crit := randf() < get_crit_chance()
-	var dmg := base_dmg * (get_crit_mult() if is_crit else 1.0)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
+	var base_dmg = float(state.get("attack", 8.0)) * get_damage_mult() * (1.0 + float(state["upgrades"].get("power", 0)) * 0.14 * get_refinement_mult("power"))
+	var is_crit = randf() < get_crit_chance()
+	var dmg = base_dmg * (get_crit_mult() if is_crit else 1.0)
 
-	var chain_lvl := int(state["skills"].get("chain", 0))
+	var chain_lvl = int(state["skills"].get("chain", 0))
 	if chain_lvl > 0 and randf() < minf(0.85, float(chain_lvl) * 0.12):
 		dmg *= (1.0 + float(chain_lvl) * 0.15)
 
-	# Aureons Auge meter buildup while pushing
 	if not state.get("holdStage", false) and not state.get("invasionActive", false):
-		var eye_m := minf(100.0, float(state.get("aureonEyeMeter", 0.0)) + 2.2)
+		var eye_m = minf(100.0, float(state.get("aureonEyeMeter", 0.0)) + 2.2)
 		state["aureonEyeMeter"] = eye_m
 		if eye_m >= 100.0:
 			state["aureonEyeMeter"] = 0.0
@@ -539,16 +513,15 @@ func perform_attack() -> void:
 			state["enemyMax"] = calc_enemy_max(int(state["stage"])) * 2.4
 			state["enemyHp"] = state["enemyMax"]
 			AudioManager.play_sfx("boss")
-			combat_log_emitted.emit("👁 AUREONS AUGE (100%): Schatten-Vollstrecker erschienen! Besiege ihn für +10 Min. Gebrochenes Auge!", "gold")
+			combat_log_emitted.emit("👁 AUREONS AUGE (100%): Schatten-Vollstrecker erschienen!", "gold")
 
-	# Rare Instabile Entladung spawn (2s reaction window)
 	if not _unstable_active and randf() < 0.015:
 		_unstable_active = true
 		_unstable_until_ms = now_ms + 2000
 		unstable_event_changed.emit(true, 1.0)
 
 	state["enemyHp"] = maxf(0.0, float(state["enemyHp"]) - dmg)
-	var killed := float(state["enemyHp"]) <= 0.0
+	var killed = float(state["enemyHp"]) <= 0.0
 	enemy_hit_visual.emit(dmg, is_crit, killed)
 	if killed:
 		kill_enemy()
@@ -558,28 +531,28 @@ func absorb_unstable_discharge() -> void:
 		return
 	_unstable_active = false
 	unstable_event_changed.emit(false, 0.0)
-	var stacks := int(state.get("overchargeStacks", 0))
+	var stacks = int(state.get("overchargeStacks", 0))
 	if stacks < 5:
 		state["overchargeStacks"] = stacks + 1
 	state["overcharge"] = 100.0
-	var b_dmg := get_dps() * 4.5
+	var b_dmg = get_dps() * 4.5
 	state["enemyHp"] = maxf(0.0, float(state["enemyHp"]) - b_dmg)
 	AudioManager.play_sfx("overcharge")
-	toast_emitted.emit("⚡ Instabile Entladung absorbiert (+1 Stapel & Bonusschaden)!")
+	toast_emitted.emit("⚡ Instabile Entladung absorbiert!")
 	if float(state["enemyHp"]) <= 0.0:
 		kill_enemy()
 	state_updated.emit()
 
 func kill_enemy() -> void:
-	var st := int(state.get("stage", 1))
-	var info := calc_stage_efficiency(st)
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+	var st = int(state.get("stage", 1))
+	var info = calc_stage_efficiency(st)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 	state["gold"] = float(state["gold"]) + float(info["goldPerKill"])
 	state["essence"] = float(state["essence"]) + float(info["essPerKill"])
 	state["kills"] = int(state.get("kills", 0)) + 1
 
 	if state.get("invasionActive", false):
-		var was_doppel := bool(state.get("doppelgangerActive", false))
+		var was_doppel = bool(state.get("doppelgangerActive", false))
 		state["invasionActive"] = false
 		state["doppelgangerActive"] = false
 		state["bossKills"] = int(state.get("bossKills", 0)) + 1
@@ -587,7 +560,7 @@ func kill_enemy() -> void:
 		if was_doppel:
 			state["mirrorShards"] = int(state.get("mirrorShards", 0)) + 1
 			state["echoes"] = int(state.get("echoes", 0)) + 1
-			combat_log_emitted.emit("👁 AUGE GEBROCHEN! +1 Spiegelscherbe, +1 Echo & 10 Min. +100% Ressourcen!", "gold")
+			combat_log_emitted.emit("👁 AUGE GEBROCHEN! +1 Scherbe, +1 Echo & 10 Min. +100%!", "gold")
 	elif st % 10 == 0:
 		state["bossKills"] = int(state.get("bossKills", 0)) + 1
 		if not state.get("holdStage", false) and st >= 30 and randf() < 0.35:
@@ -609,35 +582,35 @@ func kill_enemy() -> void:
 	state["enemyHp"] = state["enemyMax"]
 
 func trigger_divine_overcharge() -> void:
-	var stacks := int(state.get("overchargeStacks", 0))
+	var stacks = int(state.get("overchargeStacks", 0))
 	if stacks < 1:
 		toast_emitted.emit("Noch keine Stapelung der Göttlichen Entladung bereit!")
 		return
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 	state["activeOverchargeStacks"] = stacks
 	state["overchargeStacks"] = 0
 	state["overcharge"] = 0.0
 	state["overchargeActiveUntil"] = now_ms + (10000 + (stacks - 1) * 2000)
-	var wrath_lvl := int(state["skills"].get("wrath", 0))
-	var burst_dmg := get_dps() * (3.5 + float(stacks) * 1.8) * (1.0 + float(wrath_lvl) * 4.0)
+	var wrath_lvl = int(state["skills"].get("wrath", 0))
+	var burst_dmg = get_dps() * (3.5 + float(stacks) * 1.8) * (1.0 + float(wrath_lvl) * 4.0)
 	state["enemyHp"] = maxf(0.0, float(state["enemyHp"]) - burst_dmg)
 	AudioManager.play_sfx("overcharge")
-	combat_log_emitted.emit("⚡ GÖTTLICHE ENTLADUNG (%dx)! %s Blitzschaden!" % [stacks, format_num(burst_dmg)], "gold")
+	combat_log_emitted.emit("⚡ GÖTTLICHE ENTLADUNG (%dx)! %s Schaden!" % [stacks, format_num(burst_dmg)], "gold")
 	if float(state["enemyHp"]) <= 0.0:
 		kill_enemy()
 	state_updated.emit()
 
 func toggle_reiatsu_suppression() -> void:
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 	if not state.get("reiatsuSuppressed", false):
 		state["reiatsuSuppressed"] = true
 		AudioManager.play_sfx("tap")
 		toast_emitted.emit("⚡ Siegel geschlossen: +45 % Gold & Essenz · Druck komprimiert!")
 	else:
-		var comp := float(state.get("reiatsuCompression", 0.0))
+		var comp = float(state.get("reiatsuCompression", 0.0))
 		state["reiatsuSuppressed"] = false
 		if comp >= 35.0:
-			var dur_ms := int(clampf(comp / 100.0, 0.35, 1.0) * 15000.0)
+			var dur_ms = int(clampf(comp / 100.0, 0.35, 1.0) * 15000.0)
 			state["reiatsuUnleashedUntil"] = now_ms + dur_ms
 			state["reiatsuCompression"] = 0.0
 			AudioManager.play_sfx("boss")
@@ -649,8 +622,8 @@ func toggle_reiatsu_suppression() -> void:
 	state_updated.emit()
 
 func calc_fear_value() -> float:
-	var hs := float(get_highest_stage())
-	var dps := maxf(1.0, get_dps())
+	var hs = float(get_highest_stage())
+	var dps = maxf(1.0, get_dps())
 	return floor(10.0 + pow(hs, 2.35) * 42.0 + pow(dps, 0.62) * 15.0 + float(state["relics"].size()) * 25000.0 + float(state.get("bossKills", 0)) * 1200.0)
 
 func get_fear_rank(fear: float) -> String:
@@ -662,13 +635,13 @@ func get_fear_rank(fear: float) -> String:
 	return "Unbekannte Sterbliche"
 
 func get_upgrade_bulk_info(u: Dictionary) -> Dictionary:
-	var mult := str(state.get("buyMult", "1"))
-	var cur := int(state["upgrades"].get(u["id"], 0))
-	var target := 10 if mult == "10" else (25 if mult == "25" else (250 if mult == "max" else 1))
-	var count := 0
-	var total := 0.0
+	var mult = str(state.get("buyMult", "1"))
+	var cur = int(state["upgrades"].get(u["id"], 0))
+	var target = 10 if mult == "10" else (25 if mult == "25" else (250 if mult == "max" else 1))
+	var count = 0
+	var total = 0.0
 	for i in range(target):
-		var step := floor(float(u["base"]) * pow(float(u["growth"]), float(cur + i)))
+		var step = floor(float(u["base"]) * pow(float(u["growth"]), float(cur + i)))
 		if mult == "max":
 			if float(state["gold"]) >= total + step:
 				total += step
@@ -686,9 +659,9 @@ func get_upgrade_bulk_info(u: Dictionary) -> Dictionary:
 func buy_upgrade(up_id: String) -> void:
 	for u in UPGRADE_DATA:
 		if u["id"] == up_id:
-			var info := get_upgrade_bulk_info(u)
-			var cost := float(info["totalCost"])
-			var cnt := int(info["count"])
+			var info = get_upgrade_bulk_info(u)
+			var cost = float(info["totalCost"])
+			var cnt = int(info["count"])
 			if float(state["gold"]) < cost:
 				toast_emitted.emit("Nicht genug Gold!")
 				return
@@ -704,14 +677,14 @@ func buy_upgrade(up_id: String) -> void:
 			return
 
 func refine_upgrade_with_shard(up_id: String) -> void:
-	var cur := int(state["mirrorRefinements"].get(up_id, 0))
+	var cur = int(state["mirrorRefinements"].get(up_id, 0))
 	if cur >= 10:
 		return
-	var cost := 1 + int(cur / 3)
+	var cost = 1 + int(cur / 3)
 	if int(state.get("mirrorShards", 0)) < cost:
 		toast_emitted.emit("🪞 Nicht genug Spiegelscherben (%d benötigt)" % cost)
 		return
-	state["mirrorShards"] = int(state["mirrorShards"]) - cost
+	state["mirrorShards"] = int(state.get("mirrorShards", 0)) - cost
 	state["mirrorRefinements"][up_id] = cur + 1
 	AudioManager.play_sfx("upgrade")
 	toast_emitted.emit("🪞 Upgrade veredelt (✦%d/10)!" % (cur + 1))
@@ -719,13 +692,13 @@ func refine_upgrade_with_shard(up_id: String) -> void:
 	save_game()
 
 func get_skill_bulk_info(s: Dictionary) -> Dictionary:
-	var mult := str(state.get("buyMult", "1"))
-	var cur := int(state["skills"].get(s["id"], 0))
-	var target := 10 if mult == "10" else (25 if mult == "25" else (250 if mult == "max" else 1))
-	var count := 0
-	var total := 0.0
+	var mult = str(state.get("buyMult", "1"))
+	var cur = int(state["skills"].get(s["id"], 0))
+	var target = 10 if mult == "10" else (25 if mult == "25" else (250 if mult == "max" else 1))
+	var count = 0
+	var total = 0.0
 	for i in range(target):
-		var step := floor(float(s["cost"]) * pow(1.65, float(cur + i)))
+		var step = floor(float(s["cost"]) * pow(1.65, float(cur + i)))
 		if mult == "max":
 			if float(state["essence"]) >= total + step:
 				total += step
@@ -743,9 +716,9 @@ func get_skill_bulk_info(s: Dictionary) -> Dictionary:
 func buy_skill(sk_id: String) -> void:
 	for s in SKILL_DATA:
 		if s["id"] == sk_id:
-			var info := get_skill_bulk_info(s)
-			var cost := float(info["totalCost"])
-			var cnt := int(info["count"])
+			var info = get_skill_bulk_info(s)
+			var cost = float(info["totalCost"])
+			var cnt = int(info["count"])
 			if float(state["essence"]) < cost:
 				toast_emitted.emit("Nicht genug Blitzessenz!")
 				return
@@ -759,19 +732,19 @@ func buy_skill(sk_id: String) -> void:
 func awaken_relic(rel_id: String) -> void:
 	if not state["relics"].has(rel_id):
 		return
-	var star := get_relic_star(rel_id)
+	var star = get_relic_star(rel_id)
 	if star >= 5:
 		return
 	for r in RELIC_DATA:
 		if r["id"] == rel_id:
 			if star <= 2:
-				var cost := floor(float(r["baseEssCost"]) * (1.0 if star == 1 else 2.6))
+				var cost = floor(float(r["baseEssCost"]) * (1.0 if star == 1 else 2.6))
 				if float(state["essence"]) < cost:
 					toast_emitted.emit("Nicht genug Blitzessenz!")
 					return
 				state["essence"] = float(state["essence"]) - cost
 			else:
-				var ecost := int(r["baseEchoCost"]) * (1 if star == 3 else 2)
+				var ecost = int(r["baseEchoCost"]) * (1 if star == 3 else 2)
 				if int(state["echoes"]) < ecost:
 					toast_emitted.emit("Nicht genug Ewigkeitsechos!")
 					return
@@ -786,10 +759,10 @@ func awaken_relic(rel_id: String) -> void:
 func buy_talent(tal_id: String) -> void:
 	for t in TALENT_DATA:
 		if t["id"] == tal_id:
-			var cur := int(state["talents"].get(tal_id, 0))
+			var cur = int(state["talents"].get(tal_id, 0))
 			if cur >= int(t["max"]):
 				return
-			var cost := int(floor(float(t["base"]) * pow(1.75, float(cur))))
+			var cost = int(floor(float(t["base"]) * pow(1.75, float(cur))))
 			if int(state["echoes"]) < cost:
 				toast_emitted.emit("Nicht genug Ewigkeitsechos!")
 				return
@@ -803,10 +776,10 @@ func buy_talent(tal_id: String) -> void:
 func upgrade_constellation(const_id: String) -> void:
 	for c in CONSTELLATIONS_DATA:
 		if c["id"] == const_id:
-			var cur := int(state["constellations"].get(const_id, 0))
+			var cur = int(state["constellations"].get(const_id, 0))
 			if cur >= int(c["max"]):
 				return
-			var cost := int(c["cost"]) + cur * 2
+			var cost = int(c["cost"]) + cur * 2
 			if int(state["echoes"]) < cost:
 				toast_emitted.emit("Nicht genug Ewigkeitsechos (%d benötigt)!" % cost)
 				return
@@ -818,21 +791,6 @@ func upgrade_constellation(const_id: String) -> void:
 			save_game()
 			return
 
-func buy_trans_upgrade(key: String) -> void:
-	var cur := int(state["transUpgrades"].get(key, 0))
-	if key == "ap" and cur >= 4:
-		return
-	var cost := 1 + cur
-	if int(state.get("transcendencePts", 0)) < cost:
-		toast_emitted.emit("Nicht genug Transzendenz-Punkte (%d TP benötigt)!" % cost)
-		return
-	state["transcendencePts"] = int(state.get("transcendencePts", 0)) - cost
-	state["transUpgrades"][key] = cur + 1
-	AudioManager.play_sfx("upgrade")
-	toast_emitted.emit("✨ Transzendenz-Upgrade gestärkt!")
-	state_updated.emit()
-	save_game()
-
 func fight_urgoddess_trial() -> void:
 	if get_highest_stage() < 60:
 		toast_emitted.emit("Erreiche mindestens Gebiet 60 für die Urgöttin-Prüfung!")
@@ -841,24 +799,24 @@ func fight_urgoddess_trial() -> void:
 	state["transcendencePts"] = int(state.get("transcendencePts", 0)) + 2
 	state["echoes"] = int(state.get("echoes", 0)) + 3
 	AudioManager.play_sfx("boss")
-	combat_log_emitted.emit("👑 URGÖTTIN-PRÜFUNG BESTANDEN! +2 TP, +3 Echos & +25 % dauerhafter Schaden!", "gold")
-	toast_emitted.emit("👑 Urgöttin-Prüfung bestanden (+2 TP & +3 Echos)!")
+	combat_log_emitted.emit("👑 URGÖTTIN-PRÜFUNG BESTANDEN! +2 TP & +3 Echos!", "gold")
+	toast_emitted.emit("👑 Urgöttin-Prüfung bestanden!")
 	state_updated.emit()
 	save_game()
 
 func calc_prestige_gain() -> int:
-	var hs := get_highest_stage()
+	var hs = get_highest_stage()
 	if hs < 10:
 		return 0
-	var base_gain := floor(pow(float(hs) / 10.0, 1.85) * 2.0)
+	var base_gain = floor(pow(float(hs) / 10.0, 1.85) * 2.0)
 	base_gain *= (1.0 + float(state["talents"].get("truth", 0)) * 0.10)
 	base_gain *= get_relic_bonus_mult("mirror")
 	return maxi(1, int(base_gain))
 
 func do_prestige() -> bool:
-	var hs := get_highest_stage()
-	var gain := calc_prestige_gain()
-	var is_god_era := hs >= 150
+	var hs = get_highest_stage()
+	var gain = calc_prestige_gain()
+	var is_god_era = hs >= 150
 	if gain < 1 and not is_god_era:
 		toast_emitted.emit("Erreiche mindestens Gebiet 10 für einen Zeitalterzyklus!")
 		return false
@@ -868,7 +826,7 @@ func do_prestige() -> bool:
 	if is_god_era:
 		state["ngPlusCount"] = int(state.get("ngPlusCount", 0)) + 1
 		state["transcendencePts"] = int(state.get("transcendencePts", 0)) + 3
-	var start_st := 1 + int(state["transUpgrades"].get("startStage", 0)) * 5
+	var start_st = 1 + int(state["transUpgrades"].get("startStage", 0)) * 5
 	state["gold"] = 0.0
 	state["essence"] = 0.0
 	state["stage"] = start_st
@@ -878,8 +836,8 @@ func do_prestige() -> bool:
 	state["bossKills"] = 0
 	state["upgrades"] = {"power": 0, "speed": 0, "crit": 0, "essence": 0, "greed": 0, "penetration": 0}
 	state["skills"] = {"chain": 0, "storm": 0, "wrath": 0, "nova": 0, "timefracture": 0}
-	var heart_lvl := int(state["constellations"].get("primalHeart", 0))
-	var start_stacks := mini(5, 1 + heart_lvl) if heart_lvl > 0 else 0
+	var heart_lvl = int(state["constellations"].get("primalHeart", 0))
+	var start_stacks = mini(5, 1 + heart_lvl) if heart_lvl > 0 else 0
 	state["overchargeStacks"] = start_stacks
 	state["overcharge"] = 100.0 if start_stacks >= 5 else 0.0
 	state["activeOverchargeStacks"] = 0
@@ -898,8 +856,8 @@ func do_prestige() -> bool:
 	return true
 
 func spend_ap() -> bool:
-	var ap: Dictionary = state["actionPoints"]
-	var v := int(ap.get("val", 4))
+	var ap = state["actionPoints"]
+	var v = int(ap.get("val", 4))
 	if v <= 0:
 		return false
 	ap["val"] = v - 1
@@ -913,15 +871,15 @@ func trigger_lounge_activity(act_id: String) -> String:
 			if not spend_ap():
 				toast_emitted.emit("⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen")
 				return str(a["pool"])
-			var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+			var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 			state["lounge"]["hygiene"] = minf(100.0, float(state["lounge"].get("hygiene", 50.0)) + float(a["hygiene"]))
 			state["lounge"]["dailyActions"] = int(state["lounge"].get("dailyActions", 0)) + 1
 			if act_id == "tea":
-				var best := find_optimal_farm_stage()
+				var best = find_optimal_farm_stage()
 				state["gold"] = float(state["gold"]) + maxf(120.0, float(best["goldPerSec"]) * 2100.0)
 				state["overcharge"] = minf(100.0, float(state["overcharge"]) + 15.0)
 			elif act_id == "sleep":
-				var ap: Dictionary = state["actionPoints"]
+				var ap = state["actionPoints"]
 				ap["val"] = mini(int(ap["max"]), int(ap["val"]) + 2)
 			state["lounge"]["buff"] = {"label": "%s %s" % [a["icon"], a["name"]], "dmgMult": a["dmg"], "essMult": a["ess"], "ocMult": a["oc"], "until": now_ms + 600000}
 			AudioManager.play_sfx("upgrade")
@@ -937,7 +895,7 @@ func trigger_gemach_activity(act_id: String) -> String:
 			if not spend_ap():
 				toast_emitted.emit("⏳ Keine Aktionspunkte (0/4 AP) · Vorschau geladen")
 				return str(a["pool"])
-			var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
+			var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
 			state["nsfw"]["tension"] = maxf(5.0, float(state["nsfw"].get("tension", 55.0)) - float(a["drop"]))
 			state["nsfw"]["totalActions"] = int(state["nsfw"].get("totalActions", 0)) + 1
 			state["nsfw"]["buff"] = {"label": "%s %s" % [a["icon"], a["name"]], "dmgMult": a["dmg"], "essMult": a["ess"], "ocMult": a["oc"], "until": now_ms + 600000}
@@ -949,8 +907,8 @@ func trigger_gemach_activity(act_id: String) -> String:
 	return "private"
 
 func check_wish_condition(wish_id: String) -> bool:
-	var h := float(state["lounge"].get("hygiene", 50.0))
-	var acts := int(state["lounge"].get("dailyActions", 0))
+	var h = float(state["lounge"].get("hygiene", 50.0))
+	var acts = int(state["lounge"].get("dailyActions", 0))
 	match wish_id:
 		"wish_tea": return h >= 75.0 and acts >= 1
 		"wish_bath": return h >= 90.0 and acts >= 2
@@ -979,27 +937,27 @@ func claim_wish(wish_id: String) -> void:
 	save_game()
 
 func get_biz_global_mult() -> float:
-	var club := 1.0 + float(state["business"].get("nightclub", 0)) * 0.25
-	var dom := 1.0 + float(state["business"].get("dominance", 0)) * 0.30
-	var st_scale := 1.0 + maxf(0.0, float(get_highest_stage() - 1)) * 0.12
-	var mono := 1.5 if int(state["conqueredDistricts"].size()) >= 4 else 1.0
+	var club = 1.0 + float(state["business"].get("nightclub", 0)) * 0.25
+	var dom = 1.0 + float(state["business"].get("dominance", 0)) * 0.30
+	var st_scale = 1.0 + maxf(0.0, float(get_highest_stage() - 1)) * 0.12
+	var mono = 1.5 if int(state["conqueredDistricts"].size()) >= 4 else 1.0
 	return club * dom * st_scale * mono
 
 func get_total_biz_income_per_sec() -> Dictionary:
 	if not state.get("businessEnabled", true):
 		return {"goldPerSec": 0.0, "essPerSec": 0.0}
-	var est := float(state["business"].get("estates", 0))
-	var car := float(state["business"].get("cartel", 0))
-	var gm := get_biz_global_mult()
-	var g := (est * 18.0 * pow(1.08, maxf(0.0, est - 1.0)) + car * 35.0 * pow(1.09, maxf(0.0, car - 1.0))) * gm
-	var e := (car * 2.2 * pow(1.07, maxf(0.0, car - 1.0))) * gm
+	var est = float(state["business"].get("estates", 0))
+	var car = float(state["business"].get("cartel", 0))
+	var gm = get_biz_global_mult()
+	var g = (est * 18.0 * pow(1.08, maxf(0.0, est - 1.0)) + car * 35.0 * pow(1.09, maxf(0.0, car - 1.0))) * gm
+	var e = (car * 2.2 * pow(1.07, maxf(0.0, car - 1.0))) * gm
 	return {"goldPerSec": g, "essPerSec": e}
 
 func buy_business_unit(unit_id: String) -> String:
 	for u in BUSINESS_UNITS:
 		if u["id"] == unit_id:
-			var lvl := int(state["business"].get(unit_id, 0))
-			var cost := floor(float(u["baseCost"]) * pow(float(u["growth"]), float(lvl)))
+			var lvl = int(state["business"].get(unit_id, 0))
+			var cost = floor(float(u["baseCost"]) * pow(float(u["growth"]), float(lvl)))
 			if u["costType"] == "essence":
 				if float(state["essence"]) < cost:
 					toast_emitted.emit("Nicht genug Blitzessenz!")
@@ -1023,7 +981,7 @@ func conquer_district(dist_id: String) -> void:
 		return
 	for d in DISTRICTS_DATA:
 		if d["id"] == dist_id:
-			var cost := float(d["cost"])
+			var cost = float(d["cost"])
 			if float(state["gold"]) < cost:
 				toast_emitted.emit("Nicht genug Gold für diesen Bezirk!")
 				return
@@ -1036,7 +994,7 @@ func conquer_district(dist_id: String) -> void:
 			return
 
 func check_memories() -> void:
-	var hs := get_highest_stage()
+	var hs = get_highest_stage()
 	for m in MEMORIES_DATA:
 		if hs >= int(m["stage"]) and not state["memories"].has(m["title"]):
 			state["memories"].append(m["title"])
@@ -1045,32 +1003,32 @@ func check_memories() -> void:
 func enable_auto_smart_farm_for_offline() -> void:
 	state["maxStageReached"] = get_highest_stage()
 	state["holdStage"] = true
-	var best := find_optimal_farm_stage()
+	var best = find_optimal_farm_stage()
 	if int(state["stage"]) != int(best["stage"]):
 		state["stage"] = int(best["stage"])
 		state["enemyMax"] = calc_enemy_max(int(state["stage"]))
 		state["enemyHp"] = state["enemyMax"]
 
 func calculate_offline_earnings(elapsed_sec: float) -> Dictionary:
-	var total_sec := maxf(0.0, elapsed_sec)
-	var base_sec := minf(8.0 * 3600.0, total_sec)
-	var ext_sec := maxf(0.0, total_sec - 8.0 * 3600.0)
-	var farm := find_optimal_farm_stage()
-	var mem_mult := (1.0 + float(state["talents"].get("memory", 0)) * 0.15) * get_relic_bonus_mult("crown")
-	var rate := 0.65 * mem_mult
-	var g := floor((base_sec + ext_sec * 0.20) * float(farm["goldPerSec"]) * rate)
-	var e := floor((base_sec + ext_sec * 0.20) * float(farm["essPerSec"]) * rate)
+	var total_sec = maxf(0.0, elapsed_sec)
+	var base_sec = minf(8.0 * 3600.0, total_sec)
+	var ext_sec = maxf(0.0, total_sec - 8.0 * 3600.0)
+	var farm = find_optimal_farm_stage()
+	var mem_mult = (1.0 + float(state["talents"].get("memory", 0)) * 0.15) * get_relic_bonus_mult("crown")
+	var rate = 0.65 * mem_mult
+	var g = floor((base_sec + ext_sec * 0.20) * float(farm["goldPerSec"]) * rate)
+	var e = floor((base_sec + ext_sec * 0.20) * float(farm["essPerSec"]) * rate)
 	return {"totalSec": total_sec, "gold": g, "essence": e, "farmStage": int(farm["stage"])}
 
 func save_game() -> void:
 	state["lastTime"] = int(Time.get_unix_time_from_system() * 1000.0)
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
+	var f = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f != null:
 		f.store_string(JSON.stringify(state, "	"))
 		f.close()
 
 func export_save_json() -> String:
-	var copy := state.duplicate(true)
+	var copy = state.duplicate(true)
 	copy["game"] = "THUNDERBORN"
 	copy["version"] = "0.8.0"
 	return JSON.stringify(copy, "	")
@@ -1093,22 +1051,22 @@ func import_save_json(raw: String) -> bool:
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var f = FileAccess.open(SAVE_PATH, FileAccess.READ)
 	if f == null:
 		return
-	var raw := f.get_as_text()
+	var raw = f.get_as_text()
 	f.close()
 	var parsed = JSON.parse_string(raw)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
-	var prev_time := int(parsed.get("lastTime", int(Time.get_unix_time_from_system() * 1000.0)))
+	var prev_time = int(parsed.get("lastTime", int(Time.get_unix_time_from_system() * 1000.0)))
 	for k in parsed.keys():
 		state[k] = parsed[k]
-	var now_ms := int(Time.get_unix_time_from_system() * 1000.0)
-	var elapsed_sec := maxf(0.0, float(now_ms - prev_time) / 1000.0)
+	var now_ms = int(Time.get_unix_time_from_system() * 1000.0)
+	var elapsed_sec = maxf(0.0, float(now_ms - prev_time) / 1000.0)
 	if elapsed_sec >= 5.0:
 		enable_auto_smart_farm_for_offline()
-		var rep := calculate_offline_earnings(elapsed_sec)
+		var rep = calculate_offline_earnings(elapsed_sec)
 		state["gold"] = float(state["gold"]) + float(rep["gold"])
 		state["essence"] = float(state["essence"]) + float(rep["essence"])
 		if elapsed_sec >= 15.0:

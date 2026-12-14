@@ -38,13 +38,13 @@ func sync_music_for_tab(active_tab: String) -> void:
 		current_track_key = ""
 		return
 
-	var global_mode: String = str(GameState.state.get("ostPlayMode", "dynamic"))
-	var target_key := "ost1"
+	var global_mode = str(GameState.state.get("ostPlayMode", "dynamic"))
+	var target_key = "ost1"
 	if global_mode != "dynamic" and TRACK_PATHS.has(global_mode):
 		target_key = global_mode
 	else:
-		var overrides: Dictionary = GameState.state.get("tabOstOverrides", {})
-		var tab_ov: String = str(overrides.get(active_tab, "auto"))
+		var overrides = GameState.state.get("tabOstOverrides", {})
+		var tab_ov = str(overrides.get(active_tab, "auto")) if typeof(overrides) == TYPE_DICTIONARY else "auto"
 		if tab_ov != "auto" and TRACK_PATHS.has(tab_ov):
 			target_key = tab_ov
 		else:
@@ -70,10 +70,10 @@ func sync_music_for_tab(active_tab: String) -> void:
 	if target_key == current_track_key and music_player.playing:
 		return
 
-	var path: String = TRACK_PATHS.get(target_key, "res://OST/ost.mp3")
+	var path = TRACK_PATHS.get(target_key, "res://OST/ost.mp3")
 	if ResourceLoader.exists(path):
-		var stream := load(path)
-		if stream:
+		var stream = load(path)
+		if stream != null:
 			current_track_key = target_key
 			music_player.stream = stream
 			music_player.play()
@@ -81,16 +81,18 @@ func sync_music_for_tab(active_tab: String) -> void:
 func play_sfx(kind: String) -> void:
 	if GameState.state.get("muted", true):
 		return
-	var gen := AudioStreamGenerator.new()
-	gen.mix_rate = 22050.0
-	gen.buffer_length = 0.14
+	if AudioServer.get_bus_index("Master") < 0:
+		return
+	var gen = AudioStreamGenerator.new()
+	gen.mix_rate = 44100.0
+	gen.buffer_length = 0.12
 	sfx_player.stream = gen
 	sfx_player.play()
-	var pb := sfx_player.get_stream_playback() as AudioStreamGeneratorPlayback
+	var pb = sfx_player.get_stream_playback() as AudioStreamGeneratorPlayback
 	if pb == null:
 		return
-	var frames := int(gen.mix_rate * 0.11)
-	var freq := 520.0
+	var frames = int(gen.mix_rate * 0.08)
+	var freq = 520.0
 	match kind:
 		"upgrade":
 			freq = 760.0
@@ -101,7 +103,7 @@ func play_sfx(kind: String) -> void:
 		_:
 			freq = 440.0
 	for i in range(frames):
-		var t := float(i) / gen.mix_rate
-		var env := maxf(0.0, 1.0 - (float(i) / float(frames)))
-		var sample := sin(TAU * freq * t) * 0.28 * env
+		var t = float(i) / gen.mix_rate
+		var env = maxf(0.0, 1.0 - (float(i) / float(frames)))
+		var sample = sin(TAU * freq * t) * 0.22 * env
 		pb.push_frame(Vector2(sample, sample))
