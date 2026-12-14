@@ -4929,6 +4929,15 @@ body[data-portrait-frame="broken_reality"] .ring{
  letter-spacing:.03em;
 }
 
+
+body.arena-disabled-mode #colossusArena,
+body.arena-disabled-mode #toggleCompactArenaBtn{
+ display:none!important;
+}
+body.arena-disabled-mode .hero{
+ min-height:auto!important;
+}
+
 </style>
 </head>
 <body>
@@ -5785,6 +5794,14 @@ body[data-portrait-frame="broken_reality"] .ring{
     </div>
     <button class="secondary" id="toggleLowPowerBtn" type="button">🔋 Kampf-Animationen: Standard</button>
     <p class="setting-note">Schränkt auf Wunsch die Kampf-, Blitz- und Hintergrund-Animationen stark ein, um dein Smartphone kühl zu halten und maximal Akku zu sparen (dein Kampffortschritt & deine DPS bleiben zu 100 % gleich schnell).</p>
+    <div style="margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+      <label for="toggleDisableArenaBtn" style="margin:0;font-size:11px;color:var(--cyan)">🏟 Kampfbühne komplett deaktivieren (Akku &amp; Effekt-Leistung)</label>
+      <span class="small" id="arenaDisabledStatusBadge" style="color:var(--muted)">Aktiv</span>
+     </div>
+     <button class="secondary" id="toggleDisableArenaBtn" type="button">🏟 Kampfbühne: Aktiv (Render-Loop an)</button>
+     <p class="setting-note" style="margin-top:5px">Schaltet die gesamte Kampfbühne samt Canvas-Animationen dauerhaft ab, statt sie nur einzuklappen – spart maximal Akku und reserviert die volle GPU-Leistung für die Porträt- &amp; Blitz-Effekte.</p>
+    </div>
    </div>
    <div class="settings-field" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -6149,7 +6166,7 @@ const state={
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
  lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,realityRifts:0,cosmicCollapseUntil:0,eraCollapses:0,voidEssence:0,voidUpgrades:{pantheonFear:0,worldSplitter:0,riftPower:0,eternalSeal:0},namelessTabletRead:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',portraitParticles:'auto',loungeRain:false,claimedWishes:[],readDeskNotes:[],compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,arenaDisabled:false,realityRifts:0,cosmicCollapseUntil:0,eraCollapses:0,voidEssence:0,voidUpgrades:{pantheonFear:0,worldSplitter:0,riftPower:0,eternalSeal:0},namelessTabletRead:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',portraitParticles:'auto',loungeRain:false,claimedWishes:[],readDeskNotes:[],compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -9970,7 +9987,7 @@ function selectPantheonChapter(chapIdx){
  save();
 }
 function awakenAureonVoice(){
- if(state.aureonAwakened,fearVal>=1e16,JSON.stringify(state.pantheonDialogues||{}))return;
+ if(state.aureonAwakened)return;
  state.aureonAwakened=true;
  state.activeAureonChapter=0;
  lastLoreSig='';
@@ -11812,6 +11829,16 @@ function syncLowPowerModeUI(){
   $('lowPowerStatusBadge').textContent=low?'Akku-Sparmodus aktiv':'Standard';
   $('lowPowerStatusBadge').style.color=low?'#9ff0c2':'var(--muted)';
  }
+ const dis=Boolean(state.arenaDisabled);
+ document.body.classList.toggle('arena-disabled-mode',dis);
+ if($('toggleDisableArenaBtn')){
+  $('toggleDisableArenaBtn').textContent=dis?'🏟 Kampfbühne: Komplett deaktiviert (Max. Akku/Effekte)':'🏟 Kampfbühne: Aktiv (Render-Loop an)';
+  $('toggleDisableArenaBtn').style.borderColor=dis?'#ffd166':'';
+ }
+ if($('arenaDisabledStatusBadge')){
+  $('arenaDisabledStatusBadge').textContent=dis?'Deaktiviert':'Aktiv';
+  $('arenaDisabledStatusBadge').style.color=dis?'#ffd166':'var(--muted)';
+ }
 }
 function syncSoundUI(){
  const on=!state.muted;
@@ -11972,6 +11999,7 @@ function refreshCachedThemeColors(){
 function applyPalette(){document.body.dataset.palette=state.palette||'raiden';document.body.dataset.titleFx=state.selectedTitleEffect||'stormborn';if($('paletteSelect'))$('paletteSelect').value=state.palette||'raiden';if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect||'stormborn';refreshCachedThemeColors();}
 function save(){try{state.lastTime=Date.now();const serialized=JSON.stringify(state);localStorage.setItem('thunderborn-save-v1',serialized);if(window.ThunderbornNative&&typeof window.ThunderbornNative.saveBackupJson==='function'){window.ThunderbornNative.saveBackupJson(serialized);}}catch(e){toast('Speichern fehlgeschlagen: eventuell ist der Speicher voll.')}}
 function load(){try{let raw=localStorage.getItem('thunderborn-save-v1');if(!raw&&window.ThunderbornNative&&typeof window.ThunderbornNative.loadBackupJson==='function'){raw=window.ThunderbornNative.loadBackupJson()||'';if(raw)localStorage.setItem('thunderborn-save-v1',raw);}if(!raw){renderOfflineHistory();return;}let s=JSON.parse(raw);Object.assign(state,s);state.characterTitle=typeof s.characterTitle==='string'?s.characterTitle:'Die Sturmgeborene';state.selectedTitle=typeof s.selectedTitle==='string'?s.selectedTitle:'stormborn';state.customTitle=sanitizePlainTextTitle(s.customTitle||'');state.selectedTitleEffect=typeof s.selectedTitleEffect==='string'?s.selectedTitleEffect:state.selectedTitle;state.unlockedTitles=Array.isArray(s.unlockedTitles)?s.unlockedTitles:['stormborn'];state.offlineHistory=Array.isArray(s.offlineHistory)?s.offlineHistory.slice(0,3):[];state.memoryReactions=(s.memoryReactions&&typeof s.memoryReactions==='object')?s.memoryReactions:{};state.seenEncounterIds=Array.isArray(s.seenEncounterIds)?s.seenEncounterIds:[];state.rivalAwakened=Boolean(s.rivalAwakened);state.rivalDialogues=(s.rivalDialogues&&typeof s.rivalDialogues==='object')?s.rivalDialogues:{};state.activeRivalChapter=Number(s.activeRivalChapter)||0;state.friend2Awakened=Boolean(s.friend2Awakened);state.friend2Dialogues=(s.friend2Dialogues&&typeof s.friend2Dialogues==='object')?s.friend2Dialogues:{};state.activeFriend2Chapter=Number(s.activeFriend2Chapter)||0;state.aureonAwakened=Boolean(s.aureonAwakened);state.aureonDialogues=(s.aureonDialogues&&typeof s.aureonDialogues==='object')?s.aureonDialogues:{};state.activeAureonChapter=Number(s.activeAureonChapter)||0;state.showUpgradeValues=(s.showUpgradeValues!==undefined)?Boolean(s.showUpgradeValues):true;state.dailyLogin=(s.dailyLogin&&typeof s.dailyLogin==='object')?{lastClaimDate:String(s.dailyLogin.lastClaimDate||''),streak:Number(s.dailyLogin.streak)||0,totalDays:Number(s.dailyLogin.totalDays)||0,maxStreak:Number(s.dailyLogin.maxStreak)||Number(s.dailyLogin.streak)||0,lastTrialDate:String(s.dailyLogin.lastTrialDate||''),bestTrialDmg:Number(s.dailyLogin.bestTrialDmg)||0}:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0};state.activeCompanion=typeof s.activeCompanion==='string'?s.activeCompanion:'';state.loreBuff=(s.loreBuff&&typeof s.loreBuff==='object')?s.loreBuff:{type:'',label:'',until:0};state.mercyCount=Number(s.mercyCount)||0;state.wrathCount=Number(s.wrathCount)||0;state.reincarnations=Number(s.reincarnations)||0;state.musicEnabled=(s.musicEnabled!==undefined)?Boolean(s.musicEnabled):true;state.customOstName=typeof s.customOstName==='string'?s.customOstName:'';state.ostPlayMode=(typeof s.ostPlayMode==='string'&&['dynamic','ost1','phonk','ost2','ost3','lounge','phonkcalm','tg1','tg2','tg3'].includes(s.ostPlayMode))?s.ostPlayMode:'dynamic';state.tabOstOverrides=(s.tabOstOverrides&&typeof s.tabOstOverrides==='object')?Object.assign({battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},s.tabOstOverrides):{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'};state.urblitzAvatarUntil=Number(s.urblitzAvatarUntil)||0;state.urblitzAvatarCooldownUntil=Number(s.urblitzAvatarCooldownUntil)||0;state.tradeRoutes=Array.isArray(s.tradeRoutes)?s.tradeRoutes:[];state.routeRaidAlert=Boolean(s.routeRaidAlert);state.activeAudienceTopic=typeof s.activeAudienceTopic==='string'?s.activeAudienceTopic:'first_era';state.statsHistory=Array.isArray(s.statsHistory)?s.statsHistory:[];state.fearMilestoneChoices=(s.fearMilestoneChoices&&typeof s.fearMilestoneChoices==='object')?s.fearMilestoneChoices:{};state.invasionActive=Boolean(s.invasionActive);state.seasonalMode=typeof s.seasonalMode==='string'?s.seasonalMode:'auto';state.relicStars=(s.relicStars&&typeof s.relicStars==='object')?s.relicStars:{};state.encounterChoices=(s.encounterChoices&&typeof s.encounterChoices==='object')?s.encounterChoices:{};state.seenFollowupIds=Array.isArray(s.seenFollowupIds)?s.seenFollowupIds:[];state.holdStage=Boolean(s.holdStage);state.maxStageReached=Math.max(Number(s.stage)||1,Number(s.maxStageReached)||1);state.activeInquisitorBoss=(s.activeInquisitorBoss&&typeof s.activeInquisitorBoss==='object')?s.activeInquisitorBoss:null;state.seenInquisitorIds=Array.isArray(s.seenInquisitorIds)?s.seenInquisitorIds:[];syncUpgradeValuesUI();syncLowPowerModeUI();state.palette=['raiden','honkai','storm','crimson','midnight','sovereign'].includes(s.palette)?s.palette:'raiden';applyPalette();const validPortraits=['vaelith_png','vaelith_alt1','vaelith_alt2','vaelith_alt3','vaelith_alt4','custom'];state.portraitMode=(validPortraits.includes(s.portraitMode)&&!(s.portraitMode==='custom'&&!state.characterImage))?s.portraitMode:'vaelith_png';refreshCharacterImage();state.upgrades=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.upgrades||{});state.skills=Object.assign({chain:0,storm:0,wrath:0,nova:0,timefracture:0},s.skills||{});state.talents=Object.assign({memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},s.talents||{});state.constellations=Object.assign({twilightBlade:0,brokenThrone:0,primalHeart:0},s.constellations||{});state.selectedConstellation=typeof s.selectedConstellation==='string'?s.selectedConstellation:'twilightBlade';state.aureonEyeMeter=Math.max(0,Math.min(100,Number(s.aureonEyeMeter)||0));state.aureonEyeWave=(s.aureonEyeWave&&typeof s.aureonEyeWave==='object')?s.aureonEyeWave:null;state.brokenEyeBuffUntil=Number(s.brokenEyeBuffUntil)||0;state.seenBossIntroKeys=Array.isArray(s.seenBossIntroKeys)?s.seenBossIntroKeys:[];state.mirrorShards=Math.max(0,Number(s.mirrorShards)||0);state.mirrorRefinements=Object.assign({power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},s.mirrorRefinements||{});state.doppelgangerActive=Boolean(s.doppelgangerActive);state.expedition=(s.expedition&&typeof s.expedition==='object')?{companion:String(s.expedition.companion||''),endsAt:Number(s.expedition.endsAt)||0}:{companion:'',endsAt:0};state.lowPowerMode=Boolean(s.lowPowerMode);
+state.arenaDisabled=Boolean(s.arenaDisabled);
 state.realityRifts=Math.max(0,Math.min(5,Number(s.realityRifts)||0));
 state.cosmicCollapseUntil=Number(s.cosmicCollapseUntil)||0;
 state.eraCollapses=Number(s.eraCollapses)||0;
@@ -12995,6 +13023,13 @@ if($('toggleLowPowerBtn'))$('toggleLowPowerBtn').onclick=()=>{
  if(state.lowPowerMode&&typeof clearArenaAnimations==='function')clearArenaAnimations();
  save();
  toast(state.lowPowerMode?'🔋 Akku-Sparmodus aktiv: Kampf-Animationen stark reduziert':'⚡ Standard-Animationen aktiv');
+};
+if($('toggleDisableArenaBtn'))$('toggleDisableArenaBtn').onclick=()=>{
+ state.arenaDisabled=!state.arenaDisabled;
+ syncLowPowerModeUI();
+ if(state.arenaDisabled&&typeof clearArenaAnimations==='function')clearArenaAnimations();
+ save();
+ toast(state.arenaDisabled?'🏟 Kampfbühne komplett deaktiviert (Max. Akku & Effekt-Leistung)':'🏟 Kampfbühne wieder aktiviert');
 };
 $('soundBtn').onclick=toggleSound;
 if($('settingsSoundToggleBtn'))$('settingsSoundToggleBtn').onclick=toggleSound;
@@ -14285,7 +14320,7 @@ function triggerVaelithBattleQuote(category){
 }
 
 function isArenaVisible(){
- if(document.hidden)return false;
+ if(document.hidden||state.arenaDisabled)return false;
  const bp=$('page-battle');
  return !!(bp&&bp.classList.contains('active'));
 }
