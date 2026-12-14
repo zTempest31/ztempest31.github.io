@@ -5257,6 +5257,7 @@ body.arena-disabled-mode .hero{
     <div class="anomaly-popover" id="anomalyPopoverBox" role=" status"></div>
    </div>
    <div id="buffPillsContainer" class="buff-pills-interactive" title="Antippen für Gesamt-Multiplikator & Restzeiten aller aktiven Buffs" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px">
+    <div class="lore-buff-pill" id="siegelBuffPill" title="Aktiver Siegel-Zustand, Kosmischer Kollaps oder Göttliche Entladung"></div>
     <div class="lore-buff-pill" id="loreBuffPill" title="Temporärer Segen oder Zorn aus deinen Chronik- & Götterfurcht-Entscheidungen"></div>
     <div class="lore-buff-pill" id="loungeBuffPill" title="Aktiver Erholungs- & Hygiene-Segen aus Vaeliths Lounge"></div>
     <div class="lore-buff-pill" id="bizBuffPill" title="Aktiver Imperiums-Buff aus Vaeliths Business"></div>
@@ -8411,6 +8412,20 @@ function openBuffSummaryModal(){
  if(!pop||!bd||!body)return;
  const now=Date.now();
  const items=[];
+ if((Number(state.cosmicCollapseUntil)||0)>now)items.push({name:'🌌 Kosmischer Kollaps (Realitätsbruch)',rem:state.cosmicCollapseUntil-now});
+ if(isOvercharged()){
+  const stAct=Math.min(5,Math.max(1,state.activeOverchargeStacks||1));
+  const mOc=getOverchargeStackMult(stAct);
+  items.push({name:`⚡ ${stAct>=5?'Göttliche Spährenentfaltung':'Göttliche Entladung ('+stAct+'x)'} (${mOc.toFixed(1).replace('.0','')}x DMG)`,rem:state.overchargeActiveUntil-now});
+ }else if((state.overchargeStacks||0)>=5){
+  items.push({name:'⚡ 5/5 Stacks bereit (+150% passiver DMG)',rem:0});
+ }
+ if(isReiatsuUnleashed())items.push({name:'🔥 Siegel gebrochen (+120% Gesamtschaden)',rem:state.reiatsuUnleashedUntil-now});
+ if(state.reiatsuSuppressed){
+  items.push({name:'🕊 Siegel unterdrückt (+45% Gold & Essenz)',rem:0});
+  if((state.reiatsuCompression||0)>=100)items.push({name:'⚡ Siegel-Druck 100% (+35% Gesamtschaden)',rem:0});
+ }
+ if((Number(state.urblitzAvatarUntil)||0)>now)items.push({name:'👁 Urblitz-Avatar (+85% DMG & +25% Krit)',rem:state.urblitzAvatarUntil-now});
  if(state.loreBuff&&state.loreBuff.until>now)items.push({name:state.loreBuff.label,rem:state.loreBuff.until-now});
  const lb=getActiveLoungeBuff();
  if(lb)items.push({name:lb.label,rem:lb.until-now});
@@ -8420,24 +8435,29 @@ function openBuffSummaryModal(){
  if(bb)items.push({name:bb.label,rem:bb.until-now});
  const nb=getActiveNsfwBuff();
  if(nb)items.push({name:nb.label,rem:nb.until-now});
- if(isBrokenEyeBlessingActive())items.push({name:'👁 Gebrochenes Auge (+100% Ressourcen)',rem:state.brokenEyeBuffUntil-now});
+ if(isBrokenEyeBlessingActive())items.push({name:'👁 Gebrochenes Auge (+100% Gold & Essenz)',rem:state.brokenEyeBuffUntil-now});
  if(isInnerHarmonyActive())items.push({name:'⚖ Innere Harmonie (+20% auf alles)',rem:0});
- if(isReiatsuUnleashed())items.push({name:'⚡ Siegel gebrochen (+120% Schaden)',rem:state.reiatsuUnleashedUntil-now});
- if(isOvercharged())items.push({name:`⚡ Göttliche Entladung (${state.activeOverchargeStacks||1}x)`,rem:state.overchargeActiveUntil-now});
+ if(state.activeCompanion==='lysera'&&state.rivalAwakened)items.push({name:'⚔ Echo: Lysera (+20% DMG & +25% Aufladung)',rem:0});
+ if(state.activeCompanion==='seraphina'&&state.friend2Awakened)items.push({name:'✧ Echo: Seraphina (+25% Gold & Essenz)',rem:0});
 
  const dmgTotal=damageMult();
  const sample=calcStageRewardsAndEfficiency(state.stage||1);
+ const critPct=Math.round(critChance()*100);
  body.innerHTML=`
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center">
    <div class="hof-stat-box"><div class="hof-stat-label">Gesamt-DMG</div><div class="hof-stat-val">${dmgTotal>=100?fmt(dmgTotal):dmgTotal.toFixed(1)}x</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">Gold / Sek.</div><div class="hof-stat-val">+${fmt(sample.goldPerSec)}</div></div>
    <div class="hof-stat-box"><div class="hof-stat-label">Essenz / Sek.</div><div class="hof-stat-val">+${fmt(sample.essPerSec)}</div></div>
   </div>
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:8px;padding:5px 8px;border-radius:8px;background:rgba(10,7,20,0.65)">
+   <span>⚡ Krit-Chance: <strong style="color:var(--cyan)">${critPct}%</strong></span>
+   <span>⚔ Tempo: <strong style="color:var(--cyan)">${getEffectiveAttackSpeed().toFixed(2)}/s</strong></span>
+  </div>
   <div style="font-size:10.5px;font-weight:700;color:var(--cyan);margin-bottom:6px">Laufende Segen &amp; Zustände (${items.length}):</div>
   ${items.length?items.map(it=>{
-   const tStr=it.rem>0?`${Math.floor(it.rem/60000)}m ${String(Math.floor((it.rem%60000)/1000)).padStart(2,'0')}s`:'Dauerhaft (Zustand)';
+   const tStr=it.rem>0?`${Math.floor(it.rem/60000)}m ${String(Math.floor((it.rem%60000)/1000)).padStart(2,'0')}s`:'Aktiv (Zustand)';
    return `<div class="listitem" style="padding:7px 0"><strong style="font-size:11px">${it.name}</strong><span class="small" style="color:#ffd166;white-space:nowrap">${tStr}</span></div>`;
-  }).join(''):'<p class="small" style="margin:4px 0">Aktuell keine temporären Segen aktiv. Nutze Zuflucht, Gemach, Business oder Begegnungen!</p>'}
+  }).join(''):'<p class="small" style="margin:4px 0">Aktuell keine temporären Segen aktiv. Nutze Siegel, Zuflucht, Gemach, Business oder Begegnungen!</p>'}
  `;
  bd.classList.add('open');
  pop.classList.add('open');
@@ -8907,7 +8927,7 @@ function damageMult(){
   if(vBuff&&vBuff.dmgMult)m*=vBuff.dmgMult;
  }
  if(isInnerHarmonyActive())m*=1.20;
- if(isUrblitzAvatarActive()&&!isOvercharged())m*=1.85;
+ if(Date.now()<(Number(state.urblitzAvatarUntil)||0))m*=1.85;
  m*=getVaelithTrustInfo().mult;
  m*=(getActiveArenaWeather().dmgMult||1)*(getDistrictMultipliers().dmg||1);
  return m;
@@ -10599,6 +10619,33 @@ function render(){
   $('nharakTierBadge').textContent=isSpaehrenActive()?`⚡ Sphäre (St. ${sphInfo.lvl})`:(nharakTier===6?`☠ Nharak - „Welten-Spalter“`:`⚔ Nharak ${['','I','II','III','IV','V'][nharakTier]||'I'}${sphInfo.lvl>0?' · ⚡'+sphInfo.lvl:''}`);
   $('nharakTierBadge').title=`Klingen-Evolution: ${getNharakEvolutionName(nharakTier)} | Waffenlose Sphären-Meisterschaft: ${sphInfo.rankName} (+${sphInfo.pct}% Gesamtschaden)`;
  }
+ if($('siegelBuffPill')){
+  const nowS=Date.now();
+  const colRem=(Number(state.cosmicCollapseUntil)||0)-nowS;
+  const unlRem=(Number(state.reiatsuUnleashedUntil)||0)-nowS;
+  const eyeRem=(Number(state.brokenEyeBuffUntil)||0)-nowS;
+  const avRem=(Number(state.urblitzAvatarUntil)||0)-nowS;
+  const harmOn=isInnerHarmonyActive();
+  if(colRem>0){
+   $('siegelBuffPill').classList.add('active');
+   setBuffPillWithBar($('siegelBuffPill'),`🌌 Kosmischer Kollaps · ${Math.ceil(colRem/1000)}s`,colRem,8000);
+  }else if(unlRem>0){
+   $('siegelBuffPill').classList.add('active');
+   setBuffPillWithBar($('siegelBuffPill'),`⚡ Siegel entfesselt (+120% DMG) · ${Math.ceil(unlRem/1000)}s`,unlRem,16000);
+  }else if(eyeRem>0){
+   $('siegelBuffPill').classList.add('active');
+   const eSec=Math.ceil(eyeRem/1000);
+   setBuffPillWithBar($('siegelBuffPill'),`👁 Gebrochenes Auge (+100%) · ${eSec>90?Math.ceil(eSec/60)+'m':eSec+'s'}`,eyeRem,600000);
+  }else if(avRem>0){
+   $('siegelBuffPill').classList.add('active');
+   setBuffPillWithBar($('siegelBuffPill'),`👁 Urblitz-Avatar (+85% DMG) · ${Math.ceil(avRem/1000)}s`,avRem,15000);
+  }else if(harmOn){
+   $('siegelBuffPill').classList.add('active');
+   setBuffPillWithBar($('siegelBuffPill'),'⚖ Innere Harmonie (+20% Alles)',100,100);
+  }else{
+   $('siegelBuffPill').classList.remove('active');
+  }
+ }
  if($('loreBuffPill')){
   const lb=state.loreBuff;
   const lbOn=Boolean(lb&&lb.until>Date.now());
@@ -10609,12 +10656,15 @@ function render(){
   }
  }
  if($('loungeBuffPill')){
-  const lnb=getActiveLoungeBuff()||getActiveVisitorBuff();
-  $('loungeBuffPill').classList.toggle('active',Boolean(lnb));
-  if(lnb){
-   const remS=Math.max(1,Math.ceil((lnb.until-Date.now())/1000));
+  const lnb=getActiveLoungeBuff();
+  const vsb=getActiveVisitorBuff();
+  const activeLb=lnb||vsb;
+  $('loungeBuffPill').classList.toggle('active',Boolean(activeLb));
+  if(activeLb){
+   const remS=Math.max(1,Math.ceil((activeLb.until-Date.now())/1000));
    const mStr=remS>90?`${Math.ceil(remS/60)}m`:`${remS}s`;
-   setBuffPillWithBar($('loungeBuffPill'),`${lnb.label} · ${mStr}`,lnb.until-Date.now(),600000);
+   const extraTag=(lnb&&vsb)?` (+1)`:'';
+   setBuffPillWithBar($('loungeBuffPill'),`${activeLb.label}${extraTag} · ${mStr}`,activeLb.until-Date.now(),600000);
   }
  }
  if($('bizBuffPill')){
@@ -10762,22 +10812,25 @@ function render(){
    playSound('boss');
    say(`💥 GÖTTLICHER SPÄHREN-FINISHER! Die Restenergie detoniert für ${fmt(finDmg)} Schockwellen-Schaden!`);
    toast(`💥 Spähren-Finisher: ${fmt(finDmg)} Schaden!`);
+   if(state.enemyHp<=0)killEnemy();
   }
   state.activeOverchargeStacks=0;
  }else if(ocActive){
   wasOverchargeActiveForSSJ2=true;
  }
  updateFloatingMiniHud();
+ if($('buffSummaryPopover')&&$('buffSummaryPopover').classList.contains('open'))openBuffSummaryModal();
  const curStacks=Math.min(5,Math.max(0,state.overchargeStacks||0));
  const actStacks=Math.min(5,Math.max(1,state.activeOverchargeStacks||1));
  const hasAnyStack=(!ocActive&&(curStacks>=1||(state.overcharge||0)>=100));
  const isMaxStacks=isMaxStacksState();
  document.body.classList.toggle('overcharge-active',ocActive);
- document.body.classList.toggle('urblitz-avatar-active',ocActive);
+ document.body.classList.toggle('urblitz-avatar-active',isUrblitzAvatarActive());
  document.body.classList.toggle('overcharge-ready',hasAnyStack);
  document.body.classList.toggle('overcharge-max-stacks',isMaxStacks);
 
- const totalDurMs=(actStacks>=5)?14000:(10000+(actStacks-1)*750);
+ const sphRenderInfo=getSphereMasteryInfo();
+ const totalDurMs=(actStacks>=5)?(14000+(sphRenderInfo.extraDurMs||0)):(10000+(actStacks-1)*750);
  const ocPct=ocActive?Math.max(0,((state.overchargeActiveUntil-Date.now())/totalDurMs)*100):(curStacks>=5?100:(state.overcharge||0));
 
  // Sobald Max Stacks (5x) erreicht sind, heißt Göttliche Entladung: GÖTTLICHE SPÄHRENENTFALTUNG
@@ -12786,14 +12839,18 @@ if($('stageHoldToggleBtn'))$('stageHoldToggleBtn').onclick=()=>{
 
 // === V0.6.6+: SCHWARZER FOKUS (HALTEN ZUM ÜBERLADEN) ===
 let isBlackFocusHolding=false;
+let didBlackFocusHold=false;
 
 // Feature 16: Schwarzer Fokus (Halten auf dem Entladungs-Button / Balken zieht schwarze Blitze zusammen und lädt 3,5x schneller auf)
 let blackFocusHoldTimer=null;
 function startBlackFocusHold(e){
+ if(e&&e.target&&e.target.id==='autoOverchargeModeBtn')return;
+ didBlackFocusHold=false;
  if(isOvercharged())return;
  if(blackFocusHoldTimer)clearTimeout(blackFocusHoldTimer);
  blackFocusHoldTimer=setTimeout(()=>{
   isBlackFocusHolding=true;
+  didBlackFocusHold=true;
   state.blackFocusUses=(Number(state.blackFocusUses)||0)+1;
   document.body.classList.add('black-focus-holding');
   if($('blackFocusHint')){
@@ -12827,7 +12884,7 @@ function activateDivineDischarge(){
  const stacksReady=Math.min(5,Math.max(0,(state.overchargeStacks||0)+((state.overcharge>=100&&(state.overchargeStacks||0)===0)?1:0)));
  if(stacksReady<1||isOvercharged())return;
  state.activeOverchargeStacks=stacksReady;
- if(stacksReady>=5&&state.stats){state.stats.spaehrenCount=(state.stats.spaehrenCount||0)+1;if(getSphereMasteryInfo().tripleShock){state.enemyHp-=state.attack*damageMult()*12;}}
+ if(stacksReady>=5&&state.stats){state.stats.spaehrenCount=(state.stats.spaehrenCount||0)+1;if(getSphereMasteryInfo().tripleShock){state.enemyHp-=state.attack*damageMult()*12;if(state.enemyHp<=0)killEnemy();}}
  state.overchargeStacks=0;
  state.overcharge=0;
  const sphP=getSphereMasteryInfo();const durMs=(stacksReady>=5)?(14000+sphP.extraDurMs):(10000+(stacksReady-1)*750);
@@ -12854,8 +12911,8 @@ function activateDivineDischarge(){
  }
  render();
 }
-if($('overchargeBtn'))$('overchargeBtn').onclick=e=>{e.stopPropagation();activateDivineDischarge()};
-if($('overchargeWrap'))$('overchargeWrap').onclick=()=>{if(((state.overchargeStacks||0)>=1||(state.overcharge||0)>=100)&&!isOvercharged())activateDivineDischarge()};
+if($('overchargeBtn'))$('overchargeBtn').onclick=e=>{e.stopPropagation();if(didBlackFocusHold){didBlackFocusHold=false;return;}activateDivineDischarge()};
+if($('overchargeWrap'))$('overchargeWrap').onclick=e=>{if(e&&e.target&&e.target.id==='autoOverchargeModeBtn')return;if(didBlackFocusHold){didBlackFocusHold=false;return;}if(((state.overchargeStacks||0)>=1||(state.overcharge||0)>=100)&&!isOvercharged())activateDivineDischarge()};
 const chooseCharacter=()=> $('characterUpload').click();
 $('portraitHitbox').addEventListener('click',chooseCharacter);
 
@@ -14555,7 +14612,10 @@ function triggerArenaKillAnim(wasBoss){
 function isSigilWindowOpen(){
  const now=Date.now();
  const isBossOrPreview=(state.stage%10===0)||(previewColossusIdx>0);
- return isBossOrPreview && now<(arenaState.sigilWindowUntil||0);
+ if(!isBossOrPreview)return false;
+ if(now<(arenaState.sigilWindowUntil||0))return true;
+ // Zeitbasierter Zyklus (alle 9.6s für 3.6s offen), damit Perfekter Siegelbruch auch bei deaktivierter Kampfbühne funktioniert!
+ return (now % 9600) < 3600;
 }
 
 function drawGlowingColossusSigil(ctx,x,y,radius,color,pulse,time,isColossusSigil=false){
@@ -18701,9 +18761,20 @@ setInterval(()=>{
    }
   }
   if(state.reiatsuSuppressed&&!isReiatsuUnleashed()){
-   state.reiatsuCompression=Math.min(100,(state.reiatsuCompression||0)+dt*2.4);
+   state.reiatsuCompression=Math.min(100,(state.reiatsuCompression||0)+dt*3.2);
+   if(calcFearValue()>=1e16&&(state.realityRifts||0)<5){
+    window._riftChargeAcc=(window._riftChargeAcc||0)+dt;
+    if(window._riftChargeAcc>=2.4){
+     window._riftChargeAcc=0;
+     state.realityRifts=(state.realityRifts||0)+1;
+     if(state.realityRifts===5){
+      say('👁⚠ REALITÄTS-RISS 5/5 ERREICHT! Öffne das Siegel für einen KOSMISCHEN KOLLAPS!');
+      toast('👁⚠ Realitäts-Risse 5/5!\nSiegel öffnen = Kosmischer Kollaps!');
+     }
+    }
+   }
   }else if(!state.reiatsuSuppressed&&(state.voidUpgrades&&Number(state.voidUpgrades.eternalSeal)>0)){
-   state.reiatsuCompression=Math.min(100,(state.reiatsuCompression||0)+dt*(Number(state.voidUpgrades.eternalSeal)*1.2));
+   state.reiatsuCompression=Math.min(100,(state.reiatsuCompression||0)+dt*(Number(state.voidUpgrades.eternalSeal)*1.5));
   }
   // #33 Götterfurcht-Aura-Druck: Passiver DoT pro Sekunde basierend auf Götterfurcht
   if(!state.reiatsuSuppressed && state.enemyHp>0 && dt>0){
