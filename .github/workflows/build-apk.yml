@@ -57,6 +57,30 @@ jobs:
             npx cap copy android
           fi
 
+      - name: Apply Thunderborn Android App Icon
+        run: |
+          python3 - << 'PY'
+          import base64, os
+
+          # Extract 192x192 PNG icon from index.html if present, or write fallback
+          png_b64 = None
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+          import re
+          m = re.search(r'rel="icon"[^>]*type="image/png"[^>]*href="data:image/png;base64,([^"]+)"', html)
+          if m:
+              png_b64 = m.group(1)
+
+          if png_b64:
+              raw = base64.b64decode(png_b64)
+              for d in ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]:
+                  out_dir = os.path.join("android/app/src/main/res", f"mipmap-{d}")
+                  os.makedirs(out_dir, exist_ok=True)
+                  for fname in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      with open(os.path.join(out_dir, fname), "wb") as out:
+                          out.write(raw)
+          PY
+
       - name: Build Debug APK
         run: |
           cd android
@@ -64,7 +88,7 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Thunderborn-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
