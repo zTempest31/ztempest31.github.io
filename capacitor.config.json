@@ -2,9 +2,7 @@
   "appId": "com.ztempest.thunderborn",
   "appName": "Thunderborn",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "android": {
-    "backgroundColor": "#090710",
-    "allowMixedContent": true
+  "server": {
+    "androidScheme": "https"
   }
 }

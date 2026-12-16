@@ -4937,12 +4937,12 @@ body.arena-disabled-mode .hero{
 }
 
 
-/* === V0.9.0: UNIVERSUMS-SCHNITT BEIM KOMPLETTEN RESET === */
+/* === V0.9.0: DAS ENDE VON ALLEM · UNIVERSUMS-SCHNITT IM AKTIVEN FARBSCHEMA (~10s) === */
 .universe-slash-overlay{
  position:fixed;
  inset:0;
  z-index:9999;
- background:#030108;
+ background:var(--bg, #05030a);
  display:none;
  align-items:center;
  justify-content:center;
@@ -4952,64 +4952,159 @@ body.arena-disabled-mode .hero{
 .universe-slash-overlay.active{
  display:flex;
 }
-.universe-half-top,.universe-half-bot{
+.jce-void-backdrop{
  position:absolute;
  inset:0;
- background:radial-gradient(ellipse at 50% 45%, #2b1348 0%, #090512 65%, #020105 100%);
- transition:transform 1.05s cubic-bezier(.16,.88,.32,1), opacity 1.05s ease;
+ background:radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--fx-sub, #4c1d95) 55%, var(--bg, #05030a)) 0%, var(--bg-mid, #0a0614) 55%, #020105 100%);
+ transition:filter .45s ease, opacity 1.4s ease;
 }
-.universe-half-top{
- clip-path:polygon(0 0, 100% 0, 100% 34%, 0 66%);
+.universe-slash-overlay.jce-invert .jce-void-backdrop{
+ filter:invert(0.92) contrast(1.85) brightness(1.1);
 }
-.universe-half-bot{
- clip-path:polygon(0 66%, 100% 34%, 100% 100%, 0 100%);
-}
-.universe-slash-overlay.severed .universe-half-top{
- transform:translate(-34px, -42px) rotate(-2.5deg);
+.universe-slash-overlay.jce-shatter .jce-void-backdrop{
  opacity:0;
 }
-.universe-slash-overlay.severed .universe-half-bot{
- transform:translate(34px, 42px) rotate(2.5deg);
+.jce-distortion-sphere{
+ position:absolute;
+ width:360px;
+ height:360px;
+ max-width:94vw;
+ max-height:94vw;
+ border-radius:50%;
+ border:1.5px solid var(--fx-main, #c28aff);
+ background:radial-gradient(circle, color-mix(in srgb, var(--fx-core, #ffffff) 16%, transparent) 0%, color-mix(in srgb, var(--fx-main, #c28aff) 24%, transparent) 52%, transparent 74%);
+ box-shadow:0 0 55px color-mix(in srgb, var(--fx-main, #c28aff) 45%, transparent), inset 0 0 42px color-mix(in srgb, var(--fx-sub, #7e22ce) 55%, transparent);
+ transform:scale(0.12);
+ opacity:0;
+ pointer-events:none;
+}
+@keyframes jceSphereImplode{
+ 0%{transform:scale(0.12);opacity:0}
+ 22%{transform:scale(1.16);opacity:1}
+ 78%{transform:scale(0.88);opacity:0.95;border-color:var(--fx-core, #ffffff);box-shadow:0 0 80px var(--fx-main, #c28aff), inset 0 0 60px var(--fx-sub, #7e22ce)}
+ 100%{transform:scale(1.65);opacity:0}
+}
+.universe-slash-overlay.jce-cuts .jce-distortion-sphere{
+ animation:jceSphereImplode 3.2s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+/* Rasiermesserscharfe Dimensions-Schnitte in den aktiven Effekt- & Farbschema-Farben */
+.jce-cuts-svg{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:4;
+ pointer-events:none;
+ overflow:visible;
+}
+.jce-cut-line{
+ fill:none;
+ stroke:var(--fx-core, #ffffff);
+ stroke-linecap:round;
+ stroke-dasharray:950;
+ stroke-dashoffset:950;
+ opacity:0;
+ filter:drop-shadow(0 0 4px var(--fx-core, #ffffff)) drop-shadow(0 0 11px var(--fx-bolt, #c28aff)) drop-shadow(0 0 22px var(--fx-main, #9d4edd));
+}
+@keyframes jceSingleSlash{
+ 0%{stroke-dashoffset:950;opacity:1}
+ 7%{stroke-dashoffset:0;opacity:1}
+ 88%{stroke-dashoffset:0;opacity:0.95}
+ 100%{stroke-dashoffset:0;opacity:0}
+}
+.universe-slash-overlay.jce-cuts .jce-cut-line{
+ animation:jceSingleSlash 2.8s cubic-bezier(.08,.96,.18,1) var(--d, 0s) forwards;
+}
+.universe-slash-overlay.jce-shatter .jce-cuts-svg,
+.universe-slash-overlay.jce-shatter .universe-slash-beam{
+ opacity:0!important;
+ visibility:hidden!important;
+ transition:none!important;
+}
+
+/* Zersplitternde Realitäts-Scherben im Farbschema */
+.jce-shards-wrap{
+ position:absolute;
+ inset:0;
+ z-index:6;
+ pointer-events:none;
  opacity:0;
 }
+.universe-slash-overlay.jce-shatter .jce-shards-wrap{
+ opacity:1;
+}
+.jce-shard{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg, color-mix(in srgb, var(--hero-top, #382046) 92%, #05030a) 0%, color-mix(in srgb, var(--bg, #090710) 96%, #000) 65%, color-mix(in srgb, var(--fx-main, #c28aff) 28%, transparent) 100%);
+ border:1px solid color-mix(in srgb, var(--fx-core, #ffffff) 42%, var(--fx-main, #c28aff));
+ transition:transform 2.2s cubic-bezier(.14,.86,.28,1), opacity 2.2s ease;
+}
+.jce-shard.s1{clip-path:polygon(0 0, 52% 0, 38% 36%, 0 28%)}
+.jce-shard.s2{clip-path:polygon(52% 0, 100% 0, 100% 32%, 64% 42%, 38% 36%)}
+.jce-shard.s3{clip-path:polygon(0 28%, 38% 36%, 48% 62%, 0 72%)}
+.jce-shard.s4{clip-path:polygon(38% 36%, 64% 42%, 56% 68%, 48% 62%)}
+.jce-shard.s5{clip-path:polygon(64% 42%, 100% 32%, 100% 74%, 56% 68%)}
+.jce-shard.s6{clip-path:polygon(0 72%, 48% 62%, 42% 100%, 0 100%)}
+.jce-shard.s7{clip-path:polygon(48% 62%, 56% 68%, 100% 74%, 100% 100%, 42% 100%)}
+
+.universe-slash-overlay.jce-shatter .jce-shard.s1{transform:translate(-64px,-74px) rotate(-6.5deg) scale(0.9);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s2{transform:translate(70px,-66px) rotate(5.5deg) scale(0.9);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s3{transform:translate(-86px,14px) rotate(-4.5deg) scale(0.88);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s4{transform:translate(10px,-28px) rotate(9deg) scale(0.82);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s5{transform:translate(84px,20px) rotate(6.5deg) scale(0.88);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s6{transform:translate(-60px,76px) rotate(-5.5deg) scale(0.9);opacity:0}
+.universe-slash-overlay.jce-shatter .jce-shard.s7{transform:translate(66px,74px) rotate(7.5deg) scale(0.9);opacity:0}
+
+/* Finaler Dimensions-Hauptschnitt quer über das Universum */
 .universe-slash-beam{
  position:absolute;
- left:-15%;
+ left:-20%;
  top:50%;
- width:130%;
+ width:140%;
  height:4px;
- background:linear-gradient(90deg, transparent 0%, #c28aff 15%, #ffffff 50%, #38bdf8 85%, transparent 100%);
- box-shadow:0 0 18px #ffffff, 0 0 42px #c28aff, 0 0 85px #ff1e42;
- transform:translateY(-50%) rotate(-18deg) scaleX(0);
+ z-index:7;
+ background:linear-gradient(90deg, transparent 0%, var(--fx-main, #c28aff) 18%, var(--fx-core, #ffffff) 50%, var(--fx-bolt, #c28aff) 82%, transparent 100%);
+ box-shadow:0 0 24px var(--fx-core, #ffffff), 0 0 58px var(--fx-main, #c28aff), 0 0 110px var(--fx-sub, #7e22ce);
+ transform:translateY(-50%) rotate(-21deg) scaleX(0);
  transform-origin:left center;
  opacity:0;
 }
 @keyframes universeCutSweep{
- 0%{transform:translateY(-50%) rotate(-18deg) scaleX(0);opacity:1}
- 35%{transform:translateY(-50%) rotate(-18deg) scaleX(1);opacity:1;height:7px}
- 70%{transform:translateY(-50%) rotate(-18deg) scaleX(1);opacity:.95;height:2px}
- 100%{transform:translateY(-50%) rotate(-18deg) scaleX(1);opacity:0;height:1px}
+ 0%{transform:translateY(-50%) rotate(-21deg) scaleX(0);opacity:1;height:4px}
+ 28%{transform:translateY(-50%) rotate(-21deg) scaleX(1);opacity:1;height:12px}
+ 72%{transform:translateY(-50%) rotate(-21deg) scaleX(1);opacity:0.96;height:3px}
+ 100%{transform:translateY(-50%) rotate(-21deg) scaleX(1);opacity:0;height:1px}
 }
 .universe-slash-overlay.cutting .universe-slash-beam{
- animation:universeCutSweep 1.15s cubic-bezier(.12,.9,.28,1) forwards;
+ animation:universeCutSweep 0.65s cubic-bezier(.08,.96,.18,1) forwards;
 }
+
+/* Zuerst erscheint nur der Text in dramatischer Stille */
 .universe-slash-quote{
  position:relative;
- z-index:5;
+ z-index:9;
  text-align:center;
- padding:0 24px;
+ padding:20px 26px;
+ max-width:430px;
  font-family:Georgia,serif;
- font-size:15px;
- line-height:1.6;
- color:#f7f0ff;
- text-shadow:0 0 16px #c28aff, 0 0 28px #000000;
+ font-size:16px;
+ line-height:1.7;
+ color:var(--text, #f7f0ff);
+ text-shadow:0 0 18px var(--fx-main, #c28aff), 0 0 34px #000000;
  opacity:0;
- transform:scale(0.96);
- transition:opacity .45s ease, transform .45s ease;
+ transform:translateY(6px) scale(0.97);
+ transition:opacity .95s ease, transform .95s ease;
 }
-.universe-slash-overlay.active .universe-slash-quote{
+.universe-slash-overlay.quote-show .universe-slash-quote{
  opacity:1;
- transform:scale(1);
+ transform:translateY(0) scale(1);
+}
+.universe-slash-overlay.quote-hide .universe-slash-quote{
+ opacity:0;
+ transform:translateY(-6px) scale(1.03);
+ transition:opacity .7s ease, transform .7s ease;
 }
 
 
@@ -5032,6 +5127,580 @@ body.arena-disabled-mode .hero{
 .biz-lightning .bolt-core{stroke:var(--fx-core);stroke-width:.95}
 .biz-lightning .bolt-branch{stroke:color-mix(in srgb, var(--fx-main) 70%, #ffffff);stroke-width:.55;opacity:.88}
 .biz-lightning .bolt-micro{stroke:var(--fx-main);stroke-width:.38;opacity:.7}
+
+
+/* === CINEMATIC SLASH & DIMENSION-SHATTER OVERLAY FÜR NHARAK & PANTHEON === */
+.cinematic-fx-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9990;
+ pointer-events:none;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.cinematic-fx-overlay.active{
+ display:flex;
+}
+.cfx-backdrop{
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--fx-main, #c28aff) 26%, rgba(6,3,14,0.88)) 0%, rgba(3,1,8,0.94) 72%);
+ opacity:0;
+ transition:opacity .35s ease;
+}
+.cinematic-fx-overlay.active .cfx-backdrop{
+ opacity:1;
+}
+.cinematic-fx-overlay.cfx-fade .cfx-backdrop{
+ opacity:0;
+ transition:opacity .75s ease;
+}
+.cinematic-fx-overlay.cfx-invert .cfx-backdrop{
+ filter:invert(0.92) contrast(1.8);
+}
+.cfx-svg{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+.cfx-line{
+ fill:none;
+ stroke:var(--fx-core, #ffffff);
+ stroke-linecap:round;
+ stroke-dasharray:950;
+ stroke-dashoffset:950;
+ opacity:0;
+ filter:drop-shadow(0 0 5px var(--fx-core, #ffffff)) drop-shadow(0 0 14px var(--fx-main, #c28aff));
+}
+@keyframes cfxSlashSnap{
+ 0%{stroke-dashoffset:950;opacity:1}
+ 16%{stroke-dashoffset:0;opacity:1}
+ 78%{stroke-dashoffset:0;opacity:0.92}
+ 100%{stroke-dashoffset:0;opacity:0}
+}
+.cinematic-fx-overlay.cfx-run .cfx-line{
+ animation:cfxSlashSnap 1.45s cubic-bezier(.08,.96,.18,1) var(--d, 0s) forwards;
+}
+.cfx-beam{
+ position:absolute;
+ left:-20%;
+ top:50%;
+ width:140%;
+ height:5px;
+ background:linear-gradient(90deg, transparent 0%, var(--fx-main, #c28aff) 20%, var(--fx-core, #ffffff) 50%, var(--fx-bolt, #c28aff) 80%, transparent 100%);
+ box-shadow:0 0 24px var(--fx-core, #ffffff), 0 0 55px var(--fx-main, #c28aff);
+ transform:translateY(-50%) rotate(-19deg) scaleX(0);
+ transform-origin:left center;
+ opacity:0;
+}
+@keyframes cfxBeamFlash{
+ 0%{transform:translateY(-50%) rotate(-19deg) scaleX(0);opacity:1;height:4px}
+ 26%{transform:translateY(-50%) rotate(-19deg) scaleX(1);opacity:1;height:13px}
+ 75%{transform:translateY(-50%) rotate(-19deg) scaleX(1);opacity:0.95;height:3px}
+ 100%{transform:translateY(-50%) rotate(-19deg) scaleX(1);opacity:0;height:1px}
+}
+.cinematic-fx-overlay.cfx-beam-on .cfx-beam{
+ animation:cfxBeamFlash .7s cubic-bezier(.08,.96,.18,1) forwards;
+}
+.cfx-banner{
+ position:relative;
+ z-index:5;
+ text-align:center;
+ padding:14px 22px;
+ max-width:390px;
+ border-top:1.5px solid var(--fx-main, #c28aff);
+ border-bottom:1.5px solid var(--fx-core, #ffffff);
+ background:linear-gradient(90deg, transparent 0%, rgba(12,6,24,0.92) 20%, rgba(12,6,24,0.92) 80%, transparent 100%);
+ opacity:0;
+ transform:scale(0.92);
+ transition:opacity .35s ease, transform .35s ease;
+}
+.cinematic-fx-overlay.cfx-text .cfx-banner{
+ opacity:1;
+ transform:scale(1);
+}
+.cinematic-fx-overlay.cfx-fade .cfx-banner{
+ opacity:0;
+ transform:scale(1.05);
+}
+
+
+/* === GEMACH SPANNUNGS-ENTLADUNG & SPANNUNGSEFFEKTE (< 20% / >= 85%) === */
+@keyframes gemachHighTensionPulse{
+ 0%,100%{
+  border-color:#ff2a55!important;
+  box-shadow:0 10px 28px rgba(0,0,0,0.8), 0 0 22px rgba(255, 42, 85, 0.55), inset 0 0 24px rgba(255, 30, 66, 0.35);
+  transform:scale(1);
+ }
+ 35%{
+  border-color:#ffd166!important;
+  box-shadow:0 10px 32px rgba(0,0,0,0.85), 0 0 34px rgba(255, 42, 85, 0.8), inset 0 0 32px rgba(255, 209, 102, 0.35);
+  transform:scale(1.006);
+ }
+ 70%{
+  border-color:#ff4d6d!important;
+  box-shadow:0 10px 28px rgba(0,0,0,0.8), 0 0 26px rgba(225, 29, 72, 0.65), inset 0 0 26px rgba(158, 0, 49, 0.42);
+  transform:scale(0.997);
+ }
+}
+.nsfw-stage-frame.high-tension-overload{
+ animation:gemachHighTensionPulse 1.15s ease-in-out infinite!important;
+}
+.gemach-tension-lightning{
+ position:absolute;
+ width:38px;
+ height:82px;
+ opacity:0;
+ z-index:4;
+ pointer-events:none;
+ overflow:visible;
+ filter:drop-shadow(0 0 4px #ff2a55) drop-shadow(0 0 9px #fda4af);
+ transform-origin:center;
+ will-change:opacity,transform;
+}
+.gemach-tension-lightning.firing-a{animation:arcBurstA var(--dur,.38s) cubic-bezier(.16,.84,.44,1) forwards}
+.gemach-tension-lightning.firing-b{animation:arcBurstB var(--dur,.38s) cubic-bezier(.16,.84,.44,1) forwards}
+.gemach-tension-lightning path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gemach-tension-lightning .bolt-glow{stroke:#ff2a55;stroke-width:2.6;opacity:.55}
+.gemach-tension-lightning .bolt-core{stroke:#fff1f2;stroke-width:1.0}
+.gemach-tension-lightning .bolt-branch{stroke:#fda4af;stroke-width:.55;opacity:.9}
+.gemach-tension-lightning .bolt-micro{stroke:#ffd166;stroke-width:.4;opacity:.75}
+
+@keyframes gemachReleaseSurgeAnim{
+ 0%{opacity:0;transform:scale(0.85)}
+ 22%{opacity:1;transform:scale(1.02)}
+ 75%{opacity:0.9;transform:scale(1.05)}
+ 100%{opacity:0;transform:scale(1.12)}
+}
+.gemach-release-burst{
+ position:absolute;
+ inset:0;
+ z-index:5;
+ pointer-events:none;
+ opacity:0;
+ background:radial-gradient(circle at 50% 45%, rgba(255, 209, 102, 0.45) 0%, rgba(251, 113, 133, 0.36) 45%, transparent 76%);
+ box-shadow:inset 0 0 36px rgba(255, 209, 102, 0.65), inset 0 0 60px rgba(244, 63, 94, 0.55);
+}
+.gemach-release-burst.active{
+ animation:gemachReleaseSurgeAnim 1.1s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+/* === LOUNGE ANIMIERTE LICHT-PARTIKEL-CANVAS === */
+#loungeParticleCanvas{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:2;
+}
+
+/* === IMPERIUMS-ÜBERNAHME-ANIMATION (GOLD-SCHWARZER SYNDIKATS-SCHNITT) === */
+.imperial-fx-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9992;
+ pointer-events:none;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.imperial-fx-overlay.active{
+ display:flex;
+}
+.imp-backdrop{
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 48%, rgba(120, 74, 16, 0.42) 0%, rgba(12, 8, 5, 0.92) 72%);
+ opacity:0;
+ transition:opacity .35s ease;
+}
+.imperial-fx-overlay.active .imp-backdrop{
+ opacity:1;
+}
+.imperial-fx-overlay.imp-fade .imp-backdrop{
+ opacity:0;
+ transition:opacity .75s ease;
+}
+.imp-svg{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ overflow:visible;
+}
+.imp-line{
+ fill:none;
+ stroke:#fffbeb;
+ stroke-linecap:round;
+ stroke-dasharray:950;
+ stroke-dashoffset:950;
+ opacity:0;
+ filter:drop-shadow(0 0 5px #ffd166) drop-shadow(0 0 15px #f59e0b);
+}
+.imperial-fx-overlay.imp-run .imp-line{
+ animation:cfxSlashSnap 1.4s cubic-bezier(.08,.96,.18,1) var(--d, 0s) forwards;
+}
+.imp-beam{
+ position:absolute;
+ left:-20%;
+ top:50%;
+ width:140%;
+ height:5px;
+ background:linear-gradient(90deg, transparent 0%, #f59e0b 20%, #fffbeb 50%, #ffd166 80%, transparent 100%);
+ box-shadow:0 0 26px #fffbeb, 0 0 60px #ffd166, 0 0 100px #b45309;
+ transform:translateY(-50%) rotate(-18deg) scaleX(0);
+ transform-origin:left center;
+ opacity:0;
+}
+.imperial-fx-overlay.imp-beam-on .imp-beam{
+ animation:cfxBeamFlash .7s cubic-bezier(.08,.96,.18,1) forwards;
+}
+.imp-banner{
+ position:relative;
+ z-index:5;
+ text-align:center;
+ padding:14px 22px;
+ max-width:390px;
+ border-top:1.5px solid #ffd166;
+ border-bottom:1.5px solid #fffbeb;
+ background:linear-gradient(90deg, transparent 0%, rgba(20, 12, 6, 0.94) 20%, rgba(20, 12, 6, 0.94) 80%, transparent 100%);
+ opacity:0;
+ transform:scale(0.92);
+ transition:opacity .35s ease, transform .35s ease;
+}
+.imperial-fx-overlay.imp-text .imp-banner{
+ opacity:1;
+ transform:scale(1);
+}
+.imperial-fx-overlay.imp-fade .imp-banner{
+ opacity:0;
+ transform:scale(1.05);
+}
+
+
+/* === PUNKT 2: SIEGELBRUCH-EXEKUTION (MEILENSTEIN-KOLOSS STUFE 50, 75, 100, 150) === */
+.exec-slash-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9994;
+ pointer-events:none;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.exec-slash-overlay.active{
+ display:flex;
+}
+.exec-half-top,.exec-half-bot{
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--fx-main, #c28aff) 34%, rgba(8,4,18,0.92)) 0%, rgba(3,1,8,0.96) 75%);
+ transition:transform 1.15s cubic-bezier(.14,.88,.24,1), opacity 1.15s ease, filter .3s ease;
+}
+.exec-half-top{
+ clip-path:polygon(0 0, 100% 0, 100% 34%, 0 66%);
+ border-bottom:1.5px solid var(--fx-core, #ffffff);
+}
+.exec-half-bot{
+ clip-path:polygon(0 66%, 100% 34%, 100% 100%, 0 100%);
+ border-top:1.5px solid var(--fx-main, #c28aff);
+}
+.exec-slash-overlay.exec-invert .exec-half-top,
+.exec-slash-overlay.exec-invert .exec-half-bot{
+ filter:invert(0.95) contrast(1.85);
+}
+.exec-slash-overlay.exec-split .exec-half-top{
+ transform:translate(-34px, -28px) rotate(-1.5deg);
+ opacity:0;
+}
+.exec-slash-overlay.exec-split .exec-half-bot{
+ transform:translate(34px, 28px) rotate(1.5deg);
+ opacity:0;
+}
+.exec-cut-beam{
+ position:absolute;
+ left:-20%;
+ top:50%;
+ width:140%;
+ height:6px;
+ z-index:4;
+ background:linear-gradient(90deg, transparent 0%, var(--fx-main, #c28aff) 15%, var(--fx-core, #ffffff) 50%, var(--fx-bolt, #c28aff) 85%, transparent 100%);
+ box-shadow:0 0 28px var(--fx-core, #ffffff), 0 0 68px var(--fx-main, #c28aff), 0 0 110px var(--fx-sub, #7e22ce);
+ transform:translateY(-50%) rotate(-18.4deg) scaleX(0);
+ transform-origin:left center;
+ opacity:0;
+}
+.exec-slash-overlay.exec-cut .exec-cut-beam{
+ animation:cfxBeamFlash .75s cubic-bezier(.08,.96,.18,1) forwards;
+}
+.exec-banner{
+ position:relative;
+ z-index:6;
+ text-align:center;
+ padding:14px 24px;
+ max-width:390px;
+ border-top:1.5px solid var(--fx-core, #ffffff);
+ border-bottom:1.5px solid var(--fx-main, #c28aff);
+ background:linear-gradient(90deg, transparent 0%, rgba(10,5,20,0.94) 18%, rgba(10,5,20,0.94) 82%, transparent 100%);
+ opacity:0;
+ transform:scale(0.9);
+ transition:opacity .35s ease, transform .35s ease;
+}
+.exec-slash-overlay.exec-text .exec-banner{
+ opacity:1;
+ transform:scale(1);
+}
+.exec-slash-overlay.exec-split .exec-banner{
+ opacity:0;
+ transform:scale(1.06);
+ transition:opacity .65s ease, transform .65s ease;
+}
+
+/* === PUNKT 3: ZEITALTER-KOLLAPS (GÖTTER-ÄRA AUFSTIEG AB STUFE 150+) === */
+.era-asc-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9996;
+ background:rgba(6, 3, 14, 0.96);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ pointer-events:all;
+}
+.era-asc-overlay.active{
+ display:flex;
+}
+.era-asc-backdrop{
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 45%, rgba(255, 209, 102, 0.35) 0%, color-mix(in srgb, var(--fx-sub, #581c87) 62%, #070410) 58%, #020106 100%);
+ transition:filter .4s ease, opacity 1.1s ease;
+}
+.era-asc-overlay.era-invert .era-asc-backdrop{
+ filter:invert(0.92) contrast(1.85);
+}
+.era-asc-overlay.era-shatter .era-asc-backdrop{
+ opacity:0;
+}
+.era-asc-shards{
+ position:absolute;
+ inset:0;
+ z-index:5;
+ pointer-events:none;
+ opacity:0;
+}
+.era-asc-overlay.era-shatter .era-asc-shards{
+ opacity:1;
+}
+.era-shard{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg, rgba(255, 209, 102, 0.35) 0%, color-mix(in srgb, var(--hero-top, #382046) 92%, #05030a) 55%, #07040f 100%);
+ border:1px solid rgba(255, 209, 102, 0.72);
+ transition:transform 2.0s cubic-bezier(.14,.86,.28,1), opacity 2.0s ease;
+}
+.era-shard.s1{clip-path:polygon(0 0, 52% 0, 38% 36%, 0 28%)}
+.era-shard.s2{clip-path:polygon(52% 0, 100% 0, 100% 32%, 64% 42%, 38% 36%)}
+.era-shard.s3{clip-path:polygon(0 28%, 38% 36%, 48% 62%, 0 72%)}
+.era-shard.s4{clip-path:polygon(38% 36%, 64% 42%, 56% 68%, 48% 62%)}
+.era-shard.s5{clip-path:polygon(64% 42%, 100% 32%, 100% 74%, 56% 68%)}
+.era-shard.s6{clip-path:polygon(0 72%, 48% 62%, 42% 100%, 0 100%)}
+.era-shard.s7{clip-path:polygon(48% 62%, 56% 68%, 100% 74%, 100% 100%, 42% 100%)}
+
+.era-asc-overlay.era-shatter .era-shard.s1{transform:translate(-55px, 68px) rotate(-5deg) scale(0.9);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s2{transform:translate(58px, 62px) rotate(5deg) scale(0.9);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s3{transform:translate(-72px, 44px) rotate(-4deg) scale(0.88);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s4{transform:translate(0px, 85px) rotate(8deg) scale(0.84);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s5{transform:translate(72px, 48px) rotate(6deg) scale(0.88);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s6{transform:translate(-50px, 95px) rotate(-5deg) scale(0.9);opacity:0}
+.era-asc-overlay.era-shatter .era-shard.s7{transform:translate(52px, 92px) rotate(6deg) scale(0.9);opacity:0}
+
+.era-rebirth-flash{
+ position:absolute;
+ inset:0;
+ z-index:7;
+ background:radial-gradient(circle at 50% 45%, #fffbeb 0%, rgba(255, 209, 102, 0.72) 38%, rgba(194, 138, 255, 0.35) 70%, transparent 100%);
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .65s ease;
+}
+.era-asc-overlay.era-rebirth .era-rebirth-flash{
+ opacity:1;
+}
+.era-asc-quote{
+ position:relative;
+ z-index:9;
+ text-align:center;
+ padding:20px 26px;
+ max-width:420px;
+ font-family:Georgia,serif;
+ font-size:15.5px;
+ line-height:1.68;
+ color:#fffbeb;
+ text-shadow:0 0 18px #ffd166, 0 0 34px #000000;
+ opacity:0;
+ transform:translateY(6px) scale(0.96);
+ transition:opacity .65s ease, transform .65s ease;
+}
+.era-asc-overlay.era-quote .era-asc-quote{
+ opacity:1;
+ transform:translateY(0) scale(1);
+}
+.era-asc-overlay.era-quote-hide .era-asc-quote{
+ opacity:0;
+ transform:translateY(-6px) scale(1.03);
+}
+
+/* === PUNKT 5: REALITÄTS-RISS-GLITCH BEIM FREISCHALTEN VON RANG ???????????? (10,00Qa) === */
+.entity-rift-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9997;
+ pointer-events:none;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ background:rgba(5, 1, 10, 0.88);
+}
+.entity-rift-overlay.active{
+ display:flex;
+}
+@keyframes entityRiftInvertFlicker{
+ 0%{filter:none;background:rgba(5,1,10,0.88)}
+ 15%{filter:invert(1) contrast(2) hue-rotate(140deg);background:rgba(255,30,66,0.28)}
+ 30%{filter:none;background:rgba(4,1,8,0.94)}
+ 48%{filter:invert(1) contrast(2.2) hue-rotate(-90deg);background:rgba(56,189,248,0.24)}
+ 65%{filter:none;background:rgba(5,1,10,0.92)}
+ 100%{filter:none;background:rgba(5,1,10,0.88)}
+}
+.entity-rift-overlay.rift-glitching{
+ animation:entityRiftInvertFlicker .85s steps(2,end) 1;
+}
+.entity-rift-scanlines{
+ position:absolute;
+ inset:0;
+ background:repeating-linear-gradient(0deg, rgba(255,30,66,0.16) 0 2px, transparent 2px 7px, rgba(56,189,248,0.14) 7px 9px, transparent 9px 15px);
+ mix-blend-mode:screen;
+}
+.entity-rift-box{
+ position:relative;
+ z-index:5;
+ text-align:center;
+ padding:18px 24px;
+ max-width:400px;
+ border:1.5px solid #ff1e42;
+ background:linear-gradient(145deg, rgba(32, 4, 14, 0.96), rgba(6, 2, 12, 0.98));
+ box-shadow:0 0 36px rgba(255, 30, 66, 0.65), inset 0 0 24px rgba(56, 189, 248, 0.25);
+ border-radius:14px;
+ opacity:0;
+ transform:scale(0.92);
+ transition:opacity .35s ease, transform .35s ease;
+}
+.entity-rift-overlay.rift-show .entity-rift-box{
+ opacity:1;
+ transform:scale(1);
+}
+.entity-rift-overlay.rift-fade{
+ opacity:0;
+ transition:opacity .7s ease;
+}
+
+
+/* === SUBTILER DIALOG-EFFEKT FÜR LYSERA, SERAPHINA, AUREON & PANTHEON === */
+.pantheon-subtle-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9988;
+ pointer-events:auto;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ --dlg-accent:#ff8fa3;
+ --dlg-glow:rgba(255, 30, 66, 0.55);
+ --dlg-bg:rgba(88, 12, 34, 0.26);
+ background:radial-gradient(ellipse at 50% 42%, var(--dlg-bg) 0%, rgba(10, 4, 18, 0.76) 78%);
+ opacity:0;
+ transition:opacity .55s ease;
+}
+.pantheon-subtle-overlay.theme-lysera{
+ --dlg-accent:#8fe8ff;
+ --dlg-glow:rgba(56, 189, 248, 0.58);
+ --dlg-bg:rgba(14, 52, 88, 0.30);
+}
+.pantheon-subtle-overlay.theme-seraphina{
+ --dlg-accent:#e0aaff;
+ --dlg-glow:rgba(192, 132, 252, 0.60);
+ --dlg-bg:rgba(58, 22, 92, 0.30);
+}
+.pantheon-subtle-overlay.theme-aureon{
+ --dlg-accent:#ffd166;
+ --dlg-glow:rgba(245, 158, 11, 0.62);
+ --dlg-bg:rgba(92, 54, 12, 0.30);
+}
+.pantheon-subtle-overlay.theme-pantheon{
+ --dlg-accent:#ff8fa3;
+ --dlg-glow:rgba(255, 30, 66, 0.58);
+ --dlg-bg:rgba(88, 12, 34, 0.28);
+}
+.pantheon-subtle-overlay.active{
+ display:flex;
+}
+.pantheon-subtle-overlay.visible{
+ opacity:1;
+}
+.pantheon-subtle-banner{
+ text-align:center;
+ padding:14px 22px;
+ max-width:390px;
+ border-top:1px solid var(--dlg-accent);
+ border-bottom:1px solid color-mix(in srgb, var(--dlg-accent) 70%, #ffffff);
+ background:linear-gradient(90deg, transparent 0%, rgba(12, 6, 20, 0.92) 18%, rgba(12, 6, 20, 0.92) 82%, transparent 100%);
+ box-shadow:0 0 28px rgba(0,0,0,0.65);
+ transform:translateY(5px);
+ transition:transform .55s ease;
+}
+.pantheon-subtle-overlay.visible .pantheon-subtle-banner{
+ transform:translateY(0);
+}
+
+/* === STARTSEITEN-EINBLENDUNG NACH PRESTIGE & KOMPLETT-RESET === */
+@keyframes startScreenFadeIn{
+ 0%{opacity:1}
+ 100%{opacity:0}
+}
+.start-screen-fade-overlay{
+ position:fixed;
+ inset:0;
+ z-index:9998;
+ pointer-events:none;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:24px;
+}
+.start-screen-fade-overlay.prestige-fade{
+ display:flex;
+ background:radial-gradient(circle at 50% 40%, rgba(214, 184, 255, 0.55) 0%, rgba(18, 10, 34, 0.96) 72%);
+ animation:startScreenFadeIn 1.45s cubic-bezier(.22,.68,.35,1) forwards;
+}
+.start-screen-fade-overlay.reset-fade{
+ display:flex;
+ background:radial-gradient(circle at 50% 40%, rgba(194, 138, 255, 0.45) 0%, #05030a 78%);
+ animation:startScreenFadeIn 1.85s cubic-bezier(.22,.68,.35,1) forwards;
+}
 
 </style>
 </head>
@@ -5502,6 +6171,7 @@ body.arena-disabled-mode .hero{
    <div class="card lounge-hero-card">
     <div class="lounge-stage-frame" id="loungeStageFrame">
      <img class="lounge-stage-img" id="loungeStageImg" src="CASUAL/VaeCasu1.png" alt="Vaelith in ihrer Zuflucht">
+     <canvas id="loungeParticleCanvas" width="360" height="380" aria-hidden="true"></canvas>
      <div class="lounge-category-pill" id="loungeCategoryBadge">🛋 Alltag · Casual</div>
      <div class="lounge-controls-top">
       <button type="button" class="offline-art-shuffle" id="shuffleLoungeSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
@@ -5554,6 +6224,10 @@ body.arena-disabled-mode .hero{
    <div class="card nsfw-hero-card">
     <div class="nsfw-stage-frame" id="nsfwStageFrame">
      <img class="nsfw-stage-img" id="nsfwStageImg" src="BAD/VaePriv1.png" alt="Vaelith in ihrem privaten Gemach">
+     <div class="gemach-release-burst" id="gemachReleaseBurst" aria-hidden="true"></div>
+     <svg class="gemach-tension-lightning" viewBox="0 0 90 140" aria-hidden="true"><path class="bolt-glow" d=""/><path class="bolt-core" d=""/><path class="bolt-branch" d=""/><path class="bolt-micro" d=""/></svg>
+     <svg class="gemach-tension-lightning" viewBox="0 0 90 140" aria-hidden="true"><path class="bolt-glow" d=""/><path class="bolt-core" d=""/><path class="bolt-branch" d=""/><path class="bolt-micro" d=""/></svg>
+     <svg class="gemach-tension-lightning" viewBox="0 0 90 140" aria-hidden="true"><path class="bolt-glow" d=""/><path class="bolt-core" d=""/><path class="bolt-branch" d=""/><path class="bolt-micro" d=""/></svg>
      <div class="nsfw-category-pill" id="nsfwCategoryBadge">🕯 Gemach · Privat</div>
      <div class="nsfw-controls-top">
       <button type="button" class="offline-art-shuffle" id="shuffleNsfwSceneBtn" title="Zufälliges Motiv neu würfeln">🎲</button>
@@ -5770,10 +6444,13 @@ body.arena-disabled-mode .hero{
     <button class="secondary" type="button" id="startPastTrialBtn" style="border-color:#ffd166;color:#ffd166;padding:8px">⚔ Prüfung starten (60s)</button>
    </div>
    <div class="card" id="eraFlashbacksCard" style="margin-bottom:14px"></div>
+   <div class="sectionhead" id="fearMilestonesToggle" role="button" tabindex="0" style="cursor:pointer;user-select:none">
+    <h2>Götterfurcht-Meilensteine</h2>
+    <span class="collapse-badge" id="fearMilestonesCollapseBadge">Einklappen ▴</span>
+   </div>
+   <div class="card" id="fearMilestoneDialoguesCard" style="margin-bottom:14px"></div>
    <div class="sectionhead"><h2>Geheime Archiv-Tafel · ????????????</h2><span class="small" id="namelessTabletStatusBadge">Ab 10,00Qa Götterfurcht</span></div>
-   <div class="card nameless-tablet-card" id="namelessTabletCard" style="margin-bottom:14px"></div>
-   <div class="sectionhead"><h2>Götterfurcht-Meilensteine</h2><span class="small">Dialoge &amp; Temporäre Buffs</span></div>
-   <div class="card" id="fearMilestoneDialoguesCard" style="margin-bottom:12px"></div>
+   <div class="card nameless-tablet-card" id="namelessTabletCard" style="margin-bottom:12px"></div>
   </div>
  </div>
 </section>
@@ -6260,13 +6937,115 @@ body.arena-disabled-mode .hero{
 
 
 
+<div class="pantheon-subtle-overlay" id="pantheonSubtleOverlay" aria-hidden="true">
+ <div class="pantheon-subtle-banner">
+  <div id="panSubtleKicker" style="font-size:9px;letter-spacing:.2em;color:#ff8fa3;font-weight:800;text-transform:uppercase;margin-bottom:4px">👁 DAS ZITTERNDES PANTHEON 👁</div>
+  <div id="panSubtleTitle" style="font-family:Georgia,serif;font-size:15px;color:#ffffff;text-shadow:0 0 10px rgba(255,30,66,0.55)">Urteil der Anomalie</div>
+  <div id="panSubtleSub" style="font-size:10.5px;color:#ffd1dc;margin-top:4px;font-style:italic">„Selbst die ältesten Götter verstummen in der Stille.“</div>
+ </div>
+</div>
+<div class="start-screen-fade-overlay" id="startScreenFadeOverlay" aria-hidden="true">
+ <div>
+  <div id="startFadeKicker" style="font-size:10px;letter-spacing:.24em;color:#ffd166;font-weight:900;text-transform:uppercase;margin-bottom:6px">✧ NEUER ZEITALTERZYKLUS ✧</div>
+  <div id="startFadeTitle" style="font-family:Georgia,serif;font-size:20px;color:#ffffff;text-shadow:0 0 16px var(--violet)">Vaelith erwacht erneut</div>
+ </div>
+</div>
+<div class="exec-slash-overlay" id="execSlashOverlay" aria-hidden="true">
+ <div class="exec-half-top"></div>
+ <div class="exec-half-bot"></div>
+ <div class="exec-cut-beam"></div>
+ <div class="exec-banner">
+  <div id="execKicker" style="font-size:9.5px;letter-spacing:.22em;color:var(--fx-main, #c28aff);font-weight:900;text-transform:uppercase;margin-bottom:5px">⚡ SIEGELBRUCH-EXEKUTION ⚡</div>
+  <div id="execTitle" style="font-family:Georgia,serif;font-size:17px;color:#ffffff;text-shadow:0 0 14px var(--fx-main, #c28aff)">KOLOSS ZERSCHNITTEN</div>
+  <div id="execSub" style="font-size:11px;color:var(--cyan, #8fe8ff);margin-top:4px;font-style:italic">„Kein himmlisches Siegel hält Nharak stand.“</div>
+ </div>
+</div>
+<div class="era-asc-overlay" id="eraAscOverlay" aria-hidden="true">
+ <div class="era-asc-backdrop"></div>
+ <div class="era-asc-shards">
+  <div class="era-shard s1"></div>
+  <div class="era-shard s2"></div>
+  <div class="era-shard s3"></div>
+  <div class="era-shard s4"></div>
+  <div class="era-shard s5"></div>
+  <div class="era-shard s6"></div>
+  <div class="era-shard s7"></div>
+ </div>
+ <div class="era-rebirth-flash"></div>
+ <div class="era-asc-quote">
+  <div id="eraAscKicker" style="font-size:10px;letter-spacing:.24em;color:#ffd166;text-transform:uppercase;margin-bottom:8px;font-family:system-ui,sans-serif;font-weight:900">👑 ZEITALTER-KOLLAPS · GÖTTER-ÄRA 👑</div>
+  <div id="eraAscTitle" style="font-size:18px;font-weight:800;color:#ffffff;margin-bottom:6px">Götter-Ära I</div>
+  „Die alte Welt zerfällt zu goldenem Staub …<br><em>Vaelith erhebt sich mit verdoppelter Urgewalt.</em>“
+ </div>
+</div>
+<div class="entity-rift-overlay" id="entityRiftOverlay" aria-hidden="true">
+ <div class="entity-rift-scanlines"></div>
+ <div class="entity-rift-box">
+  <div style="font-size:9.5px;letter-spacing:.22em;color:#ff1e42;font-weight:900;text-transform:uppercase;margin-bottom:6px">⚠ REALITÄTS-RISS · SKALA GESPRENGT ⚠</div>
+  <div class="horror-title-active" style="font-family:monospace;font-size:20px;color:#ffffff;margin-bottom:8px">RANG: ????????????</div>
+  <div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.55;color:#ffd1dc;font-style:italic">„Die himmlischen Chroniken können deinen Namen nicht länger fassen … Selbst das Pantheon zittert vor dem, was du geworden bist.“</div>
+  <div style="font-size:10px;color:#38bdf8;margin-top:8px;font-weight:800">📜 Geheime Archiv-Tafel &amp; Pantheon-Dialoge freigeschaltet</div>
+ </div>
+</div>
+<div class="imperial-fx-overlay" id="imperialFxOverlay" aria-hidden="true">
+ <div class="imp-backdrop"></div>
+ <svg class="imp-svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+  <line class="imp-line" x1="-30" y1="150" x2="430" y2="370" stroke-width="2.6" style="--d:0.00s"/>
+  <line class="imp-line" x1="425" y1="120" x2="-25" y2="440" stroke-width="2.3" style="--d:0.06s"/>
+  <line class="imp-line" x1="85" y1="-20" x2="295" y2="820" stroke-width="2.2" style="--d:0.12s"/>
+  <line class="imp-line" x1="325" y1="-20" x2="105" y2="820" stroke-width="2.5" style="--d:0.18s"/>
+  <line class="imp-line" x1="-30" y1="540" x2="430" y2="280" stroke-width="2.7" style="--d:0.24s"/>
+ </svg>
+ <div class="imp-beam"></div>
+ <div class="imp-banner">
+  <div id="impKicker" style="font-size:9.5px;letter-spacing:.22em;color:#ffd166;font-weight:900;text-transform:uppercase;margin-bottom:5px">👑 SYNDIKAT · ÜBERNAHME 👑</div>
+  <div id="impTitle" style="font-family:Georgia,serif;font-size:16px;color:#ffffff;text-shadow:0 0 14px #ffd166">Neues Revier gesichert</div>
+  <div id="impSub" style="font-size:11px;color:#ffe8a3;margin-top:4px;font-style:italic">„Kein Bezirk widersetzt sich dem Donner-Syndikat.“</div>
+ </div>
+</div>
+<div class="cinematic-fx-overlay" id="cinematicFxOverlay" aria-hidden="true">
+ <div class="cfx-backdrop"></div>
+ <svg class="cfx-svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+  <line class="cfx-line" x1="-30" y1="160" x2="430" y2="380" stroke-width="2.6" style="--d:0.00s"/>
+  <line class="cfx-line" x1="425" y1="130" x2="-25" y2="450" stroke-width="2.3" style="--d:0.06s"/>
+  <line class="cfx-line" x1="90" y1="-20" x2="290" y2="820" stroke-width="2.2" style="--d:0.12s"/>
+  <line class="cfx-line" x1="320" y1="-20" x2="110" y2="820" stroke-width="2.5" style="--d:0.18s"/>
+  <line class="cfx-line" x1="-30" y1="530" x2="430" y2="290" stroke-width="2.7" style="--d:0.24s"/>
+ </svg>
+ <div class="cfx-beam"></div>
+ <div class="cfx-banner">
+  <div id="cfxKicker" style="font-size:9.5px;letter-spacing:.22em;color:var(--fx-main, #c28aff);font-weight:900;text-transform:uppercase;margin-bottom:5px">⚡ NHARAK ERWECKT ⚡</div>
+  <div id="cfxTitle" style="font-family:Georgia,serif;font-size:16px;color:#ffffff;text-shadow:0 0 14px var(--fx-main, #c28aff)">Klinge des letzten Donners</div>
+  <div id="cfxSub" style="font-size:11px;color:var(--cyan, #8fe8ff);margin-top:4px;font-style:italic">„Die Klinge erinnert sich an ihre wahre Herrin.“</div>
+ </div>
+</div>
 <div class="universe-slash-overlay" id="universeSlashOverlay" aria-hidden="true">
- <div class="universe-half-top"></div>
- <div class="universe-half-bot"></div>
+ <div class="jce-void-backdrop"></div>
+ <div class="jce-distortion-sphere"></div>
+ <svg class="jce-cuts-svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+  <line class="jce-cut-line" x1="-30" y1="125" x2="430" y2="345" stroke-width="2.6" style="--d:0.00s"/>
+  <line class="jce-cut-line" x1="425" y1="95" x2="-25" y2="425" stroke-width="2.3" style="--d:0.07s"/>
+  <line class="jce-cut-line" x1="65" y1="-20" x2="315" y2="820" stroke-width="2.2" style="--d:0.14s"/>
+  <line class="jce-cut-line" x1="345" y1="-20" x2="85" y2="820" stroke-width="2.5" style="--d:0.21s"/>
+  <line class="jce-cut-line" x1="-30" y1="525" x2="430" y2="260" stroke-width="2.7" style="--d:0.28s"/>
+  <line class="jce-cut-line" x1="-30" y1="280" x2="430" y2="635" stroke-width="2.2" style="--d:0.35s"/>
+  <line class="jce-cut-line" x1="195" y1="-20" x2="210" y2="820" stroke-width="2.8" style="--d:0.42s"/>
+  <line class="jce-cut-line" x1="20" y1="685" x2="390" y2="140" stroke-width="2.5" style="--d:0.49s"/>
+  <line class="jce-cut-line" x1="380" y1="690" x2="15" y2="150" stroke-width="2.4" style="--d:0.56s"/>
+ </svg>
+ <div class="jce-shards-wrap">
+  <div class="jce-shard s1"></div>
+  <div class="jce-shard s2"></div>
+  <div class="jce-shard s3"></div>
+  <div class="jce-shard s4"></div>
+  <div class="jce-shard s5"></div>
+  <div class="jce-shard s6"></div>
+  <div class="jce-shard s7"></div>
+ </div>
  <div class="universe-slash-beam"></div>
  <div class="universe-slash-quote">
-  <div style="font-size:10px;letter-spacing:.22em;color:#ff8fa3;text-transform:uppercase;margin-bottom:8px;font-family:system-ui,sans-serif;font-weight:800">⚡ NHARAK · LETZTES URTEIL ⚡</div>
-  „Diese Welt ist es nicht wert, gerettet zu werden …<br><em>Möge alles im Urblitz vergehen.</em>“
+  <div style="font-size:10px;letter-spacing:.24em;color:var(--fx-main, #c28aff);text-transform:uppercase;margin-bottom:10px;font-family:system-ui,sans-serif;font-weight:800">⚡ NHARAK · DAS ENDE VON ALLEM ⚡</div>
+  „Diese Welt ist es nicht wert, gerettet zu werden …<br><em>Möge jede Dimension im Urblitz zerfallen.</em>“
  </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -6293,8 +7072,8 @@ const state={
  upgrades:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},skills:{chain:0,storm:0,wrath:0,nova:0,timefracture:0},
  talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},buyMult:'1',loreSubtab:'companions',loreFilterUnread:false,relics:[],memories:[],kills:0,bossKills:0,
  overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,
- lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],hideRankAndTitleForNameFx:false,unknownHeroName:false,palette:'raiden',
- offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,arenaDisabled:false,realityRifts:0,cosmicCollapseUntil:0,eraCollapses:0,voidEssence:0,voidUpgrades:{pantheonFear:0,worldSplitter:0,riftPower:0,eternalSeal:0},namelessTabletRead:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',portraitParticles:'auto',loungeRain:false,claimedWishes:[],readDeskNotes:[],compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
+ lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],hideRankAndTitleForNameFx:false,unknownHeroName:false,unknownTitleTextFx:false,palette:'raiden',
+ offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,arenaDisabled:false,realityRifts:0,cosmicCollapseUntil:0,eraCollapses:0,voidEssence:0,voidUpgrades:{pantheonFear:0,worldSplitter:0,riftPower:0,eternalSeal:0},namelessTabletRead:false,entityRiftShown:false,completedFlashbacks:[],reiatsuSuppressed:false,reiatsuCompression:0,reiatsuUnleashedUntil:0,lounge:{hygiene:50,lastDecayAt:Date.now(),cooldowns:{},visitorCooldowns:{},activeVisitorScene:null,visitorBuff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0},buff:{id:'',label:'',dmgMult:1,critDmgBonus:0,ocMult:1,essMult:1,compMult:1,until:0},dailyActions:0},loungeEnabled:true,businessEnabled:true,nsfwEnabled:false,nsfwUnlocked:false,tabPosition:'bottom',nsfw:{tension:55,lastGrowAt:Date.now(),cooldowns:{},actionCounts:{masturbate:0,ether_toy:0,mirror_tease:0,bath_pleasure:0},totalActions:0,unlockedDiaryIds:[],openDiaryIds:[],activeHaunting:null,seenHauntingIds:[],buff:{id:'',label:'',dmgMult:1,critChanceBonus:0,critDmgBonus:0,ocMult:1,essMult:1,until:0}},business:{estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}},lastBackupAt:0,blackFocusUses:0,devMode:false,autoFallbackEnabled:false,autoOverchargeMode:'off',loreChatMode:true,chatSteps:{},actionPoints:{val:4,max:4,lastRegenAt:Date.now()},weatherMode:'auto',loungeJukebox:'auto',freeMorningVisitDate:'',conqueredDistricts:[],tournamentWins:0,seraphinaBlessingType:'',penthouseOwned:false,lastDividendDate:'',midnightClaimDate:'',spyInterrogations:0,compactArena:false,oledBlack:false,ngPlusCount:0,transcendencePts:0,transUpgrades:{dmg:0,gold:0,startStage:0,ap:0},urgoddessWins:0,loungeAtmosphere:'sunset',portraitFrame:'standard',portraitParticles:'auto',loungeRain:false,claimedWishes:[],readDeskNotes:[],compactSocial:false,autoCompactSocial:false,nharakAuraColor:'auto',claimedSiegeStages:[],lastEmergencyApDate:'',emergencyApUsesToday:0,minimalCombatLog:false,combatlogImportantOnly:false,tabOstOverrides:{battle:'auto',relics:'auto',lounge:'auto',business:'auto',prestige:'auto',lore:'auto',settings:'auto'},urblitzAvatarUntil:0,urblitzAvatarCooldownUntil:0,tradeRoutes:[],routeRaidAlert:false,activeAudienceTopic:'first_era',statsHistory:[],stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}
 };
 const paletteColorInfo={
  raiden:{name:'Electro Violet',main:'#c28aff',mainName:'Elektro-Violett',sub:'#9d4edd',subName:'Tiefes Amethyst',core:'#ffffff',coreName:'Reinweiß'},
@@ -6415,7 +7194,7 @@ function renderTitleOptions(){
  }
  const hasUnknownUnl=state.unlockedTitles.includes('unknown_entity')||(typeof calcFearValue==='function'&&calcFearValue()>=1e16);
  if($('toggleUnknownTitleFxBtn')){
-  const isUeFx=(state.selectedTitleEffect==='unknown_entity');
+  const isUeFx=Boolean(state.unknownTitleTextFx);
   $('toggleUnknownTitleFxBtn').disabled=!hasUnknownUnl;
   $('toggleUnknownTitleFxBtn').textContent=hasUnknownUnl
    ? (isUeFx?'👁 Titeleffekt „????????????“: Aktiv':'👁 Titeleffekt „????????????“: Aus')
@@ -6526,6 +7305,37 @@ function getRelicAwakenCost(id){
  return {type:'echoes',cost:Math.floor(r.baseEchoCost*2),nextStar:5};
 }
 
+
+let cfxTimers=[];
+function triggerCinematicSlashEffect(kicker,title,sub){
+ if(state.lowPowerMode)return;
+ const ov=$('cinematicFxOverlay');
+ if(!ov)return;
+ cfxTimers.forEach(t=>clearTimeout(t));
+ cfxTimers=[];
+ if($('cfxKicker'))$('cfxKicker').textContent=kicker||'⚡ NHARAK ⚡';
+ if($('cfxTitle'))$('cfxTitle').textContent=title||'';
+ if($('cfxSub'))$('cfxSub').textContent=sub||'';
+ ov.classList.remove('active','cfx-run','cfx-invert','cfx-beam-on','cfx-text','cfx-fade');
+ void ov.offsetWidth;
+ ov.classList.add('active','cfx-text');
+ cfxTimers.push(setTimeout(()=>{
+  ov.classList.add('cfx-run');
+  playSound('overcharge');
+ },280));
+ cfxTimers.push(setTimeout(()=>{
+  ov.classList.add('cfx-invert','cfx-beam-on');
+  playSound('boss');
+ },820));
+ cfxTimers.push(setTimeout(()=>{
+  ov.classList.remove('cfx-invert');
+  ov.classList.add('cfx-fade');
+ },1650));
+ cfxTimers.push(setTimeout(()=>{
+  ov.classList.remove('active','cfx-run','cfx-invert','cfx-beam-on','cfx-text','cfx-fade');
+ },2450));
+}
+
 function awakenRelicWithShard(id,e){
  if(e)e.stopPropagation();
  if(!state.relics.includes(id))return;
@@ -6540,6 +7350,13 @@ function awakenRelicWithShard(id,e){
  playSound('upgrade');
  lastLoreSig='';
  toast(`🪞 Relikt mit Spiegelscherben auf ★${costObj.nextStar} erweckt!`);
+ if(id==='spear'){
+  triggerCinematicSlashEffect(
+   `⚔ NHARAK · ERWECKUNG ★${costObj.nextStar}/5 ⚔`,
+   'Nharak – Klinge des letzten Donners',
+   '„Jeder Hieb zerreißt nun nicht nur Fleisch, sondern den Raum selbst.“'
+  );
+ }
  say(`🪞 ${r?r.name:id} wurde durch Spiegelscherben auf Stufe ★${costObj.nextStar}/5 veredelt!`);
  render();
  save();
@@ -6563,6 +7380,13 @@ function awakenRelic(id,e){
  playSound('upgrade');
  lastLoreSig='';
  toast(`★ Relikt erweckt: ${r?r.name:id} ist jetzt auf Stufe ★${costObj.nextStar}!`);
+ if(id==='spear'){
+  triggerCinematicSlashEffect(
+   `⚔ NHARAK · ERWECKUNG ★${costObj.nextStar}/5 ⚔`,
+   'Nharak – Klinge des letzten Donners',
+   '„Der Urblitz erwacht tiefer in der Klinge – ein neuer Schnitt durch die Ewigkeit.“'
+  );
+ }
  say(`⚡ ${r?r.name:id} strahlt in neuer Macht (Erweckungsstufe ★${costObj.nextStar}/5)!`);
  render();
  save();
@@ -7247,6 +8071,42 @@ const rivalDialoguesData=[
     lyseraReply:'„Meine Klinge singt bereits im Takt deines Gewitters! Komm herauf zum Allerheiligsten, Vae – bringen wir zu Ende, was vor tausend Jahren begonnen hat!“'
    }
   ]
+ },
+ {
+  id:'ch7',
+  title:'VII · Risse im Firmament',
+  subtitle:'Wenn die alten Göttergrenzen zerbrechen (ab 1,00B Götterfurcht)',
+  lyseraPrompt:'„Vae … was geschieht da oben mit deinem Reiatsu?! Selbst hier draußen an der Grenze des Zeitrisses splittert die Luft wie dünnes Eis! Früher konnten wir unsere Kräfte noch aneinander messen, aber dieser Druck … er zerreißt die alten Gesetze des Himmels!“',
+  choices:[
+   {
+    label:'„Meine Klinge kennt keine göttlichen Grenzen mehr, Lysera – nur noch den Urblitz.“',
+    vaelithText:'„Aureons Siegel haben mich tausend Jahre lang eingesperrt. Jetzt, da sie gebrochen sind, gibt es nichts mehr, was meinen Sturm noch bremst.“',
+    lyseraReply:'„Ich spüre es bis ins Mark meiner Dämmerungsklinge! Selbst die ältesten Wächter fliehen vor deinem Schatten – und trotzdem werde ich keinen Schritt hinter dir zurückbleiben!“'
+   },
+   {
+    label:'„Keine Sorge, Rivalin – für ein Übungsduell halte ich mich immer noch zurück.“',
+    vaelithText:'„Mach dir keine Gedanken, Lysera. Für unser hundertstes Duell drossle ich mein Siegel – sonst wäre es ja langweilig.“',
+    lyseraReply:'„Wag es ja nicht, dich gegen mich zurückzuhalten! Wenn du stärker wirst, schärfe ich meine Klinge eben doppelt so hart, Vae!“'
+   }
+  ]
+ },
+ {
+  id:'ch8',
+  title:'VIII · Jenseits aller Skalen (????????????)',
+  subtitle:'Vaeliths unmessbare Kraft auf dem letzten Rang',
+  lyseraPrompt:'„Die himmlischen Tafeln zeigen deinen Rang nicht einmal mehr an, Vae … nur noch ‚????????????‘! Selbst wenn ich direkt neben dir stehe, flackert der Raum um dich herum, als könnte diese Welt deine unmessbare Kraft gar nicht mehr fassen. Bist du noch meine Rivalin aus der Ersten Ära – oder stehst du jetzt über der Schöpfung selbst?“',
+  choices:[
+   {
+    label:'„Selbst auf dem letzten Rang bleibe ich immer dieselbe Vae, die mit dir kämpft, Lysera.“',
+    vaelithText:'„Keine Skala der Götter konnte mich je messen, Lysera. Meine Kraft mag unmessbar geworden sein, aber für dich bleibe ich immer deine Rivalin und Freundin.“',
+    lyseraReply:'„Hah …! Ein Glück! Ich dachte schon, ich müsste dich ab heute mit ‚Eure Unmessbarkeit‘ anreden! Solange du noch so grinst, folge ich dir bis ans Ende aller Dimensionen, Vae!“'
+   },
+   {
+    label:'„Keine Zahl der Welt reicht mehr aus. Ich bin das Urteil über alle Ären.“',
+    vaelithText:'„Die alten Ränge gehörten Aureons Lüge. Meine unmessbare Kraft ist die Wahrheit dieser neuen Welt – und du stehst an meiner Seite.“',
+    lyseraReply:'„Dann lass das gesamte Pantheon ruhig vor dieser ‚unbekannten Entität‘ zittern! Gemeinsam schreiben wir eine Ära, die keine Tafel je wieder auslöschen kann!“'
+   }
+  ]
  }
 ];
 // === ZWEITE FREUNDIN AUS DER ERSTEN ÄRA: SERAPHINA, DIE STERNENWEBERIN (AB 10M FURCHT) ===
@@ -7388,6 +8248,42 @@ const friend2DialoguesData=[
     seraphinaReply:'„Hahaha! Ihr zwei seid wirklich unverbesserlich! Ich werde den größten Kessel aufsetzen, den das Observatorium je gesehen hat. Kämpf weiter, meine geliebte Sturmgeborene – wir sehen uns am Thron!“'
    }
   ]
+ },
+ {
+  id:'s_ch7',
+  title:'VII · Die zersprungenen Sternenwaagen',
+  subtitle:'Wenn selbst die Astral-Karten Vaeliths Macht nicht mehr berechnen können',
+  seraphinaPrompt:'„Vae … alle sieben Sternenwaagen im Observatorium sind soeben in goldenen Staub zerfallen! Ich habe versucht, die Resonanz deines Urblitzes in den Konstellationen abzubilden, doch deine Macht wächst schneller, als die Sterne ihre Bahnen ziehen können!“',
+  choices:[
+   {
+    label:'„Dann zeichnen wir eben ein neues Sternbild in den Himmel, Seraphina.“',
+    vaelithText:'„Die alten Sternbilder gehörten einer Ära, in der wir noch gefesselt waren. Jetzt bestimmen wir selbst, wo die Sterne stehen.“',
+    seraphinaReply:'„Du hast recht … Deine Aura leuchtet heller als jede Supernova der Ersten Ära. Meine Sternenfäden folgen ab jetzt nur noch deinem Licht!“'
+   },
+   {
+    label:'„Solange dein Stern mir den Weg leuchtet, brauche ich keine Waagen.“',
+    vaelithText:'„Mir reicht es völlig, dass du an meiner Seite bist, Seraphina. Deine Karten haben mich schließlich durch die dunkelste Zeit geführt.“',
+    seraphinaReply:'„Oh, Vae …! Du weißt genau, wie du mein Herz zum Schmelzen bringst, selbst während um uns herum der Himmel zerbricht!“'
+   }
+  ]
+ },
+ {
+  id:'s_ch8',
+  title:'VIII · Das Unmessbare jenseits der Sterne (????????????)',
+  subtitle:'Vaeliths unmessbare Kraft auf dem letzten Rang',
+  seraphinaPrompt:'„In den ältesten Schriften der Schöpfung steht an der Stelle deines jetzigen Ranges nur ‚????????????‘ … Deine Kraft ist völlig unmessbar geworden, Vae! Selbst die Zeitlinien um dich herum krümmen sich vor Ehrfurcht, als wärst du zur absoluten Urgöttin jenseits aller Realitäten aufgestiegen!“',
+  choices:[
+   {
+    label:'„Unmessbar für die Götter – aber für dich immer noch dieselbe Vae.“',
+    vaelithText:'„Lass die Chroniken ruhig verzweifeln, Seraphina. Für dich und Lysera bleibt mein Herz genauso greifbar wie am ersten Tag.“',
+    seraphinaReply:'„Das ist das schönste Wunder in diesem gesamten Universum, Vae! Selbst mit deiner unmessbaren Macht auf dem letzten Rang hast du deine Wärme nie verloren!“'
+   },
+   {
+    label:'„Diese unmessbare Kraft gehört uns allen – niemand wird uns je wieder trennen.“',
+    vaelithText:'„Mit dieser Kraft kann kein Gott und kein Zeitriss je wieder zwischen uns treten. Unsere gemeinsame Ewigkeit hat begonnen.“',
+    seraphinaReply:'„Ja! Die Sterne singen deinen wahren Namen, meine geliebte Sturmgeborene – und ich werde für immer an deiner Seite wachen!“'
+   }
+  ]
  }
 ];
 // === AUREON, DER EWIGE: DIREKTE STIMME VOM GÖTTERTHRON (AB 30M GÖTTERFURCHT) ===
@@ -7527,6 +8423,42 @@ const aureonDialoguesData=[
     label:'„Keine Worte mehr. Nur noch Urblitz.“',
     vaelithText:'„Wir haben genug geredet, falscher Gott. Lass uns beenden, was in der Ersten Ära begonnen hat.“',
     aureonReply:'„Ja … keine Lügen mehr, keine Schleier mehr! Nur dein schwarzer Donner gegen mein letztes Licht!“'
+   }
+  ]
+ },
+ {
+  id:'a_ch7',
+  title:'VII · Das Verstummen der goldenen Chöre',
+  subtitle:'Aureon erkennt, dass seine Siegel endgültig versagen',
+  aureonPrompt:'„Was hast du getan, Vaelith?! Selbst die ältesten Schöpfungssiegel im Fundament meines Thronsaals lösen sich in schwarze Asche auf! Ich blicke in den Abgrund deiner Aura und sehe keinen Boden mehr – dein Urblitz verschlingt sogar das Licht meiner Vorfahren!“',
+  choices:[
+   {
+    label:'„Dein Thron stand schon immer auf einer Lüge, Aureon.“',
+    vaelithText:'„Du hast meinen Namen aus den Büchern gestrichen, aber den Donner konntest du nie einsperren. Jetzt holt er sich alles zurück.“',
+    aureonReply:'„Verflucht seist du …! Zum ersten Mal seit Anbeginn dieser Ära weiß ich nicht mehr, ob mein Licht den nächsten Morgen noch erlebt!“'
+   },
+   {
+    label:'„Knie nieder, solange noch ein Stein deines Palastes steht.“',
+    vaelithText:'„Beuge dich vor der wahren Herrin des Sturms, Aureon, bevor ich deinen gesamten Himmel in Scherben schlage.“',
+    aureonReply:'„Niemals …! Und doch zittern meine eigenen Hände auf den Armlehnen meines Throns, während dein Druck bis hier heraufdringt!“'
+   }
+  ]
+ },
+ {
+  id:'a_ch8',
+  title:'VIII · Vor dem Unmessbaren (????????????)',
+  subtitle:'Aureons Kapitulation vor Vaeliths unmessbarer Kraft auf dem letzten Rang',
+  aureonPrompt:'„Nein … das ist unmöglich! Meine himmlischen Orakel zeigen für dich nur noch ‚????????????‘! Deine Kraft ist völlig unmessbar geworden, Vaelith! Selbst wenn ich die gesamte Macht des Pantheons in meine Krone bündle, reichst du weit über jede göttliche Skala hinaus! Was bist du geworden?!“',
+  choices:[
+   {
+    label:'„Ich bin das Ende deiner Ära, Aureon – unmessbar und unaufhaltsam.“',
+    vaelithText:'„Keine deiner Skalen konnte mich je fassen, Aureon. Meine unmessbare Kraft ist das Urteil über deinen Verrat.“',
+    aureonReply:'„Mein Licht … es verblasst vor dir wie eine Kerze im Orkan! Der Thron der Ersten Ära gehört wieder dir, Vaelith – du hast alle Götter übertroffen!“'
+   },
+   {
+    label:'„Merke dir dieses Gefühl – denn kein Gott wird meinen Namen je wieder vergessen.“',
+    vaelithText:'„Schau genau hin, ewiger Gott: Diese unmessbare Macht ist das wahre Antlitz der Sturmgeborenen.“',
+    aureonReply:'„Das gesamte Pantheon hat bereits verstummt … Du bist keine bloße Göttin mehr, Vaelith. Du bist die unmessbare Gewalt selbst!“'
    }
   ]
  }
@@ -8746,6 +9678,15 @@ function triggerNsfwActivity(actId){
  setNsfwScene(act.pool,true);
  act.apply();
  playSound('upgrade');
+ const rb=$('gemachReleaseBurst');
+ if(rb){
+  rb.classList.remove('active');
+  void rb.offsetWidth;
+  rb.classList.add('active');
+ }
+ document.querySelectorAll('.gemach-tension-lightning').forEach((el,idx)=>{
+  if(typeof fireEdgeBizBolt==='function')fireEdgeBizBolt(el,idx);
+ });
  toast(`${act.icon} ${act.name} abgeschlossen!
 ${act.rewardText}`);
  say(`${act.icon} Vaelith baut ihre Spannung ab (${act.name} · ${act.rewardText}).`);
@@ -8833,7 +9774,10 @@ function renderNsfwPage(force=false){
  renderVaelithTrustCard();
  renderMidnightGemachBox();
  const curTension=Math.max(0,Math.min(100,Number(state.nsfw&&state.nsfw.tension)||50));
- if($('nsfwStageFrame'))$('nsfwStageFrame').classList.toggle('heartbeat-calm',curTension<20);
+ if($('nsfwStageFrame')){
+  $('nsfwStageFrame').classList.toggle('heartbeat-calm',curTension<20);
+  $('nsfwStageFrame').classList.toggle('high-tension-overload',curTension>=85);
+ }
  if($('gemachApBar'))$('gemachApBar').innerHTML=renderApBarHtml();
  const harmOnG=isInnerHarmonyActive();
  if($('gemachHarmonyPill')){$('gemachHarmonyPill').classList.toggle('active',harmOnG);$('gemachHarmonyPill').textContent=harmOnG?'⚖ Innere Harmonie: AKTIV (+20% auf alles)':'⚖ Innere Harmonie (Hygiene ≥65% & Spannung ≤35%)';}
@@ -9496,8 +10440,12 @@ function killEnemy(){
     if(!state.holdStage)toast(`♛ Gebrochener Thron: Boss lässt +${bEcho} Ewigkeitsecho fallen!`);
    }
   }
-  // Im Smart Farm-Modus KEIN Vollbild-Blitz/Glitch (triggerCyberExplosion), damit es bei schnellen Boss-Kills kein Flackern gibt!
-  if(!state.holdStage && state.stage%50===0 && typeof triggerCyberExplosion==='function')triggerCyberExplosion();
+  // Punkt 2: Siegelbruch-Exekution bei Meilenstein-Kolossen (Stufe 50, 75, 100, 150) im Vorstoß-Modus
+  if(!state.holdStage && (state.stage===50||state.stage===75||state.stage===100||state.stage===150) && typeof triggerColossusExecution==='function'){
+   triggerColossusExecution(state.stage);
+  }else if(!state.holdStage && state.stage%50===0 && typeof triggerCyberExplosion==='function'){
+   triggerCyberExplosion();
+  }
   if(!state.holdStage)say('Boss besiegt! Ein Splitter der Vergangenheit gehört dir.');
   relicData.forEach(r=>{if(state.stage>=r.unlock&&!state.relics.includes(r.id))unlockRelic(r.id)});
  }
@@ -9783,6 +10731,141 @@ function prestigeGain(){
  const deepMult=deepBosses>0?Math.pow(1.22,deepBosses):1;
  return Math.max(1,Math.floor(Math.sqrt(hs-8)*deepMult*(1+state.talents.truth*.1)*mirrorMult*(anom.echoMult||1))+(seas?seas.bonusEcho||0:0));
 }
+
+let execFxTimers=[];
+function triggerColossusExecution(stageNum){
+ if(state.lowPowerMode)return;
+ const ov=$('execSlashOverlay');
+ if(!ov)return;
+ execFxTimers.forEach(t=>clearTimeout(t));
+ execFxTimers=[];
+ if($('execKicker'))$('execKicker').textContent=`⚡ MEILENSTEIN-KOLOSS · STUFE ${stageNum} ⚡`;
+ if($('execTitle'))$('execTitle').textContent='SIEGELBRUCH-EXEKUTION';
+ if($('execSub'))$('execSub').textContent='„Ein einziger Urblitz-Schnitt teilt den Koloss entzwei.“';
+ ov.classList.remove('active','exec-invert','exec-cut','exec-split','exec-text');
+ void ov.offsetWidth;
+ ov.classList.add('active','exec-text');
+ execFxTimers.push(setTimeout(()=>{
+  ov.classList.add('exec-invert','exec-cut');
+  playSound('boss');
+ },320));
+ execFxTimers.push(setTimeout(()=>{
+  ov.classList.remove('exec-invert');
+  ov.classList.add('exec-split');
+  playSound('overcharge');
+ },980));
+ execFxTimers.push(setTimeout(()=>{
+  ov.classList.remove('active','exec-invert','exec-cut','exec-split','exec-text');
+ },2150));
+}
+
+let eraAscTimers=[];
+function triggerEraAscensionCollapse(nextNg,gain){
+ const ov=$('eraAscOverlay');
+ if(!ov)return;
+ eraAscTimers.forEach(t=>clearTimeout(t));
+ eraAscTimers=[];
+ if($('eraAscTitle'))$('eraAscTitle').textContent=`Götter-Ära ${nextNg} (+${fmt(gain)} Echos)`;
+ ov.classList.remove('active','era-invert','era-shatter','era-rebirth','era-quote','era-quote-hide');
+ void ov.offsetWidth;
+ ov.classList.add('active','era-quote');
+ eraAscTimers.push(setTimeout(()=>{
+  ov.classList.add('era-invert');
+  playSound('overcharge');
+ },1350));
+ eraAscTimers.push(setTimeout(()=>{
+  ov.classList.remove('era-invert');
+  ov.classList.add('era-quote-hide','era-shatter');
+  playSound('boss');
+ },1950));
+ eraAscTimers.push(setTimeout(()=>{
+  ov.classList.add('era-rebirth');
+  playSound('upgrade');
+ },3200));
+ eraAscTimers.push(setTimeout(()=>{
+  ov.classList.remove('active','era-invert','era-shatter','era-rebirth','era-quote','era-quote-hide');
+ },4100));
+}
+
+let entityRiftTimers=[];
+function triggerEntityRealityRift(){
+ if(state.entityRiftShown)return;
+ state.entityRiftShown=true;
+ const ov=$('entityRiftOverlay');
+ if(!ov)return;
+ entityRiftTimers.forEach(t=>clearTimeout(t));
+ entityRiftTimers=[];
+ ov.classList.remove('active','rift-glitching','rift-show','rift-fade');
+ void ov.offsetWidth;
+ ov.classList.add('active','rift-glitching','rift-show');
+ playSound('boss');
+ entityRiftTimers.push(setTimeout(()=>{
+  ov.classList.add('rift-fade');
+ },2700));
+ entityRiftTimers.push(setTimeout(()=>{
+  ov.classList.remove('active','rift-glitching','rift-show','rift-fade');
+ },3450));
+}
+
+
+function triggerStartScreenFade(mode,kicker,title){
+ const ov=$('startScreenFadeOverlay');
+ if(!ov)return;
+ if($('startFadeKicker'))$('startFadeKicker').textContent=kicker||'✧ NEUER ZEITALTERZYKLUS ✧';
+ if($('startFadeTitle'))$('startFadeTitle').textContent=title||'Vaelith erwacht erneut';
+ ov.classList.remove('prestige-fade','reset-fade');
+ void ov.offsetWidth;
+ ov.classList.add(mode==='reset'?'reset-fade':'prestige-fade');
+ setTimeout(()=>{
+  ov.classList.remove('prestige-fade','reset-fade');
+ },1950);
+}
+function navigateToBattleStart(fadeMode,kicker,title){
+ const battleTabBtn=document.querySelector('.tab[data-page="battle"]');
+ if(battleTabBtn)battleTabBtn.click();
+ else{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page==='battle'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-battle'));
+ }
+ window.scrollTo({top:0,behavior:'auto'});
+ if(fadeMode)triggerStartScreenFade(fadeMode,kicker,title);
+}
+let panSubtleHideTimer=null;
+function dismissDialogueSubtleEffect(){
+ const ov=$('pantheonSubtleOverlay');
+ if(!ov||!ov.classList.contains('active'))return;
+ if(panSubtleHideTimer)clearTimeout(panSubtleHideTimer);
+ ov.classList.remove('visible');
+ panSubtleHideTimer=setTimeout(()=>{
+  ov.classList.remove('active');
+ },320);
+}
+function triggerDialogueSubtleEffect(theme,kicker,title,chosenQuote){
+ const ov=$('pantheonSubtleOverlay');
+ if(!ov)return;
+ if(panSubtleHideTimer)clearTimeout(panSubtleHideTimer);
+ ov.classList.remove('theme-lysera','theme-seraphina','theme-aureon','theme-pantheon');
+ ov.classList.add('theme-'+(theme||'pantheon'));
+ if($('panSubtleKicker')){
+  $('panSubtleKicker').textContent=kicker||'👁 DAS ZITTERNDES PANTHEON 👁';
+  $('panSubtleKicker').style.color='var(--dlg-accent)';
+ }
+ if($('panSubtleTitle')){
+  $('panSubtleTitle').textContent=title||'';
+  $('panSubtleTitle').style.textShadow='0 0 12px var(--dlg-glow)';
+ }
+ if($('panSubtleSub')){
+  $('panSubtleSub').innerHTML=(chosenQuote||'')+'<div style="margin-top:10px;font-size:9.5px;font-style:normal;opacity:0.75;letter-spacing:.06em;color:var(--dlg-accent)">▲ Zum Schließen antippen ▲</div>';
+  $('panSubtleSub').style.color='#f7f0ff';
+ }
+ panSubtleOpenedAt=Date.now();
+ ov.classList.remove('active','visible');
+ void ov.offsetWidth;
+ ov.classList.add('active');
+ requestAnimationFrame(()=>ov.classList.add('visible'));
+ playSound('tap');
+}
+
 function doPrestige(){
  let gain=prestigeGain();
  const hs=getHighestStage();
@@ -9802,12 +10885,15 @@ function doPrestige(){
  }
  state.invasionActive=false;state.activeInquisitorBoss=null;document.body.classList.remove('aureon-invasion-active');if($('invasionActiveBanner'))$('invasionActiveBanner').classList.remove('active');state.lastPrestige=Date.now();state.gold=0;state.essence=0;const sSt=getTranscendenceMults().startStage;state.stage=sSt;state.maxStageReached=sSt;state.holdStage=false;state.kills=0;state.bossKills=0;state.upgrades={power:0,speed:0,crit:0,essence:0,greed:0,penetration:0};state.skills={chain:0,storm:0,wrath:0,nova:0,timefracture:0};const startStacks=getConstellationLevel('primalHeart')>0?Math.min(5,1+getConstellationLevel('primalHeart')):0;state.overcharge=startStacks>=5?100:0;state.overchargeStacks=startStacks;state.activeOverchargeStacks=0;state.overchargeActiveUntil=0;state.aureonEyeMeter=0;state.aureonEyeWave=null;state.reiatsuSuppressed=false;state.reiatsuCompression=0;state.reiatsuUnleashedUntil=0;state.offlineHistory=[];state.business={estates:0,cartel:0,nightclub:0,dominance:0,activeRival:null,suppressedRivals:0,peaceUntil:0,cooldowns:{},buff:{id:'',label:'',dmgMult:1,goldMult:1,essMult:1,ocMult:1,until:0}};state.attack=8*getNgPlusMult();state.attackSpeed=.8;renderOfflineHistory();resetEnemy();if(typeof triggerCyberExplosion==='function')triggerCyberExplosion();
  if(isNgAscension){
+  navigateToBattleStart('prestige',`👑 GÖTTER-ÄRA ${nextNg} · NEUBEGINN 👑`,`Zeitalterzyklus #${state.reincarnations} (+${fmt(gain)} Echos)`);
+  if(typeof triggerEraAscensionCollapse==='function')triggerEraAscensionCollapse(nextNg,gain);
   say(`👑 ZEITALTERZYKLUS #${state.reincarnations} (GÖTTER-ÄRA ${nextNg})! Vaelith erwacht mit ${getNgPlusMult()}x Basis-Macht!`);
   toast(`👑 Zeitalterzyklus (Götter-Ära ${nextNg}): +${gain} Echos & ${getNgPlusMult()}x Basis!`);
  }else{
+  navigateToBattleStart('prestige',`✧ ZEITALTERZYKLUS #${state.reincarnations} ✧`,`+${fmt(gain)} Ewigkeitsechos kanalisiert`);
   say('Die Zeit bricht zum '+state.reincarnations+'. Mal. Doch diesmal erinnert sich Vaelith.');
   toast('Reinkarnation #'+state.reincarnations+': +'+gain+' Echos');
- };save()}
+ };render();save()}
 let domBuilt=false;
 function buildInteractiveLists(){
  $('upgradeGrid').innerHTML=upgradeData.map(u=>`<div class="card" id="up-card-${u.id}"><div class="cardhead"><div class="cardicon">${u.icon}</div><div><div class="cardtitle">${u.name}</div><div class="level" id="up-lvl-${u.id}">Rang 0</div></div></div><div class="carddesc">${u.desc}<span class="stat-val-line"><br>${u.stat}</span></div><button class="buy" type="button" id="up-btn-${u.id}" data-up="${u.id}">⬡ 0 Gold</button><button class="refine-btn" type="button" id="up-ref-${u.id}" title="Mit Spiegelscherben dauerhaft veredeln (+20 % Grundwert pro Stufe, bleibt nach Prestige)">🪞 Veredeln ✦0/10 (1 Scherbe)</button></div>`).join('');
@@ -10096,12 +11182,21 @@ function triggerManualEncounterSearch(){
  render();
  save();
 }
-function chooseRivalDialogue(chapId,choiceIdx){
+function chooseRivalDialogue(chapId,choiceIdx,choiceText){
  if(!state.rivalDialogues||typeof state.rivalDialogues!=='object')state.rivalDialogues={};
  if(choiceIdx===null){
   delete state.rivalDialogues[chapId];
  }else{
   state.rivalDialogues[chapId]=choiceIdx;
+  const chObj=(typeof rivalDialoguesData!=='undefined')?rivalDialoguesData.find(x=>x.id===chapId):null;
+  const chChoice=(chObj&&chObj.choices&&chObj.choices[choiceIdx])?chObj.choices[choiceIdx]:null;
+  const shownText=choiceText||(chChoice?chChoice.label:'');
+  triggerDialogueSubtleEffect(
+   'lysera',
+   '⚔ LYSERA · DIE DÄMMERUNGSKLINGE ⚔',
+   chObj?chObj.title:'Lysera',
+   shownText
+  );
  }
  lastLoreSig='';
  render();
@@ -10124,12 +11219,21 @@ function awakenRivalLysera(){
  render();
  save();
 }
-function chooseFriend2Dialogue(chapId,choiceIdx){
+function chooseFriend2Dialogue(chapId,choiceIdx,choiceText){
  if(!state.friend2Dialogues||typeof state.friend2Dialogues!=='object')state.friend2Dialogues={};
  if(choiceIdx===null){
   delete state.friend2Dialogues[chapId];
  }else{
   state.friend2Dialogues[chapId]=choiceIdx;
+  const chObj=(typeof friend2DialoguesData!=='undefined')?friend2DialoguesData.find(x=>x.id===chapId):null;
+  const chChoice=(chObj&&chObj.choices&&chObj.choices[choiceIdx])?chObj.choices[choiceIdx]:null;
+  const shownText=choiceText||(chChoice?chChoice.label:'');
+  triggerDialogueSubtleEffect(
+   'seraphina',
+   '✧ SERAPHINA · DIE STERNENWEBERIN ✧',
+   chObj?chObj.title:'Seraphina',
+   shownText
+  );
  }
  lastLoreSig='';
  render();
@@ -10152,12 +11256,21 @@ function awakenFriend2Seraphina(){
  render();
  save();
 }
-function chooseAureonDialogue(chapId,choiceIdx){
+function chooseAureonDialogue(chapId,choiceIdx,choiceText){
  if(!state.aureonDialogues||typeof state.aureonDialogues!=='object')state.aureonDialogues={};
  if(choiceIdx===null){
   delete state.aureonDialogues[chapId];
  }else{
   state.aureonDialogues[chapId]=choiceIdx;
+  const chObj=(typeof aureonDialoguesData!=='undefined')?aureonDialoguesData.find(x=>x.id===chapId):null;
+  const chChoice=(chObj&&chObj.choices&&chObj.choices[choiceIdx])?chObj.choices[choiceIdx]:null;
+  const shownText=choiceText||(chChoice?chChoice.label:'');
+  triggerDialogueSubtleEffect(
+   'aureon',
+   '👑 AUREON · STIMME VOM THRON 👑',
+   chObj?chObj.title:'Aureon, der Ewige',
+   shownText
+  );
  }
  lastLoreSig='';
  render();
@@ -10405,12 +11518,21 @@ function togglePantheonChronicle(){
  lastLoreSig='';
  render();
 }
-function choosePantheonDialogue(chapId,choiceIdx){
+function choosePantheonDialogue(chapId,choiceIdx,choiceText){
  if(!state.pantheonDialogues||typeof state.pantheonDialogues!=='object')state.pantheonDialogues={};
  if(choiceIdx===null){
   delete state.pantheonDialogues[chapId];
  }else{
   state.pantheonDialogues[chapId]=choiceIdx;
+  const chObj=(typeof pantheonDialoguesData!=='undefined')?pantheonDialoguesData.find(x=>x.id===chapId):null;
+  const chChoice=(chObj&&chObj.choices&&chObj.choices[choiceIdx])?chObj.choices[choiceIdx]:null;
+  const shownText=choiceText||(chChoice?chChoice.label:'');
+  triggerDialogueSubtleEffect(
+   'pantheon',
+   '👁 DAS ZITTERNDES PANTHEON 👁',
+   chObj?chObj.title:'Das zitternde Pantheon',
+   shownText
+  );
  }
  lastLoreSig='';
  render();
@@ -11039,10 +12161,13 @@ function render(){
  document.body.dataset.activeTitle=state.selectedTitle||'stormborn';
  const fearVal=calcFearValue(),fearRank=getFearRank(fearVal),rLvl=getReiatsuLevel(fearVal);cachedReiatsuLvl=rLvl;
  const hasUnknownRank=(fearVal>=1e16||state.unlockedTitles.includes('unknown_entity'));
+ if(fearVal>=1e16&&!state.entityRiftShown&&typeof triggerEntityRealityRift==='function'){
+  triggerEntityRealityRift();
+ }
  const hideRT=Boolean(hasUnknownRank&&state.hideRankAndTitleForNameFx);
  const useUnkName=Boolean(hasUnknownRank&&state.unknownHeroName);
  document.body.classList.toggle('hide-rank-and-title',hideRT);
- const horrorActive=(state.selectedTitle==='unknown_entity'||state.selectedTitleEffect==='unknown_entity'||state.characterTitle==='????????????'||useUnkName);
+ const horrorActive=(state.selectedTitle==='unknown_entity'||Boolean(state.unknownTitleTextFx)||state.characterTitle==='????????????'||useUnkName);
  if($('vaelithNameDisplay')){
   $('vaelithNameDisplay').textContent=useUnkName?'????????????':'Vaelith';
   $('vaelithNameDisplay').classList.toggle('horror-title-active',hideRT||useUnkName);
@@ -11063,6 +12188,15 @@ function render(){
   awakenAureonVoice();
  }
  const nharakTier=getNharakEvolutionTier();
+ if(state._lastNharakTier&&nharakTier>state._lastNharakTier){
+  const tName=getNharakEvolutionName(nharakTier);
+  triggerCinematicSlashEffect(
+   '⚔ NHARAK · KLINGEN-EVOLUTION ⚔',
+   tName,
+   '„Nharak hat eine neue Stufe göttlicher Zerstörungskraft erreicht!“'
+  );
+ }
+ state._lastNharakTier=nharakTier;
  const sphInfo=getSphereMasteryInfo();
  if($('nharakTierBadge')){
   $('nharakTierBadge').textContent=isSpaehrenActive()?`⚡ Sphäre (St. ${sphInfo.lvl})`:(nharakTier===6?`☠ Nharak - „Welten-Spalter“`:`⚔ Nharak ${['','I','II','III','IV','V'][nharakTier]||'I'}${sphInfo.lvl>0?' · ⚡'+sphInfo.lvl:''}`);
@@ -11649,6 +12783,16 @@ function render(){
    if(bd)bd.textContent=hidden?'Einklappen ▴':'Aufklappen ▾';
   };
  }
+ if($('fearMilestonesToggle')&&!$('fearMilestonesToggle').dataset.bound){
+  $('fearMilestonesToggle').dataset.bound='1';
+  $('fearMilestonesToggle').onclick=()=>{
+   const fl=$('fearMilestoneDialoguesCard'),bd=$('fearMilestonesCollapseBadge');
+   if(!fl)return;
+   const hidden=(fl.style.display==='none');
+   fl.style.display=hidden?'block':'none';
+   if(bd)bd.textContent=hidden?'Einklappen ▴':'Aufklappen ▾';
+  };
+ }
  $('memoryList').querySelectorAll('[data-mem-idx]').forEach(btn=>{
    btn.onclick=()=>{
     const mObj=memoriesData[Number(btn.dataset.memIdx)];
@@ -11849,7 +12993,7 @@ function render(){
      btn.onclick=()=>selectRivalChapter(Number(btn.dataset.rivalChap));
     });
     rivalCard.querySelectorAll('[data-rival-choice]').forEach(btn=>{
-     btn.onclick=()=>chooseRivalDialogue(curChap.id,Number(btn.dataset.rivalChoice));
+     btn.onclick=()=>chooseRivalDialogue(curChap.id,Number(btn.dataset.rivalChoice),btn.textContent.replace(/^💬\s*/,'').trim());
     });
     if($('resetRivalChoiceBtn'))$('resetRivalChoiceBtn').onclick=()=>chooseRivalDialogue(curChap.id,null);
     if($('nextRivalChapBtn'))$('nextRivalChapBtn').onclick=()=>selectRivalChapter(curChapIdx+1);
@@ -11953,7 +13097,7 @@ function render(){
      btn.onclick=()=>selectFriend2Chapter(Number(btn.dataset.f2Chap));
     });
     friend2Card.querySelectorAll('[data-f2-choice]').forEach(btn=>{
-     btn.onclick=()=>chooseFriend2Dialogue(curChap2.id,Number(btn.dataset.f2Choice));
+     btn.onclick=()=>chooseFriend2Dialogue(curChap2.id,Number(btn.dataset.f2Choice),btn.textContent.replace(/^💬\s*/,'').trim());
     });
     if($('resetFriend2ChoiceBtn'))$('resetFriend2ChoiceBtn').onclick=()=>chooseFriend2Dialogue(curChap2.id,null);
     if($('nextFriend2ChapBtn'))$('nextFriend2ChapBtn').onclick=()=>selectFriend2Chapter(curChapIdx2+1);
@@ -12053,7 +13197,7 @@ function render(){
      btn.onclick=()=>selectAureonChapter(Number(btn.dataset.aurChap));
     });
     aureonCard.querySelectorAll('[data-aur-choice]').forEach(btn=>{
-     btn.onclick=()=>chooseAureonDialogue(curChapA.id,Number(btn.dataset.aurChoice));
+     btn.onclick=()=>chooseAureonDialogue(curChapA.id,Number(btn.dataset.aurChoice),btn.textContent.replace(/^⚡\s*/,'').trim());
     });
     if($('resetAureonChoiceBtn'))$('resetAureonChoiceBtn').onclick=()=>chooseAureonDialogue(curChapA.id,null);
     if($('nextAureonChapBtn'))$('nextAureonChapBtn').onclick=()=>selectAureonChapter(curChapIdxA+1);
@@ -12149,7 +13293,7 @@ function render(){
      btn.onclick=()=>selectPantheonChapter(Number(btn.dataset.panChap));
     });
     pantheonCard.querySelectorAll('[data-pan-choice]').forEach(btn=>{
-     btn.onclick=()=>choosePantheonDialogue(curChapP.id,Number(btn.dataset.panChoice));
+     btn.onclick=()=>choosePantheonDialogue(curChapP.id,Number(btn.dataset.panChoice),btn.textContent.replace(/^⚡\s*/,'').trim());
     });
     if($('resetPantheonChoiceBtn'))$('resetPantheonChoiceBtn').onclick=()=>choosePantheonDialogue(curChapP.id,null);
     if($('nextPantheonChapBtn'))$('nextPantheonChapBtn').onclick=()=>selectPantheonChapter(curChapIdxP+1);
@@ -12248,8 +13392,10 @@ function render(){
      <p class="small" style="margin:0 0 6px;line-height:1.55;color:#f7f0ff"><em>Letzte Aufzeichnung des Obersten Himmlischen Archivars, unmittelbar bevor sämtliche Kristalltafeln der Zitadelle zersprangen:</em></p>
      <div class="tablet-corrupt-line">[EINTRAG 999.412] Subjekt: Vaelith (ehem. Sturmgeborene). Versuch der göttlichen Macht-Klassifizierung läuft …</div>
      <p class="small" style="margin:6px 0;line-height:1.58;color:#ffd1dc">„Wir haben versucht, ihren neuen Druck in die alten Skalen der Ersten Ära einzutragen. Die Feder meines Schreibers fing Feuer, als wir 10.000 Trillionen überschritten. Selbst wenn sie ihr Siegel geschlossen hält, flackern die Säulen der Halle wie ein sterbender Traum …“</p>
+     <div class="tablet-corrupt-line">[ARCHIV-NACHTRAG #000-B · URSPRUNG DES URBLITZES] „Als Aureon sie vor tausend Jahren verriet, dachte der Hohe Rat, er hätte eine rebellische Kriegsgöttin versiegelt. Wir lagen falsch. Der Urblitz war keine Gabe der Sterne – er war das erste Gewitter, das schon vor der Erschaffung des Himmels existierte.“</div>
+     <p class="small" style="margin:6px 0;line-height:1.58;color:#f7f0ff">„Jedes Mal, wenn sie ihr Siegel unterdrückt und wieder öffnet, reißt sie ein weiteres Stück der alten Weltordnung ab. Selbst Lyseras Dämmerungsklinge und Seraphinas Sternenfäden resonieren mit dieser unmessbaren Frequenz, als hätten sie tausend Jahre lang nur auf ihre Rückkehr gewartet.“</p>
      <div class="tablet-corrupt-line">[WARNUNG: MESSWERT ÜBERSTEIGT SCHÖPFUNGS-INDEX // KLASSIFIZIERUNG FEHLGESCHLAGEN -> ????????????]</div>
-     <p class="small" style="margin:6px 0 0;line-height:1.55;color:#ff8fa3;font-style:italic">„Die Tintenlinien auf diesem Stein laufen rückwärts. Die Buchstaben zerfallen unter meinen Fingern. Sie ist keine Göttin mehr, die wir bekämpfen können – sie ist der Riss, in dem unsere gesamte Ära verschwindet.“</p>
+     <p class="small" style="margin:6px 0 0;line-height:1.55;color:#ff8fa3;font-style:italic">„Die Tintenlinien auf diesem Stein laufen rückwärts. Die Buchstaben zerfallen unter meinen Fingern. Sie ist keine Göttin mehr, die wir bekämpfen können – sie ist das unmessbare Urteil, vor dem selbst die Schöpfung den Atem anhält.“</p>
     `;
    }
   }
@@ -12765,6 +13911,11 @@ function launchBizHostileTakeover(cost,chancePct){
   state.essence+=lootEss;
   state.business.buff={id:'takeover_win',label:'👑 Revier-Übernahme (+45% Gold & +25% DMG)',dmgMult:1.25,goldMult:1.45,essMult:1,ocMult:1,until:Date.now()+600000};
   playSound('boss');
+  triggerImperialTakeoverFx(
+   '👑 SYNDIKAT · FEINDLICHE ÜBERNAHME 👑',
+   'Rivalisierendes Kartell zerschlagen',
+   '„Ihre Kassen und Straßen unterstehen ab heute Vaeliths Imperium.“'
+  );
   say(`👑 RISIKO-ÜBERNAHME GEGLÜCKT (${chancePct}%): Vaelith zerschlägt ein rivalisierendes Syndikat (+${fmt(lootGold)} Gold, +${fmt(lootEss)} Essenz)!`);
   toast(`👑 Übernahme geglückt!
 +${fmt(lootGold)} Gold & +${fmt(lootEss)} Essenz!`);
@@ -12797,6 +13948,11 @@ function confrontRivalCartel(){
  state.essence+=penaltyEss;
  setBusinessScene('dominant',true);
  playSound('boss');
+ triggerImperialTakeoverFx(
+  '⚡ IMPERIUM · MACHTDEMONSTRATION ⚡',
+  `${rName} unterworfen`,
+  '„Ein einziger Funken genügte, um ihre gesamte Bande in die Knie zu zwingen.“'
+ );
  lastBizSig='';
  say(`👑 ANSAGE GEMACHT: Vaelith geht persönlich dazwischen – „${rName}“ kuschen sofort (+${fmt(penaltyGold)} Gold & +${fmt(penaltyEss)} Essenz Schutzgeld)!`);
  toast(`👑 Vae geht dazwischen!
@@ -12915,6 +14071,36 @@ function getDistrictMultipliers(){
  });
  return {gold,ess,dmg};
 }
+
+let impFxTimers=[];
+function triggerImperialTakeoverFx(kicker,title,sub){
+ if(state.lowPowerMode)return;
+ const ov=$('imperialFxOverlay');
+ if(!ov)return;
+ impFxTimers.forEach(t=>clearTimeout(t));
+ impFxTimers=[];
+ if($('impKicker'))$('impKicker').textContent=kicker||'👑 SYNDIKAT · ÜBERNAHME 👑';
+ if($('impTitle'))$('impTitle').textContent=title||'';
+ if($('impSub'))$('impSub').textContent=sub||'';
+ ov.classList.remove('active','imp-run','imp-invert','imp-beam-on','imp-text','imp-fade');
+ void ov.offsetWidth;
+ ov.classList.add('active','imp-text');
+ impFxTimers.push(setTimeout(()=>{
+  ov.classList.add('imp-run');
+  playSound('overcharge');
+ },260));
+ impFxTimers.push(setTimeout(()=>{
+  ov.classList.add('imp-beam-on');
+  playSound('boss');
+ },780));
+ impFxTimers.push(setTimeout(()=>{
+  ov.classList.add('imp-fade');
+ },1600));
+ impFxTimers.push(setTimeout(()=>{
+  ov.classList.remove('active','imp-run','imp-beam-on','imp-text','imp-fade');
+ },2400));
+}
+
 function conquerBizDistrict(id){
  const d=bizDistrictsData.find(x=>x.id===id);
  if(!d)return;
@@ -12925,6 +14111,11 @@ function conquerBizDistrict(id){
  state.conqueredDistricts.push(id);
  setBusinessScene('estates',true);
  playSound('boss');
+ triggerImperialTakeoverFx(
+  '🗺 IMPERIUM · BEZIRK EROBERT 🗺',
+  d.name,
+  `„${d.bonusText} – Dieses Viertel gehört nun Vaelith.“`
+ );
  say(`🗺 STADTBEZIRK EROBERT: Vaelith übernimmt „${d.name}“ (${d.bonusText})!`);
  toast(`🗺 ${d.name} erobert!
 ${d.bonusText}`);
@@ -13927,9 +15118,11 @@ if($('titleEffectSelect'))$('titleEffectSelect').addEventListener('change',()=>a
 if($('toggleUnknownTitleFxBtn'))$('toggleUnknownTitleFxBtn').onclick=()=>{
  const hasUe=state.unlockedTitles.includes('unknown_entity')||calcFearValue()>=1e16;
  if(!hasUe){toast('🔒 Erst ab Rang ???????????? (10,00Qa Götterfurcht) verfügbar');return;}
- state.selectedTitleEffect=(state.selectedTitleEffect==='unknown_entity')?'stormborn':'unknown_entity';
- if($('titleEffectSelect'))$('titleEffectSelect').value=state.selectedTitleEffect;
- applyLiveAppearanceChange(state.selectedTitleEffect==='unknown_entity'?'👁 Titeleffekt „????????????“ aktiviert':'✨ Standard-Titeleffekt aktiviert');
+ state.unknownTitleTextFx=!state.unknownTitleTextFx;
+ renderTitleOptions();
+ render();
+ save();
+ toast(state.unknownTitleTextFx?'👁 Titeleffekt „????????????“ unabhängig aktiviert':'✨ Titeleffekt „????????????“ deaktiviert');
 };
 if($('toggleHideRankTitleBtn'))$('toggleHideRankTitleBtn').onclick=()=>{
  state.hideRankAndTitleForNameFx=!state.hideRankAndTitleForNameFx;
@@ -13972,7 +15165,7 @@ $('cancelResetBtn').onclick=()=>{$('resetPanel').classList.remove('open');$('res
 function executeFullUniverseReset(){
  localStorage.removeItem('thunderborn-save-v1');
  for(const k of Object.keys(state))delete state[k];
- Object.assign(state,{gold:0,essence:0,echoes:0,stage:1,enemyHp:0,enemyMax:0,attack:8,attackSpeed:.8,upgrades:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},skills:{chain:0,storm:0,wrath:0,nova:0,timefracture:0},talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},relics:[],memories:[],kills:0,bossKills:0,overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],hideRankAndTitleForNameFx:false,unknownHeroName:false,palette:'raiden',characterImage:'',offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],lastBackupAt:0,blackFocusUses:0,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}});
+ Object.assign(state,{gold:0,essence:0,echoes:0,stage:1,enemyHp:0,enemyMax:0,attack:8,attackSpeed:.8,upgrades:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},skills:{chain:0,storm:0,wrath:0,nova:0,timefracture:0},talents:{memory:0,revenge:0,truth:0,divinity:0,cataclysm:0,overdrive:0},relics:[],memories:[],kills:0,bossKills:0,overcharge:0,overchargeStacks:0,activeOverchargeStacks:0,overchargeActiveUntil:0,lastTime:Date.now(),lastPrestige:0,muted:true,characterTitle:'Die Sturmgeborene',selectedTitle:'stormborn',customTitle:'',selectedTitleEffect:'stormborn',unlockedTitles:['stormborn'],hideRankAndTitleForNameFx:false,unknownHeroName:false,unknownTitleTextFx:false,palette:'raiden',characterImage:'',offlineHistory:[],memoryReactions:{},activeEncounter:null,lastEncounterOutcome:null,seenEncounterIds:[],rivalAwakened:false,rivalDialogues:{},activeRivalChapter:0,friend2Awakened:false,friend2Dialogues:{},activeFriend2Chapter:0,aureonAwakened:false,aureonDialogues:{},activeAureonChapter:0,showUpgradeValues:true,dailyLogin:{lastClaimDate:'',streak:0,totalDays:0,maxStreak:0,lastTrialDate:'',bestTrialDmg:0},activeCompanion:'',loreBuff:{type:'',label:'',until:0},mercyCount:0,wrathCount:0,reincarnations:0,musicEnabled:true,customOstName:'',fearMilestoneChoices:{},invasionActive:false,seasonalMode:'auto',relicStars:{},encounterChoices:{},seenFollowupIds:[],holdStage:false,maxStageReached:1,activeInquisitorBoss:null,seenInquisitorIds:[],portraitMode:'vaelith_png',ostPlayMode:'dynamic',constellations:{twilightBlade:0,brokenThrone:0,primalHeart:0},selectedConstellation:'twilightBlade',aureonEyeMeter:0,aureonEyeWave:null,brokenEyeBuffUntil:0,seenBossIntroKeys:[],mirrorShards:0,mirrorRefinements:{power:0,speed:0,crit:0,essence:0,greed:0,penetration:0},doppelgangerActive:false,expedition:{companion:'',endsAt:0},lowPowerMode:false,completedFlashbacks:[],lastBackupAt:0,blackFocusUses:0,stats:{totalPlaySec:0,maxHit:0,totalKills:0,totalBossKills:0,totalEchoesEarned:0,spaehrenCount:0}});
  deleteCustomOstFromDb();
  initOstPlayer();
  syncDailyLoginUI();
@@ -13982,6 +15175,15 @@ function executeFullUniverseReset(){
  refreshCharacterImage();
  renderTitleOptions();
  $('resetPanel').classList.remove('open');
+ $('resetConfirmInput').value='';
+ $('confirmResetBtn').disabled=true;
+ const battleTabBtn=document.querySelector('.tab[data-page="battle"]');
+ if(battleTabBtn)battleTabBtn.click();
+ else{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page==='battle'));
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-battle'));
+  window.scrollTo({top:0,behavior:'auto'});
+ }
  resetEnemy();
  render();
  save();
@@ -13994,20 +15196,44 @@ $('confirmResetBtn').onclick=()=>{
   toast('⚡ Das Universum wurde zerschnitten · Neubeginn');
   return;
  }
- playSound('boss');
- ov.classList.remove('cutting','severed');
+ // Phase 1 (0.0s – 3.6s): Zuerst erscheint nur Vaeliths letztes Urteil in dramatischer Stille
+ ov.classList.remove('jce-cuts','jce-invert','cutting','jce-shatter','quote-show','quote-hide');
  ov.classList.add('active');
- requestAnimationFrame(()=>{
-  ov.classList.add('cutting');
- });
  setTimeout(()=>{
-  ov.classList.add('severed');
+  ov.classList.add('quote-show');
+ },350);
+
+ // Phase 2 (3.6s): Der Text verblasst – die Luft beginnt zu vibrieren
+ setTimeout(()=>{
+  ov.classList.add('quote-hide');
+ },3600);
+
+ // Phase 3 (4.2s): Blitzschnelle Dimensions-Schnitt-Salve (18 Schnitte in unter 1 Sekunde!)
+ setTimeout(()=>{
+  ov.classList.add('jce-cuts');
+  playSound('overcharge');
+ },4200);
+
+ // Phase 4 (5.25s): Absoluter Zeit-Stillstand (Farbinvertierung) & der finale Urblitz-Hieb durchtrennt die Mitte
+ setTimeout(()=>{
+  ov.classList.add('jce-invert','cutting');
+  playSound('boss');
+ },5250);
+
+ // Phase 5 (6.35s): Die Schnitte verschwinden schlagartig und das Universum zersplittert in 7 Scherben
+ setTimeout(()=>{
+  ov.classList.remove('jce-invert','jce-cuts','cutting');
+  ov.classList.add('jce-shatter');
+  playSound('boss');
+ },6350);
+
+ // Phase 6 (9.8s): Vollständiger Reset & sanfte Einblendung in die neue Welt (~10 Sekunden Gesamtdauer)
+ setTimeout(()=>{
   executeFullUniverseReset();
- },950);
- setTimeout(()=>{
-  ov.classList.remove('active','cutting','severed');
-  toast('⚡ Vaelith hat das Universum zerschnitten · Neubeginn');
- },2150);
+  triggerStartScreenFade('reset','⚡ DAS ENDE VON ALLEM · NEUBEGINN ⚡','Eine neue Welt erwacht im Stillen');
+  ov.classList.remove('active','jce-cuts','jce-invert','cutting','jce-shatter','quote-show','quote-hide');
+  toast('⚡ Das Ende von Allem · Vaelith hat das Universum zerschnitten');
+ },9800);
 };
 // Procedural Anime-Style Lightning Generator: builds thin, jagged, asymmetric main arcs, forks, and micro-tendrils on every discharge
 function buildBoltGeometry(svg){
@@ -16994,6 +18220,44 @@ function startOrganicLightning(){
   };
   setTimeout(loop,200+i*380+Math.random()*600);
  });
+ function fireEdgeBizBolt(el,idx){
+  if(!el)return;
+  buildBoltGeometry(el);
+  const edge=idx%4;
+  let cx=10,cy=50,tilt=0;
+  if(edge===0){
+   cx=3+Math.random()*10;
+   cy=18+Math.random()*64;
+   tilt=-14+Math.random()*28;
+  }else if(edge===1){
+   cx=87+Math.random()*10;
+   cy=18+Math.random()*64;
+   tilt=-14+Math.random()*28;
+  }else if(edge===2){
+   cx=(Math.random()<0.5)?(6+Math.random()*16):(78+Math.random()*16);
+   cy=6+Math.random()*12;
+   tilt=(cx<50?-38:38)+(Math.random()*16-8);
+  }else{
+   cx=(Math.random()<0.5)?(6+Math.random()*16):(78+Math.random()*16);
+   cy=78+Math.random()*12;
+   tilt=(cx<50?38:-38)+(Math.random()*16-8);
+  }
+  const w=28+Math.random()*20,h=64+Math.random()*38;
+  el.style.width=w.toFixed(0)+'px';
+  el.style.height=h.toFixed(0)+'px';
+  el.style.left=`calc(${cx.toFixed(1)}% - ${(w/2).toFixed(0)}px)`;
+  el.style.top=`calc(${cy.toFixed(1)}% - ${(h/2).toFixed(0)}px)`;
+  el.style.right='auto';el.style.bottom='auto';
+  const durMs=Math.round(280+Math.random()*240);
+  el.style.setProperty('--tilt',tilt.toFixed(1)+'deg');
+  el.style.setProperty('--dur',(durMs/1000).toFixed(2)+'s');
+  const nextClass=el.dataset.animToggle==='a'?'firing-b':'firing-a';
+  el.dataset.animToggle=nextClass==='firing-a'?'a':'b';
+  el.classList.remove('firing-a','firing-b');
+  requestAnimationFrame(()=>{el.classList.add(nextClass);});
+  if(el._clearTimer)clearTimeout(el._clearTimer);
+  el._clearTimer=setTimeout(()=>{el.classList.remove('firing-a','firing-b');},durMs+50);
+ }
  const bizBolts=[...document.querySelectorAll('.biz-lightning')];
  bizBolts.forEach((el,i)=>{
   buildBoltGeometry(el);
@@ -17002,13 +18266,106 @@ function startOrganicLightning(){
    setTimeout(()=>{
     const bp=$('page-business');
     if(!document.hidden&&bp&&bp.classList.contains('active')&&isBusinessEnabled()){
-     fireSingleBolt(el,i);
+     fireEdgeBizBolt(el,i);
     }
     bizLoop();
    },wait);
   };
   setTimeout(bizLoop,300+i*420+Math.random()*500);
  });
+ // Gemach: Knisternde Spannungsblitze am Rand bei hoher Frustration / Spannung (>= 85%)
+ const gemachBolts=[...document.querySelectorAll('.gemach-tension-lightning')];
+ gemachBolts.forEach((el,i)=>{
+  buildBoltGeometry(el);
+  const gemachLoop=()=>{
+   const wait=1200+Math.random()*2400+(i*320);
+   setTimeout(()=>{
+    const lp=$('page-lounge');
+    const isGemActive=!document.hidden&&lp&&lp.classList.contains('active')&&state.loungeSubtab==='gemach'&&isNsfwEnabled();
+    const curT=Number(state.nsfw&&state.nsfw.tension)||50;
+    if(isGemActive&&curT>=85){
+     fireEdgeBizBolt(el,i);
+    }
+    gemachLoop();
+   },wait);
+  };
+  setTimeout(gemachLoop,400+i*350);
+ });
+
+ // Lounge: Animierte Partikel je nach gewähltem Licht (Abendrot, Sternennacht, Morgensonne, Kirschblüte)
+ const lCanvas=$('loungeParticleCanvas');
+ if(lCanvas&&lCanvas.getContext){
+  const lCtx=lCanvas.getContext('2d');
+  const lParts=Array.from({length:22},()=>({
+   x:Math.random()*360,
+   y:Math.random()*380,
+   r:1.4+Math.random()*2.6,
+   vx:(Math.random()-0.5)*0.45,
+   vy:-0.25-Math.random()*0.55,
+   phase:Math.random()*Math.PI*2,
+   rot:Math.random()*Math.PI*2,
+   vrot:(Math.random()-0.5)*0.03
+  }));
+  const tickLoungeParticles=()=>{
+   const lp=$('page-lounge');
+   const visible=!document.hidden&&lp&&lp.classList.contains('active')&&state.loungeSubtab!=='gemach'&&!state.lowPowerMode;
+   if(visible){
+    lCtx.clearRect(0,0,360,380);
+    const atmo=state.loungeAtmosphere||'sunset';
+    const tNow=performance.now()*0.002;
+    for(let i=0;i<lParts.length;i++){
+     const p=lParts[i];
+     if(atmo==='sakura'){
+      p.x+=p.vx+Math.sin(tNow+p.phase)*0.35;
+      p.y+=Math.abs(p.vy)*0.95+0.25;
+      p.rot+=p.vrot;
+      if(p.y>390){p.y=-10;p.x=Math.random()*360;}
+      if(p.x<-10)p.x=370;if(p.x>370)p.x=-10;
+      lCtx.save();
+      lCtx.translate(p.x,p.y);
+      lCtx.rotate(p.rot);
+      lCtx.fillStyle='rgba(251, 207, 232, 0.78)';
+      lCtx.beginPath();
+      lCtx.ellipse(0,0,p.r*1.5,p.r*0.8,0,0,Math.PI*2);
+      lCtx.fill();
+      lCtx.restore();
+     }else if(atmo==='starlight'){
+      p.x+=p.vx*0.6+Math.cos(tNow*0.8+p.phase)*0.22;
+      p.y+=p.vy*0.45;
+      if(p.y<-10){p.y=390;p.x=Math.random()*360;}
+      const alpha=0.35+0.55*Math.abs(Math.sin(tNow*1.3+p.phase));
+      lCtx.fillStyle=`rgba(186, 230, 253, ${alpha.toFixed(2)})`;
+      lCtx.beginPath();
+      lCtx.arc(p.x,p.y,p.r*0.95,0,Math.PI*2);
+      lCtx.fill();
+     }else if(atmo==='morning'){
+      p.x+=p.vx*0.5+0.12;
+      p.y+=p.vy*0.5;
+      if(p.y<-10){p.y=390;p.x=Math.random()*360;}
+      if(p.x>370)p.x=-10;
+      const alpha=0.28+0.48*Math.abs(Math.sin(tNow+p.phase));
+      lCtx.fillStyle=`rgba(254, 240, 138, ${alpha.toFixed(2)})`;
+      lCtx.beginPath();
+      lCtx.arc(p.x,p.y,p.r*1.1,0,Math.PI*2);
+      lCtx.fill();
+     }else{
+      // sunset (Abendrot): Warme gold-orange aufsteigende Lichtfunken
+      p.x+=p.vx+Math.sin(tNow+p.phase)*0.25;
+      p.y+=p.vy*0.85;
+      if(p.y<-10){p.y=390;p.x=Math.random()*360;}
+      const alpha=0.35+0.5*Math.abs(Math.sin(tNow*1.1+p.phase));
+      lCtx.fillStyle=`rgba(255, 198, 125, ${alpha.toFixed(2)})`;
+      lCtx.beginPath();
+      lCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      lCtx.fill();
+     }
+    }
+   }
+   setTimeout(()=>requestAnimationFrame(tickLoungeParticles),45);
+  };
+  requestAnimationFrame(tickLoungeParticles);
+ }
+
  // Realitäts-Glitch bei unterdrücktem Siegel ab Rang ???????????? (10.000T / 1e16 Götterfurcht)
  const triggerSealRealityGlitch=()=>{
   const hb=$('portraitHitbox');
@@ -19397,6 +20754,20 @@ document.addEventListener('visibilitychange',()=>{
   handleReturnOnline();
  }
 });
+
+let panSubtleOpenedAt=0;
+const panOvEl=$('pantheonSubtleOverlay');
+if(panOvEl){
+ const handlePanDismiss=(ev)=>{
+  if(!panOvEl.classList.contains('active'))return;
+  if(Date.now()-panSubtleOpenedAt<140)return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  dismissDialogueSubtleEffect();
+ };
+ panOvEl.addEventListener('pointerdown',handlePanDismiss,{passive:false});
+ panOvEl.addEventListener('click',handlePanDismiss,{passive:false});
+}
 
 })();
 </script>
